@@ -1,1 +1,1024 @@
 
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#155b45">
+<title>قرآن ریویژن پلیئر</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --green:#155b45;
+  --green2:#1d7055;
+  --bg:#edf3ee;
+  --paper:#fffef9;
+  --text:#263b32;
+  --muted:#718078;
+  --border:#cbd9ce;
+  --gold:#b38b43;
+  --shadow:0 3px 14px rgba(24,65,47,.08);
+}
+body.dark{
+  --green:#173e30;
+  --green2:#2c7557;
+  --bg:#121b17;
+  --paper:#1d2923;
+  --text:#e8f0e9;
+  --muted:#aab9af;
+  --border:#43594b;
+  --gold:#c9a65e;
+  --shadow:0 3px 14px rgba(0,0,0,.18);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  transition:background .2s,color .2s;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.app{
+  width:min(100%,760px);
+  min-height:100vh;
+  margin:auto;
+  padding:9px 10px 14px;
+}
+
+/* اوپر کے مختصر بٹن */
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  margin-bottom:9px;
+}
+.brand{
+  color:var(--green2);
+  font-size:16px;
+  font-weight:bold;
+  white-space:nowrap;
+}
+.top-actions{
+  display:flex;
+  align-items:center;
+  gap:5px;
+}
+.top-btn{
+  min-width:35px;
+  height:34px;
+  padding:0 8px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  background:var(--paper);
+  color:var(--text);
+  font-size:12px;
+  white-space:nowrap;
+}
+.top-btn.icon{
+  width:34px;
+  padding:0;
+  font-size:20px;
+}
+.menu-wrap{position:relative}
+.menu{
+  display:none;
+  position:absolute;
+  z-index:30;
+  left:0;
+  top:40px;
+  width:190px;
+  padding:7px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--paper);
+  box-shadow:var(--shadow);
+}
+.menu.show{display:block}
+.menu button{
+  width:100%;
+  padding:10px;
+  border:0;
+  border-radius:8px;
+  background:transparent;
+  color:var(--text);
+  text-align:right;
+  font-size:13px;
+}
+.menu button:active{background:var(--bg)}
+.menu-title{
+  padding:7px 9px 2px;
+  color:var(--muted);
+  font-size:11px;
+}
+
+/* قرآن کا صفحہ */
+.paper{
+  padding:6px;
+  border:1px solid var(--gold);
+  border-radius:5px;
+  background:var(--paper);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.paper-inner{
+  min-height:430px;
+  padding:12px 11px 15px;
+  border:1px solid var(--border);
+  outline:1px solid rgba(179,139,67,.35);
+  outline-offset:-5px;
+}
+.page-head{
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  gap:4px;
+  padding:0 2px 8px;
+  border-bottom:1px solid var(--border);
+  color:var(--green2);
+  font-family:"Amiri",serif;
+  font-size:14px;
+  font-weight:bold;
+}
+.page-head span:nth-child(2){
+  color:var(--gold);
+  font-family:Arial,sans-serif;
+  font-size:11px;
+}
+.page-head span:last-child{text-align:left}
+.bismillah{
+  padding:14px 0 8px;
+  text-align:center;
+  font-family:"Amiri","Noto Naskh Arabic",serif;
+  font-size:25px;
+  line-height:1.8;
+  color:var(--text);
+}
+.quran-text{
+  direction:rtl;
+  text-align:justify;
+  text-align-last:right;
+  font-family:"Amiri","Noto Naskh Arabic",serif;
+  font-size:26px;
+  line-height:2.05;
+  word-spacing:1px;
+  color:var(--text);
+}
+.word{
+  cursor:pointer;
+  border-radius:4px;
+  padding:0 1px;
+  transition:background .12s;
+}
+.word.active{
+  background:#d8edbd;
+  color:#173e30;
+  outline:1px solid #8cb36d;
+}
+body.dark .word.active{
+  background:#496b3e;
+  color:#fff;
+}
+.ayah-mark{
+  display:inline-flex;
+  width:23px;
+  height:23px;
+  align-items:center;
+  justify-content:center;
+  vertical-align:middle;
+  margin:0 3px;
+  border:1px solid var(--gold);
+  border-radius:50%;
+  color:var(--gold);
+  font:11px Arial,sans-serif;
+  direction:ltr;
+}
+.page-foot{
+  margin-top:13px;
+  text-align:center;
+  color:var(--muted);
+  font-size:10px;
+}
+
+/* صفحہ نیویگیشن */
+.page-navigation{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin:8px 0;
+}
+.page-navigation button{
+  padding:5px 10px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  background:var(--paper);
+  color:var(--text);
+  font-size:11px;
+}
+.page-navigation span{
+  color:var(--muted);
+  font-size:11px;
+}
+
+/* آڈیو پلیئر */
+.player{
+  padding:10px;
+  border:1px solid var(--border);
+  border-radius:13px;
+  background:var(--paper);
+  box-shadow:var(--shadow);
+}
+.main-controls{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:17px;
+  margin-bottom:10px;
+}
+.play-btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:43px;
+  height:43px;
+  border:0;
+  border-radius:50%;
+  background:var(--green2);
+  color:white;
+  font-size:19px;
+}
+.speed-control{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:5px 9px;
+  border-radius:9px;
+  background:var(--bg);
+}
+.speed-control button{
+  width:22px;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:var(--green2);
+  font-size:20px;
+  font-weight:bold;
+}
+#speedValue{
+  min-width:34px;
+  text-align:center;
+  font-size:12px;
+  font-weight:bold;
+}
+.repeat-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:6px;
+}
+.repeat-box{
+  min-width:0;
+  padding:7px 5px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  text-align:center;
+}
+.repeat-box label{
+  display:block;
+  min-height:25px;
+  color:var(--muted);
+  font-size:10px;
+}
+.repeat-box input{
+  width:100%;
+  min-width:0;
+  padding:6px 2px;
+  border:1px solid var(--border);
+  border-radius:6px;
+  outline:none;
+  background:var(--bg);
+  color:var(--text);
+  text-align:center;
+  font-size:12px;
+}
+.range-fields{
+  display:flex;
+  gap:4px;
+  margin-top:5px;
+}
+.range-fields input{font-size:11px}
+.pause-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-top:9px;
+  color:var(--muted);
+  font-size:11px;
+}
+.pause-row select{
+  width:145px;
+  padding:7px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  background:var(--bg);
+  color:var(--text);
+  font-size:11px;
+}
+
+/* نیچے کے بٹن */
+.bottom-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  margin-top:9px;
+}
+.bottom-bar button{
+  padding:8px 10px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  background:var(--paper);
+  color:var(--text);
+  font-size:11px;
+}
+.bottom-bar .select-btn{
+  border-color:var(--green2);
+  background:var(--green2);
+  color:#fff;
+}
+.status{
+  min-height:17px;
+  margin-top:7px;
+  color:var(--muted);
+  text-align:center;
+  font-size:11px;
+}
+@media(max-width:390px){
+  .app{padding:7px}
+  .brand{font-size:14px}
+  .top-btn{padding:0 6px;font-size:11px}
+  .top-actions{gap:3px}
+  .paper-inner{min-height:400px;padding:11px 9px}
+  .quran-text{font-size:24px;line-height:2}
+  .bismillah{font-size:23px}
+  .repeat-box label{font-size:9px}
+  .bottom-bar button{padding:8px 7px;font-size:10px}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">قرآن ریویژن</div>
+
+    <div class="top-actions">
+
+      <div class="menu-wrap">
+        <button class="top-btn icon" id="menuButton" aria-label="مزید اختیارات">⋮</button>
+        <div class="menu" id="menu">
+          <div class="menu-title">مزید اختیارات</div>
+          <button id="settingsButton">⚙ سیٹنگز</button>
+          <button id="aboutButton">ایپ کے بارے میں</button>
+        </div>
+      </div>
+
+      <button class="top-btn" id="surahButton">سورت ▾</button>
+      <button class="top-btn" id="paraButton">پارہ ▾</button>
+      <button class="top-btn icon" id="themeButton" aria-label="ڈارک یا لائٹ موڈ">◐</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="paper" id="paper">
+      <div class="paper-inner">
+
+        <div class="page-head">
+          <span id="surahName">سورۃ الفاتحہ</span>
+          <span id="pageNumber">صفحہ 1</span>
+          <span id="juzName">پارہ 1</span>
+        </div>
+
+        <div class="bismillah" id="bismillah">
+          بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ
+        </div>
+
+        <div class="quran-text" id="quranText">
+          قرآن کا ڈیٹا لوڈ ہو رہا ہے...
+        </div>
+
+        <div class="page-foot">الْقُرْآنُ الْكَرِيمُ</div>
+      </div>
+    </section>
+
+    <div class="page-navigation">
+      <button id="nextPage">اگلا صفحہ ←</button>
+      <span id="pageIndicator">1 / 1</span>
+      <button id="previousPage">→ پچھلا صفحہ</button>
+    </div>
+
+    <section class="player">
+
+      <div class="main-controls">
+        <button class="play-btn" id="playButton" aria-label="چلائیں">▶</button>
+
+        <div class="speed-control">
+          <button id="speedDown" aria-label="رفتار کم کریں">−</button>
+          <span id="speedValue">1×</span>
+          <button id="speedUp" aria-label="رفتار بڑھائیں">+</button>
+        </div>
+      </div>
+
+      <div class="repeat-grid">
+
+        <div class="repeat-box">
+          <label>Repeat Each Verse</label>
+          <input id="eachRepeat" type="number" min="1" max="99" value="1">
+        </div>
+
+        <div class="repeat-box">
+          <label>Verse Loop</label>
+          <input id="verseLoop" type="number" min="1" max="99" value="1">
+        </div>
+
+        <div class="repeat-box">
+          <label>Range</label>
+          <input id="rangeRepeat" type="number" min="1" max="99" value="1">
+          <div class="range-fields">
+            <input id="rangeStart" type="number" min="1" max="7" value="1" aria-label="شروع آیت">
+            <input id="rangeEnd" type="number" min="1" max="7" value="7" aria-label="آخری آیت">
+          </div>
+        </div>
+
+      </div>
+
+      <div class="pause-row">
+        <span>Pause Between Recitation</span>
+        <select id="pauseTime">
+          <option value="0">None</option>
+          <option value="1">1 second</option>
+          <option value="2">2 seconds</option>
+          <option value="3">3 seconds</option>
+          <option value="4">4 seconds</option>
+          <option value="5">5 seconds</option>
+          <option value="6">6 seconds</option>
+          <option value="7">7 seconds</option>
+          <option value="8">8 seconds</option>
+          <option value="9">9 seconds</option>
+          <option value="10">10 seconds</option>
+          <option value="ayah">آیت کے دورانیے کے برابر</option>
+        </select>
+      </div>
+
+    </section>
+
+    <div class="bottom-bar">
+      <button id="selectSurah">سورت منتخب کریں</button>
+      <button id="stopButton">■ بند کریں</button>
+      <button class="select-btn" id="selectPara">پارہ منتخب کریں</button>
+    </div>
+
+    <div class="status" id="status">ڈیٹا لوڈ ہو رہا ہے...</div>
+  </main>
+
+  <audio id="quranAudio" preload="metadata" src="audio/fatiha-ayub.mp3"></audio>
+</div>
+
+<script>
+"use strict";
+
+const audio = document.getElementById("quranAudio");
+const quranText = document.getElementById("quranText");
+const bismillahBox = document.getElementById("bismillah");
+const playButton = document.getElementById("playButton");
+const statusBox = document.getElementById("status");
+
+let segments = [];
+let speed = 1;
+let currentIndex = 0;
+let currentWord = null;
+let playing = false;
+let pausedByUser = false;
+let wordMode = false;
+let wordEnd = null;
+let wordStart = null;
+
+let eachCount = 1;
+let loopCount = 1;
+let rangeCount = 1;
+let rangeStart = 1;
+let rangeEnd = 7;
+
+let cycle = 0;
+let rangeCycle = 0;
+let verseCycle = 0;
+let currentPhase = "normal";
+let pauseTimer = null;
+let segmentEndHandled = false;
+
+const $ = id => document.getElementById(id);
+
+function setStatus(message){
+  statusBox.textContent = message;
+}
+
+function clampNumber(id, fallback, min, max){
+  const n = Number($(id).value);
+  if(!Number.isFinite(n)) return fallback;
+  return Math.max(min,Math.min(max,Math.floor(n)));
+}
+
+function clearHighlight(){
+  document.querySelectorAll(".word.active").forEach(el=>{
+    el.classList.remove("active");
+  });
+}
+
+function highlightWord(word){
+  clearHighlight();
+  if(!word) return;
+
+  const selector =
+    '.word[data-ayah="'+word.ayah+'"][data-position="'+word.position+'"]';
+
+  const el = document.querySelector(selector);
+  if(el) el.classList.add("active");
+}
+
+function createWord(word){
+  const span = document.createElement("span");
+  span.className = "word";
+  span.textContent = word.uthmani || word.imlaei || "";
+  span.dataset.ayah = word.ayah;
+  span.dataset.position = word.position;
+
+  span.addEventListener("click",()=>{
+    playSingleWord(word);
+  });
+
+  return span;
+}
+
+function createMarker(number){
+  const marker = document.createElement("span");
+  marker.className = "ayah-mark";
+  marker.textContent = String(number);
+  marker.title = "آیت " + number;
+  return marker;
+}
+
+function renderQuran(){
+  quranText.innerHTML = "";
+  bismillahBox.innerHTML = "";
+
+  if(!segments.length){
+    quranText.textContent = "قرآن کا ڈیٹا دستیاب نہیں۔";
+    return;
+  }
+
+  // پہلی آیت بسم اللہ کے الگ حصے میں
+  const first = segments.find(s=>Number(s.ayah)===1);
+
+  if(first && Array.isArray(first.words)){
+    first.words.forEach(word=>{
+      bismillahBox.appendChild(createWord(word));
+      bismillahBox.appendChild(document.createTextNode(" "));
+    });
+    bismillahBox.appendChild(createMarker(1));
+  }else{
+    bismillahBox.textContent = "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ";
+  }
+
+  // باقی آیات مسلسل عبارت میں
+  segments.forEach(segment=>{
+    if(Number(segment.ayah)===1) return;
+
+    (segment.words || []).forEach(word=>{
+      quranText.appendChild(createWord(word));
+      quranText.appendChild(document.createTextNode(" "));
+    });
+
+    quranText.appendChild(createMarker(segment.ayah));
+    quranText.appendChild(document.createTextNode(" "));
+  });
+}
+
+async function loadQuranData(){
+  try{
+    const response = await fetch("data/quran-data.json");
+
+    if(!response.ok){
+      throw new Error("quran-data.json فائل نہیں ملی۔");
+    }
+
+    const data = await response.json();
+
+    if(!Array.isArray(data.segments)){
+      throw new Error("JSON کا فارمیٹ درست نہیں ہے۔");
+    }
+
+    segments = data.segments
+      .filter(s=>Number.isFinite(Number(s.start)) && Number.isFinite(Number(s.end)))
+      .sort((a,b)=>a.ayah-b.ayah);
+
+    if(!segments.length){
+      throw new Error("آیات کا ڈیٹا خالی ہے۔");
+    }
+
+    renderQuran();
+    setStatus("سورۃ الفاتحہ تیار ہے۔");
+  }catch(error){
+    quranText.textContent = "قرآن کا ڈیٹا لوڈ نہیں ہو سکا۔";
+    setStatus(error.message);
+  }
+}
+
+/* رفتار */
+function updateSpeed(){
+  audio.playbackRate = speed;
+  $("speedValue").textContent =
+    speed.toFixed(2).replace(/0+$/,"").replace(/\.$/,"")+"×";
+}
+
+$("speedUp").addEventListener("click",()=>{
+  speed = Math.min(2,+(speed+0.25).toFixed(2));
+  updateSpeed();
+});
+
+$("speedDown").addEventListener("click",()=>{
+  speed = Math.max(0.5,+(speed-0.25).toFixed(2));
+  updateSpeed();
+});
+
+/* ریپیٹ کی ترتیبات */
+function readRepeatSettings(){
+  eachCount = clampNumber("eachRepeat",1,1,99);
+  loopCount = clampNumber("verseLoop",1,1,99);
+  rangeCount = clampNumber("rangeRepeat",1,1,99);
+
+  rangeStart = clampNumber("rangeStart",1,1,7);
+  rangeEnd = clampNumber("rangeEnd",7,1,7);
+
+  if(rangeStart>rangeEnd){
+    const temp = rangeStart;
+    rangeStart = rangeEnd;
+    rangeEnd = temp;
+  }
+}
+
+/* تلاوت شروع کرنا */
+function startSegment(index){
+  if(index<0 || index>=segments.length){
+    finishPlayback();
+    return;
+  }
+
+  clearTimeout(pauseTimer);
+  pauseTimer = null;
+
+  currentIndex = index;
+  currentWord = null;
+  wordMode = false;
+  wordEnd = null;
+  segmentEndHandled = false;
+
+  const segment = segments[index];
+
+  audio.currentTime = Number(segment.start);
+  audio.playbackRate = speed;
+
+  audio.play().then(()=>{
+    playing = true;
+    pausedByUser = false;
+    playButton.textContent = "Ⅱ";
+    setStatus("آیت "+segment.ayah+" کی تلاوت جاری ہے۔");
+  }).catch(()=>{
+    playing = false;
+    playButton.textContent = "▶";
+    setStatus("آڈیو نہیں چل سکی۔ آڈیو فائل کا راستہ چیک کریں۔");
+  });
+}
+
+/* کسی لفظ پر ٹچ کرنے سے */
+function playSingleWord(word){
+  clearTimeout(pauseTimer);
+  pauseTimer = null;
+
+  if(!Number.isFinite(Number(word.start)) ||
+     !Number.isFinite(Number(word.end))){
+    setStatus("اس لفظ کا آڈیو وقت دستیاب نہیں۔");
+    return;
+  }
+
+  wordMode = true;
+  currentWord = word;
+  wordStart = Number(word.start);
+  wordEnd = Number(word.end);
+
+  highlightWord(word);
+
+  audio.currentTime = wordStart;
+  audio.playbackRate = speed;
+
+  audio.play().then(()=>{
+    playing = true;
+    pausedByUser = false;
+    playButton.textContent = "Ⅱ";
+    setStatus("منتخب لفظ کی تلاوت جاری ہے۔");
+  }).catch(()=>{
+    setStatus("آڈیو نہیں چل سکی۔");
+  });
+}
+
+/* آیت ختم ہونے پر اگلا مرحلہ */
+function getPauseDuration(segment){
+  const value = $("pauseTime").value;
+
+  if(value==="ayah"){
+    return Math.max(0,Number(segment.end)-Number(segment.start));
+  }
+
+  return Math.max(0,Number(value)||0);
+}
+
+function afterSegment(){
+  if(!playing || pausedByUser) return;
+
+  const current = segments[currentIndex];
+  const delay = getPauseDuration(current);
+
+  const next = getNextIndex();
+
+  if(next===null){
+    finishPlayback();
+    return;
+  }
+
+  if(delay<=0){
+    startSegment(next);
+  }else{
+    audio.pause();
+    setStatus("وقفہ: "+delay+" سیکنڈ");
+    pauseTimer = setTimeout(()=>{
+      if(playing && !pausedByUser){
+        startSegment(next);
+      }
+    },delay*1000);
+  }
+}
+
+/* اگلی آیت کا انتخاب */
+function getNextIndex(){
+  const nextIndex = currentIndex+1;
+
+  // منتخب رینج کے اندر تکرار
+  const currentAyah = Number(segments[currentIndex].ayah);
+
+  if(currentAyah>=rangeStart && currentAyah<=rangeEnd){
+    if(currentAyah===rangeEnd){
+      rangeCycle++;
+
+      if(rangeCycle<rangeCount){
+        const firstIndex = segments.findIndex(
+          s=>Number(s.ayah)===rangeStart
+        );
+        return firstIndex>=0 ? firstIndex : null;
+      }
+
+      rangeCycle=0;
+    }
+  }
+
+  // ہر آیت کی تکرار
+  if(verseCycle<eachCount-1){
+    verseCycle++;
+    return currentIndex;
+  }
+
+  verseCycle=0;
+
+  if(nextIndex<segments.length){
+    return nextIndex;
+  }
+
+  // پوری سورت کی تکرار
+  cycle++;
+
+  if(cycle<loopCount){
+    rangeCycle=0;
+    verseCycle=0;
+    return 0;
+  }
+
+  return null;
+}
+
+/* آڈیو وقت کے مطابق لفظ نمایاں کرنا */
+audio.addEventListener("timeupdate",()=>{
+  if(!playing || pausedByUser) return;
+
+  if(wordMode){
+    if(currentWord &&
+       audio.currentTime>=Number(currentWord.start) &&
+       audio.currentTime<=Number(currentWord.end)){
+      highlightWord(currentWord);
+    }
+
+    if(wordEnd!==null && audio.currentTime>=wordEnd){
+      audio.pause();
+      playing=false;
+      wordMode=false;
+      playButton.textContent="▶";
+      clearHighlight();
+      setStatus("منتخب لفظ مکمل ہوا۔");
+    }
+    return;
+  }
+
+  const segment = segments[currentIndex];
+  if(!segment) return;
+
+  const words = segment.words || [];
+
+  const activeWord = words.find(word=>
+    audio.currentTime>=Number(word.start) &&
+    audio.currentTime<=Number(word.end)
+  );
+
+  if(activeWord){
+    highlightWord(activeWord);
+  }
+
+  if(audio.currentTime>=Number(segment.end) && !segmentEndHandled){
+    segmentEndHandled=true;
+    afterSegment();
+  }
+});
+
+/* آڈیو مکمل ہونے کی صورت */
+audio.addEventListener("ended",()=>{
+  if(wordMode){
+    finishPlayback();
+    return;
+  }
+
+  if(playing && !segmentEndHandled){
+    segmentEndHandled=true;
+    afterSegment();
+  }
+});
+
+function beginFullPlayback(){
+  if(!segments.length){
+    setStatus("پہلے قرآن کا ڈیٹا لوڈ ہونے دیں۔");
+    return;
+  }
+
+  readRepeatSettings();
+
+  cycle=0;
+  rangeCycle=0;
+  verseCycle=0;
+  wordMode=false;
+
+  const firstIndex = segments.findIndex(s=>Number(s.ayah)===1);
+  startSegment(firstIndex>=0 ? firstIndex : 0);
+}
+
+function finishPlayback(){
+  clearTimeout(pauseTimer);
+  pauseTimer=null;
+
+  audio.pause();
+  playing=false;
+  pausedByUser=false;
+  wordMode=false;
+  wordEnd=null;
+  segmentEndHandled=false;
+
+  playButton.textContent="▶";
+  clearHighlight();
+  setStatus("تلاوت مکمل ہو گئی۔");
+}
+
+playButton.addEventListener("click",()=>{
+  if(playing && !pausedByUser){
+    audio.pause();
+    pausedByUser=true;
+    playing=false;
+    clearTimeout(pauseTimer);
+    pauseTimer=null;
+    playButton.textContent="▶";
+    setStatus("تلاوت روک دی گئی ہے۔");
+    return;
+  }
+
+  if(pausedByUser){
+    pausedByUser=false;
+    playing=true;
+    playButton.textContent="Ⅱ";
+
+    audio.play().then(()=>{
+      setStatus("تلاوت دوبارہ شروع ہو گئی۔");
+    }).catch(()=>{
+      setStatus("آڈیو دوبارہ نہیں چل سکی۔");
+    });
+    return;
+  }
+
+  beginFullPlayback();
+});
+
+$("stopButton").addEventListener("click",()=>{
+  clearTimeout(pauseTimer);
+  pauseTimer=null;
+
+  audio.pause();
+  audio.currentTime=0;
+  playing=false;
+  pausedByUser=false;
+  wordMode=false;
+  wordEnd=null;
+  cycle=0;
+  rangeCycle=0;
+  verseCycle=0;
+
+  playButton.textContent="▶";
+  clearHighlight();
+  setStatus("تلاوت بند کر دی گئی ہے۔");
+});
+
+/* اوپر کا مینو */
+$("menuButton").addEventListener("click",()=>{
+  $("menu").classList.toggle("show");
+});
+
+document.addEventListener("click",event=>{
+  if(!event.target.closest(".menu-wrap")){
+    $("menu").classList.remove("show");
+  }
+});
+
+/* ڈارک اور لائٹ موڈ */
+$("themeButton").addEventListener("click",()=>{
+  document.body.classList.toggle("dark");
+
+  const dark = document.body.classList.contains("dark");
+  $("themeButton").textContent = dark ? "☀" : "◐";
+
+  try{
+    localStorage.setItem("quranTheme",dark?"dark":"light");
+  }catch(e){}
+});
+
+try{
+  if(localStorage.getItem("quranTheme")==="dark"){
+    document.body.classList.add("dark");
+    $("themeButton").textContent="☀";
+  }
+}catch(e){}
+
+/* سورت اور پارہ کے انتخاب */
+function notAvailable(){
+  alert("فی الحال صرف سورۃ الفاتحہ دستیاب ہے۔ دوسری سورتیں اور پارے بعد میں شامل کیے جائیں گے۔");
+}
+
+$("surahButton").addEventListener("click",notAvailable);
+$("paraButton").addEventListener("click",notAvailable);
+$("selectSurah").addEventListener("click",notAvailable);
+$("selectPara").addEventListener("click",notAvailable);
+
+/* سیٹنگز */
+$("settingsButton").addEventListener("click",()=>{
+  $("menu").classList.remove("show");
+  alert("مزید سیٹنگز اگلے مرحلے میں شامل کی جائیں گی۔");
+});
+
+$("aboutButton").addEventListener("click",()=>{
+  $("menu").classList.remove("show");
+  alert("قرآن ریویژن پلیئر — حفظ و تکرار کے لیے۔");
+});
+
+/* فی الحال فاتحہ ایک صفحے پر ہے */
+$("nextPage").addEventListener("click",()=>{
+  setStatus("فی الحال سورۃ الفاتحہ کا ایک صفحہ دستیاب ہے۔");
+});
+
+$("previousPage").addEventListener("click",()=>{
+  setStatus("یہ پہلا صفحہ ہے۔");
+});
+
+/* ابتدا */
+updateSpeed();
+loadQuranData();
+
+</script>
+</body>
+</html>
