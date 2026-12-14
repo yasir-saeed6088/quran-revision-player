@@ -1,3 +1,4 @@
+ 
 <!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
@@ -6,12 +7,11 @@
 <meta name="theme-color" content="#155b45">
 <title>قرآن ریویژن پلیئر</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
 
 <style>
-:root {
+:root{
   --green:#155b45;
-  --green2:#20765a;
   --gold:#c49a43;
   --bg:#edf2ee;
   --paper:#fffefa;
@@ -19,352 +19,120 @@
   --muted:#718078;
   --border:#d9e3dc;
   --control:#f4f7f4;
-  --shadow:0 3px 14px rgba(20,60,40,.08);
 }
-
-* { box-sizing:border-box; }
-
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
   font-family:'Noto Nastaliq Urdu',serif;
-  transition:.2s;
 }
-
-body.dark {
-  --bg:#17221d;
-  --paper:#202d26;
-  --text:#edf4ef;
-  --muted:#a7b6ac;
-  --border:#3a4c41;
-  --control:#293a30;
-  --shadow:0 3px 14px rgba(0,0,0,.2);
+body.dark{
+  --bg:#17221d;--paper:#202d26;--text:#edf4ef;
+  --muted:#a7b6ac;--border:#3a4c41;--control:#293a30;
 }
-
-button,select,input { font:inherit; }
-
-button {
-  cursor:pointer;
-  border:1px solid var(--border);
-  background:var(--control);
-  color:var(--text);
-  border-radius:8px;
+button,select,input{font:inherit}
+button,select{
+  cursor:pointer;border:1px solid var(--border);
+  border-radius:7px;background:var(--control);color:var(--text);
 }
-
-button:active { transform:scale(.97); }
-
-.topbar {
-  background:var(--green);
-  color:white;
-  padding:9px 12px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:7px;
-  position:sticky;
-  top:0;
-  z-index:10;
-  box-shadow:var(--shadow);
+.topbar{
+  background:var(--green);color:white;padding:9px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:6px;position:sticky;top:0;z-index:5;
 }
-
-.app-title {
-  font-size:16px;
-  font-weight:bold;
-  white-space:nowrap;
-}
-
-.top-actions {
-  display:flex;
-  align-items:center;
-  gap:5px;
-}
-
-.top-actions button,
-.top-actions select {
-  height:35px;
-  padding:0 9px;
-  border:1px solid rgba(255,255,255,.28);
-  border-radius:7px;
-  background:#ffffff18;
-  color:white;
-  font-size:12px;
+.app-title{font-size:15px;font-weight:bold;white-space:nowrap}
+.top-actions{display:flex;align-items:center;gap:5px}
+.top-actions button,.top-actions select{
+  height:35px;padding:0 8px;background:#ffffff18;
+  border:1px solid #ffffff55;color:white;font-size:12px;
   max-width:105px;
 }
-
-.top-actions select option {
-  background:white;
-  color:#222;
+.top-actions select option{background:white;color:#222}
+.icon-btn{width:34px;min-width:34px;padding:0!important;font-size:18px!important}
+.page-wrap{max-width:850px;margin:12px auto;padding:0 9px}
+.quran-paper{
+  background:var(--paper);border:2px solid var(--gold);
+  outline:1px solid var(--border);outline-offset:-7px;
+  border-radius:8px;min-height:390px;padding:17px;
 }
-
-.icon-btn {
-  width:35px;
-  min-width:35px;
-  padding:0!important;
-  font-size:18px!important;
+.paper-header{
+  display:grid;grid-template-columns:1fr 1fr 1fr;
+  text-align:center;color:var(--green);font-size:12px;
+  font-weight:bold;border-bottom:1px solid var(--gold);
+  padding-bottom:9px;margin-bottom:15px;
 }
-
-.page-wrap {
-  max-width:850px;
-  margin:12px auto;
-  padding:0 9px;
-}
-
-.quran-paper {
-  background:var(--paper);
-  border:2px solid var(--gold);
-  outline:1px solid var(--border);
-  outline-offset:-7px;
-  border-radius:8px;
-  min-height:390px;
-  padding:17px 17px 22px;
-  box-shadow:var(--shadow);
-}
-
-.paper-header {
-  display:grid;
-  grid-template-columns:1fr 1fr 1fr;
-  align-items:center;
-  text-align:center;
-  color:var(--green);
-  font-size:12px;
-  font-weight:bold;
-  border-bottom:1px solid var(--gold);
-  padding:0 0 9px;
-  margin:0 0 15px;
-}
-
-body.dark .paper-header { color:#b9dfc7; }
-
-.paper-header div:first-child { text-align:right; }
-.paper-header div:last-child { text-align:left; }
-
-.bismillah {
-  text-align:center;
-  font-family:'Amiri','Noto Naskh Arabic',serif;
-  font-size:27px;
-  font-weight:bold;
-  line-height:1.9;
-  color:var(--text);
+body.dark .paper-header{color:#b9dfc7}
+.paper-header div:first-child{text-align:right}
+.paper-header div:last-child{text-align:left}
+.bismillah{
+  text-align:center;font-family:'Amiri',serif;
+  font-size:27px;font-weight:bold;line-height:1.9;
   margin:4px 0 17px;
 }
-
-.quran-text {
+.quran-text{
   font-family:'Amiri','Noto Naskh Arabic',serif;
-  font-size:25px;
-  line-height:2.15;
-  text-align:justify;
-  text-align-last:right;
-  color:var(--text);
-  direction:rtl;
+  font-size:25px;line-height:2.15;text-align:justify;
+  text-align-last:right;direction:rtl;
 }
-
-.word {
-  display:inline;
-  cursor:pointer;
-  border-radius:4px;
-  padding:0 1px;
-  transition:background .15s;
+.word{cursor:pointer;border-radius:4px;padding:0 1px}
+.word.active{background:#f3d77e;color:#30230a}
+.ayah-end{
+  display:inline-flex;align-items:center;justify-content:center;
+  vertical-align:middle;width:23px;height:23px;margin:0 3px;
+  border:1px solid var(--gold);border-radius:50%;
+  color:var(--gold);font-family:Arial,sans-serif;font-size:11px;
 }
-
-.word.active {
-  background:#f3d77e;
-  color:#30230a;
+.player{
+  background:var(--paper);border:1px solid var(--border);
+  border-radius:9px;padding:11px;margin-top:10px;
 }
-
-.ayah-end {
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  vertical-align:middle;
-  width:23px;
-  height:23px;
-  margin:0 3px;
-  border:1px solid var(--gold);
-  border-radius:50%;
-  color:var(--gold);
-  font-family:Arial,sans-serif;
-  font-size:11px;
-  font-weight:bold;
+.play-row{
+  display:flex;align-items:center;justify-content:center;
+  gap:13px;margin-bottom:12px;
 }
-
-.loading {
-  text-align:center;
-  color:var(--muted);
-  padding:25px 5px;
-  font-size:14px;
+.play-btn{
+  width:43px;height:39px;background:var(--green);
+  color:white;border:0;font-size:19px;
 }
-
-.error {
-  color:#b23b36;
-  background:#fff0ef;
-  border:1px solid #e9b9b5;
-  padding:12px;
-  border-radius:8px;
-  text-align:center;
-  font-size:13px;
-  direction:rtl;
+.speed-control{
+  display:flex;align-items:center;gap:8px;
+  direction:ltr;font-family:Arial,sans-serif;font-size:13px;
 }
-
-body.dark .error {
-  background:#462b29;
-  color:#ffc5bf;
+.speed-control button{width:29px;height:29px;font-size:17px}
+.speed-value{min-width:35px;text-align:center}
+.repeat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.control-box{
+  background:var(--control);border:1px solid var(--border);
+  border-radius:7px;padding:7px 5px;text-align:center;
 }
-
-.page-navigation {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  margin:10px 0;
+.control-box label{
+  display:block;font-size:11px;color:var(--muted);margin-bottom:5px;
 }
-
-.page-navigation button {
-  padding:5px 12px;
-  font-size:12px;
+.control-box input{
+  width:43px;max-width:100%;text-align:center;direction:ltr;
+  border:1px solid var(--border);border-radius:5px;padding:3px;
+  color:var(--text);background:var(--paper);font-family:Arial;
 }
-
-.page-count {
-  font-family:Arial,sans-serif;
-  font-size:12px;
-  color:var(--muted);
+.range-inputs{display:flex;align-items:center;justify-content:center;gap:4px;direction:ltr}
+.pause-row{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:8px;margin-top:10px;font-size:12px;color:var(--muted);
 }
-
-.player {
-  background:var(--paper);
-  border:1px solid var(--border);
-  border-radius:9px;
-  padding:11px;
-  box-shadow:var(--shadow);
-  margin-bottom:15px;
+.pause-row select{
+  max-width:145px;padding:5px;background:var(--control);
+  color:var(--text);font-size:12px;
 }
-
-.play-row {
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:13px;
-  margin-bottom:12px;
+.status{text-align:center;color:var(--muted);font-size:11px;margin-top:8px;min-height:20px}
+@media(max-width:480px){
+  .app-title{font-size:13px}
+  .topbar{padding:8px 6px}
+  .top-actions{gap:3px}
+  .top-actions button,.top-actions select{padding:0 5px;font-size:11px;max-width:82px}
+  .icon-btn{width:30px;min-width:30px}
+  .quran-paper{padding:14px 12px}
+  .quran-text{font-size:23px;line-height:2.05}
+  .bismillah{font-size:25px}
+  .control-box label{font-size:10px}
 }
-
-.play-btn {
-  width:43px;
-  height:39px;
-  background:var(--green);
-  color:white;
-  border:0;
-  font-size:19px;
-}
-
-.speed-control {
-  display:flex;
-  align-items:center;
-  gap:8px;
-  direction:ltr;
-  font-family:Arial,sans-serif;
-  font-size:13px;
-}
-
-.speed-control button {
-  width:29px;
-  height:29px;
-  font-size:17px;
-}
-
-.speed-value {
-  min-width:35px;
-  text-align:center;
-}
-
-.repeat-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:7px;
-}
-
-.control-box {
-  background:var(--control);
-  border:1px solid var(--border);
-  border-radius:7px;
-  padding:7px 5px;
-  text-align:center;
-  min-width:0;
-}
-
-.control-box label {
-  display:block;
-  font-size:11px;
-  color:var(--muted);
-  margin-bottom:5px;
-}
-
-.control-box input {
-  width:43px;
-  max-width:100%;
-  text-align:center;
-  direction:ltr;
-  border:1px solid var(--border);
-  border-radius:5px;
-  padding:3px;
-  color:var(--text);
-  background:var(--paper);
-  font-family:Arial,sans-serif;
-  font-size:12px;
-}
-
-.range-inputs {
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:4px;
-  direction:ltr;
-}
-
-.pause-row {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  margin-top:10px;
-  font-size:12px;
-  color:var(--muted);
-}
-
-.pause-row select {
-  max-width:145px;
-  padding:5px;
-  border:1px solid var(--border);
-  border-radius:6px;
-  background:var(--control);
-  color:var(--text);
-  font-size:12px;
-}
-
-.status {
-  text-align:center;
-  color:var(--muted);
-  font-size:11px;
-  margin-top:8px;
-  min-height:20px;
-}
-
-@media(max-width:480px) {
-  .app-title { font-size:13px; }
-  .topbar { padding:8px 7px; }
-  .top-actions { gap:4px; }
-  .top-actions button,.top-actions select {
-    padding:0 6px;
-    font-size:11px;
-    max-width:85px;
-  }
-  .icon-btn { width:31px;min-width:31px; }
-  .quran-paper { padding:14px 12px 18px; }
-  .quran-text { font-size:23px;line-height:2.05; }
-  .bismillah { font-size:25px; }
-  .repeat-grid { gap:5px; }
-  .control-box label { font-size:10px; }
-}
-
 </style>
 </head>
 
@@ -372,28 +140,20 @@ body.dark .error {
 
 <header class="topbar">
   <div class="app-title">قرآن ریویژن</div>
-
   <div class="top-actions">
-
     <button class="icon-btn" id="menuBtn" title="مزید اختیارات">⋮</button>
-
     <select id="surahSelect" aria-label="سورت منتخب کریں">
-      <option value="1">سورت ▾</option>
+      <option value="">سورت ▾</option>
     </select>
-
     <select id="paraSelect" aria-label="پارہ منتخب کریں">
       <option value="">پارہ ▾</option>
     </select>
-
     <button class="icon-btn" id="themeBtn" title="ڈارک یا لائٹ موڈ">☀</button>
-
   </div>
 </header>
 
 <main class="page-wrap">
-
   <section class="quran-paper">
-
     <div class="paper-header">
       <div id="surahHeading">سورۃ الفاتحہ</div>
       <div id="pageHeading">صفحہ 1</div>
@@ -404,44 +164,28 @@ body.dark .error {
       بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ
     </div>
 
-    <div id="quranText" class="quran-text">
-      <div class="loading">قرآن کا ڈیٹا لوڈ ہو رہا ہے...</div>
-    </div>
-
+    <div id="quranText" class="quran-text"></div>
   </section>
 
-  <div class="page-navigation">
-    <button type="button" disabled>اگلا صفحہ ←</button>
-    <span class="page-count">1 / 1</span>
-    <button type="button" disabled>→ پچھلا صفحہ</button>
-  </div>
-
   <section class="player">
-
     <div class="play-row">
-
       <button class="play-btn" id="playBtn" title="چلائیں">▶</button>
-
       <div class="speed-control">
         <button id="speedDown">−</button>
         <span class="speed-value" id="speedValue">1×</span>
         <button id="speedUp">+</button>
       </div>
-
     </div>
 
     <div class="repeat-grid">
-
       <div class="control-box">
         <label>Repeat Each Verse</label>
         <input id="eachRepeat" type="number" min="1" max="20" value="1">
       </div>
-
       <div class="control-box">
         <label>Verse Loop</label>
         <input id="surahRepeat" type="number" min="1" max="20" value="1">
       </div>
-
       <div class="control-box">
         <label>Range</label>
         <div class="range-inputs">
@@ -450,7 +194,6 @@ body.dark .error {
           <input id="rangeEnd" type="number" min="1" max="7" value="7">
         </div>
       </div>
-
     </div>
 
     <div class="pause-row">
@@ -465,11 +208,8 @@ body.dark .error {
         <option value="-1">Ayah duration</option>
       </select>
     </div>
-
     <div class="status" id="status">سورۃ الفاتحہ تیار ہے</div>
-
   </section>
-
 </main>
 
 <audio id="audio" preload="auto"></audio>
@@ -477,18 +217,146 @@ body.dark .error {
 <script>
 "use strict";
 
-/* ------------------------------
-   بنیادی فائلوں کے راستے
------------------------------- */
+/* =========================================
+   قرآن کا ڈیٹا: اسی فائل میں محفوظ ہے
+   اصل آڈیو فائل الگ audio فولڈر میں رہے گی
+========================================= */
 
-const DATA_URL = "./data/quran-data.json";
-const AUDIO_URL = "./audio/fatiha-ayub.mp3";
+const QURAN_DATA = {
+  schema_version:"1.0",
+  source:"fathia qari ayyob",
+  duration:59.03675,
+  models:{
+    asr:"large-v3-turbo",
+    aligner:"jonatasgrosman/wav2vec2-large-xlsr-53-arabic"
+  },
+  stats:{
+    asr_tokens:30,
+    runs:1,
+    segments:7,
+    words:29,
+    audio_covered_pct:82.7,
+    mean_confidence:0.9034,
+    repeats:0,
+    has_video:false
+  },
+  warnings:[],
+  attribution:"Qur'an text: Tanzil Project (https://tanzil.net), Creative Commons Attribution 3.0. Reproduced verbatim.",
+  segments:[
+    {
+      index:0,surah:1,ayah:1,
+      surah_name_ar:"الفاتحة",surah_name_en:"Al-Fatiha",
+      text_uthmani:"بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      text_imlaei:"بسم الله الرحمن الرحيم",
+      start:8.201,end:13.565,confidence:0.9242,
+      words:[
+        {surah:1,ayah:1,position:0,uthmani:"بِسْمِ",imlaei:"بسم",start:8.201,end:8.621,confidence:1.0,is_repeat:false,repeat_group:-1},
+        {surah:1,ayah:1,position:1,uthmani:"ٱللَّهِ",imlaei:"الله",start:8.621,end:9.462,confidence:0.8763,is_repeat:false,repeat_group:-1},
+        {surah:1,ayah:1,position:2,uthmani:"ٱلرَّحْمَٰنِ",imlaei:"الرحمن",start:9.462,end:10.623,confidence:0.9928,is_repeat:false,repeat_group:-1},
+        {surah:1,ayah:1,position:3,uthmani:"ٱلرَّحِيمِ",imlaei:"الرحيم",start:10.623,end:13.565,confidence:0.8277,is_repeat:false,repeat_group:-1}
+      ],
+      is_partial:false,is_repeat:false,repeat_group:-1,
+      ayah_word_start:0,ayah_word_end:4,label:"1:1"
+    },
+    {
+      index:1,surah:1,ayah:2,
+      surah_name_ar:"الفاتحة",surah_name_en:"Al-Fatiha",
+      text_uthmani:"ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ",
+      text_imlaei:"الحمد لله رب العالمين",
+      start:14.725,end:20.329,confidence:0.9075,
+      words:[
+        {surah:1,ayah:2,position:0,uthmani:"ٱلْحَمْدُ",imlaei:"الحمد",start:14.725,end:15.646,confidence:0.8073,is_repeat:false,repeat_group:-1},
+        {surah:1,ayah:2,position:1,uthmani:"لِلَّهِ",imlaei:"لله",start:15.646,end:16.606,confidence:1.0,is_repeat:false,repeat_group:-1},
+        {surah:1,ayah:2,position:2,uthmani:"رَبِّ",imlaei:"رب",start:16.606,end:17.167,confidence:1.0,is_repeat:false,repeat_group:-1},
+        {surah:1,ayah:2,position:3,uthmani:"ٱلْعَٰلَمِينَ",imlaei:"العالمين",start:17.167,end:20.329,confidence:0.8228,is_repeat:false,repeat_group:-1}
+      ],
+      is_partial:false,is_repeat:false,repeat_group:-1,
+      ayah_word_start:0,ayah_word_end:4,label:"1:2"
+    },
+    {
+      index:2,surah:1,ayah:3,
+      surah_name_ar:"الفاتحة",surah_name_en:"Al-Fatiha",
+      text_uthmani:"ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      text_imlaei:"الرحمن الرحيم",
+      start:21.369,end:25.112,confidence:0.8901,
+      words:[
+        {surah:1,ayah:3,position:0,uthmani:"ٱلرَّحْمَٰنِ",imlaei:"الرحمن",start:21.369,end:22.53,confidence:0.9827,is_repeat:false,repeat_group:-1},
+        {surah:1,ayah:3,position:1,uthmani:"ٱلرَّحِيمِ",imlaei:"الرحيم",start:22.53,end:25.112,confidence:0.7974,is_repeat:false,repeat_group:-1}
+      ],
+      is_partial:false,is_repeat:false,repeat_group:-1,
+      ayah_word_start:0,ayah_word_end:2,label:"1:3"
+    },
+    {
+      index:3,surah:1,ayah:4,
+      surah_name_ar:"الفاتحة",surah_name_en:"Al-Fatiha",
+      text_uthmani:"مَٰلِكِ يَوْمِ ٱلدِّينِ",
+      text_imlaei:"مالك يوم الدين",
+      start:26.292,end:30.035,confidence:0.8203,
+      words:[
+        {surah:1,ayah:4,position:0,uthmani:"مَٰلِكِ",imlaei:"مالك",start:26.292,end:27.153,confidence:0.9636,is_repeat:false,repeat_group:-1},
+        {surah:1,ayah:4,position:1,uthmani:"يَوْمِ",imlaei:"يوم",start:27.153,end:27.693,confidence:0.7653,is_repeat:false,repeat_group:-1},
+        {surah:1,ayah:4,position:2,uthmani:"ٱلدِّينِ",imlaei:"الدين",start:27.693,end:30.035,confidence:0.732,is_repeat:false,repeat_group:-1}
+      ],
+      is_partial:false,is_repeat:false,repeat_group:-1,
+      ayah_word_start:0,ayah_word_end:3,label:"1:4"
+    },
+    {
+      index:4,surah:1,ayah:5,
+      surah_name_ar:"الفاتحة",surah_name_en:"Al-Fatiha",
+      text_uthmani:"إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+      text_imlaei:"إياك نعبد وإياك نستعين",
+      start:31.036,end:36.94,confidence:0.9569,
+      words:[
+        {surah:1,ayah:5,position:0,uthmani:"إِيَّاكَ",imlaei:"إياك",start:31.036,end:32.077,confidence:0.9994,is_repeat:false,repeat_group:-1},
+        {surah:1,ayah:5,position:1,uthmani:"نَعْبُدُ",imlaei:"نعبد",start:32.077,end:32.897,confidence:0.9992,is_repeat:false,repeat_group:-1},
+        {surah:1,ayah:5,position:2,uthmani:"وَإِيَّاكَ",imlaei:"وإياك",start:32.897,end:34.098,confidence:0.9999,is_repeat:false,repeat_group:-1},
+        {surah:1,ayah:5,position:3,uthmani:"نَسْتَعِينُ",imlaei:"نستعين",start:34.098,end:36.94,confidence:0.8292,is_repeat:false,repeat_group:-1}
+      ],
+      is_partial:false,is_repeat:false,repeat_group:-1,
+      ayah_word_start:0,ayah_word_end:4,label:"1:5"
+    },
+    {
+      index:5,surah:1,ayah:6,
+      surah_name_ar:"الفاتحة",surah_name_en:"Al-Fatiha",
+      text_uthmani:"ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ",
+      text_imlaei:"اهدنا الصراط المستقيم",
+      start:37.981,end:42.745,confidence:0.9292,
+      words:[
+        {surah:1,ayah:6,position:0,uthmani:"ٱهْدِنَا",imlaei:"اهدنا",start:37.981,end:38.661,confidence:0.9909,is_repeat:false,repeat_group:-1},
+        {surah:1,ayah:6,position:1,uthmani:"ٱلصِّرَٰطَ",imlaei:"الصراط",start:38.661,end:39.702,confidence:0.9895,is_repeat:false,repeat_group:-1},
+        {surah:1,ayah:6,position:2,uthmani:"ٱلْمُسْتَقِيمَ",imlaei:"المستقيم",start:39.702,end:42.745,confidence:0.8072,is_repeat:false,repeat_group:-1}
+      ],
+      is_partial:false,is_repeat:false,repeat_group:-1,
+      ayah_word_start:0,ayah_word_end:3,label:"1:6"
+    },
+    {
+      index:6,surah:1,ayah:7,
+      surah_name_ar:"الفاتحة",surah_name_en:"Al-Fatiha",
+      text_uthmani:"صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ",
+      text_imlaei:"صراط الذين أنعمت عليهم غير المغضوب عليهم ولا الضالين",
+      start:43.985,end:58.296,confidence:0.8906,
+      words:[
+        {surah:1,ayah:7,position:0,uthmani:"صِرَٰطَ",imlaei:"صراط",start:43.985,end:44.766,confidence:0.8643,is_repeat:false,repeat_group:-1},
+        {surah:1,ayah:7,position:1,uthmani:"ٱلَّذِينَ",imlaei:"الذين",start:44.766,end:45.807,confidence:0.9213,is_repeat:false,repeat_group:-1},
+        {surah:1,ayah:7,position:2,uthmani:"أَنْعَمْتَ",imlaei:"أنعمت",start:45.807,end:46.828,confidence:0.9996,is_repeat:false,repeat_group:-1},
+        {surah:1,ayah:7,position:3,uthmani:"عَلَيْهِمْ",imlaei:"عليهم",start:46.828,end:47.828,confidence:0.9937,is_repeat:false,repeat_group:-1},
+        {surah:1,ayah:7,position:4,uthmani:"غَيْرِ",imlaei:"غير",start:47.828,end:48.309,confidence:1.0,is_repeat:false,repeat_group:-1},
+        {surah:1,ayah:7,position:5,uthmani:"ٱلْمَغْضُوبِ",imlaei:"المغضوب",start:48.309,end:49.61,confidence:0.8501,is_repeat:false,repeat_group:-1},
+        {surah:1,ayah:7,position:6,uthmani:"عَلَيْهِمْ",imlaei:"عليهم",start:49.61,end:50.63,confidence:0.9589,is_repeat:false,repeat_group:-1},
+        {surah:1,ayah:7,position:7,uthmani:"وَلَا",imlaei:"ولا",start:50.63,end:50.951,confidence:0.9111,is_repeat:false,repeat_group:-1},
+        {surah:1,ayah:7,position:8,uthmani:"ٱلضَّآلِّينَ",imlaei:"الضالين",start:50.951,end:58.296,confidence:0.5164,is_repeat:false,repeat_group:-1}
+      ],
+      is_partial:false,is_repeat:false,repeat_group:-1,
+      ayah_word_start:0,ayah_word_end:9,label:"1:7"
+    }
+  ]
+};
 
-/* ------------------------------
-   تمام 114 سورتوں کے نام
------------------------------- */
+/* =========================================
+   سورتوں اور پاروں کی فہرست
+========================================= */
 
-const surahNames = [
+const surahNames=[
 "الفاتحة","البقرة","آل عمران","النساء","المائدة",
 "الأنعام","الأعراف","الأنفال","التوبة","يونس",
 "هود","يوسف","الرعد","إبراهيم","الحجر",
@@ -514,313 +382,191 @@ const surahNames = [
 "المسد","الإخلاص","الفلق","الناس"
 ];
 
-/* سورتوں کی فہرست بنائیں */
+const surahSelect=document.getElementById("surahSelect");
+const paraSelect=document.getElementById("paraSelect");
 
-const surahSelect = document.getElementById("surahSelect");
-
-surahNames.forEach((name,index) => {
-  const option = document.createElement("option");
-  option.value = String(index + 1);
-  option.textContent = `${index + 1}. ${name}`;
-
-  // فی الحال صرف سورۃ الفاتحہ فعال ہے
-  if(index !== 0) option.disabled = true;
-
+surahNames.forEach((name,index)=>{
+  const option=document.createElement("option");
+  option.value=String(index+1);
+  option.textContent=(index+1)+". "+name;
+  if(index!==0) option.disabled=true;
   surahSelect.appendChild(option);
 });
 
-surahSelect.value = "1";
-
-/* پاروں کی فہرست بنائیں */
-
-const paraSelect = document.getElementById("paraSelect");
-
-for(let i=1;i<=30;i++) {
-  const option = document.createElement("option");
-  option.value = String(i);
-  option.textContent = `پارہ ${i}`;
+for(let i=1;i<=30;i++){
+  const option=document.createElement("option");
+  option.value=String(i);
+  option.textContent="پارہ "+i;
   paraSelect.appendChild(option);
 }
 
-paraSelect.value = "";
+/* =========================================
+   پلیئر کے متغیرات
+========================================= */
 
-/* ------------------------------
-   عناصر اور متغیرات
------------------------------- */
+const audio=document.getElementById("audio");
+const quranText=document.getElementById("quranText");
+const playBtn=document.getElementById("playBtn");
+const statusText=document.getElementById("status");
 
-const quranText = document.getElementById("quranText");
-const audio = document.getElementById("audio");
-const playBtn = document.getElementById("playBtn");
-const statusText = document.getElementById("status");
+const segments=QURAN_DATA.segments;
+let wordElements=[];
+let currentIndex=0;
+let activeSegment=null;
+let playing=false;
+let speed=1;
+let eachCount=1;
+let eachDone=0;
+let surahCount=1;
+let surahDone=0;
+let gapTimer=null;
+let wordMode=false;
+let wordEnd=0;
+let rangeMode=false;
+let segmentEnd=0;
 
-let segments = [];
-let currentIndex = 0;
-let activeSegment = null;
-let activeEnd = 0;
-let playing = false;
-let speed = 1;
-let eachCount = 1;
-let eachDone = 0;
-let surahCount = 1;
-let surahDone = 0;
-let rangeMode = false;
-let wordMode = false;
-let wordEnd = 0;
-let gapTimer = null;
-let wordElements = [];
+/* =========================================
+   قرآن کا متن دکھائیں
+========================================= */
 
-/* ------------------------------
-   محفوظ HTML متن
------------------------------- */
+function renderQuran(){
+  quranText.innerHTML="";
+  wordElements=[];
 
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#039;"
-  })[char]);
-}
+  // پہلی آیت بسم اللہ اوپر الگ دکھائی گئی ہے
+  segments.filter(s=>s.ayah!==1).forEach(segment=>{
 
-/* ------------------------------
-   قرآن کا ڈیٹا لوڈ کریں
------------------------------- */
+    segment.words.forEach(word=>{
+      const span=document.createElement("span");
+      span.className="word";
+      span.textContent=word.uthmani;
+      span.dataset.ayah=word.ayah;
+      span.dataset.position=word.position;
+      span.dataset.start=word.start;
+      span.dataset.end=word.end;
 
-async function loadQuranData() {
+      span.addEventListener("click",()=>playWord(word,segment));
 
-  quranText.innerHTML =
-    '<div class="loading">قرآن کا ڈیٹا لوڈ ہو رہا ہے...</div>';
-
-  try {
-
-    const response = await fetch(DATA_URL + "?v=1", {
-      cache:"no-store"
+      quranText.appendChild(span);
+      wordElements.push(span);
     });
 
-    if(!response.ok) {
-      throw new Error("JSON فائل نہیں ملی۔ HTTP " + response.status);
-    }
-
-    const data = await response.json();
-
-    if(!data || !Array.isArray(data.segments)) {
-      throw new Error("JSON فائل کا فارمیٹ درست نہیں ہے۔");
-    }
-
-    segments = data.segments
-      .filter(item => Number(item.surah) === 1)
-      .sort((a,b) => Number(a.ayah) - Number(b.ayah));
-
-    if(segments.length === 0) {
-      throw new Error("سورۃ الفاتحہ کا ڈیٹا موجود نہیں ہے۔");
-    }
-
-    renderQuran();
-
-    audio.src = AUDIO_URL;
-    audio.load();
-
-    statusText.textContent = "سورۃ الفاتحہ تیار ہے";
-
-  } catch(error) {
-
-    console.error(error);
-
-    quranText.innerHTML =
-      '<div class="error">قرآن کا ڈیٹا لوڈ نہیں ہو سکا۔<br>' +
-      escapeHTML(error.message) +
-      '<br><br>GitHub میں data/quran-data.json کا نام اور راستہ چیک کریں۔</div>';
-
-    statusText.textContent = "ڈیٹا لوڈ کرنے میں مسئلہ ہے";
-  }
-}
-
-/* ------------------------------
-   قرآن کی آیات دکھائیں
------------------------------- */
-
-function renderQuran() {
-
-  quranText.innerHTML = "";
-  wordElements = [];
-
-  // پہلی آیت بسم اللہ ہے، اوپر الگ دکھائی گئی ہے
-  const visibleSegments = segments.filter(
-    item => Number(item.ayah) !== 1
-  );
-
-  visibleSegments.forEach(segment => {
-
-    const words = Array.isArray(segment.words)
-      ? segment.words
-      : [];
-
-    if(words.length) {
-
-      words.forEach(word => {
-
-        const span = document.createElement("span");
-        span.className = "word";
-        span.textContent = word.uthmani || word.imlaei || "";
-        span.dataset.ayah = String(segment.ayah);
-        span.dataset.position = String(word.position);
-        span.dataset.start = String(word.start);
-        span.dataset.end = String(word.end);
-
-        span.addEventListener("click", () => {
-          playWord(word, segment);
-        });
-
-        quranText.appendChild(span);
-        wordElements.push(span);
-      });
-
-    } else {
-
-      const fallback = document.createElement("span");
-      fallback.textContent = segment.text_uthmani || "";
-      quranText.appendChild(fallback);
-    }
-
-    const marker = document.createElement("span");
-    marker.className = "ayah-end";
-    marker.textContent = String(segment.ayah);
+    const marker=document.createElement("span");
+    marker.className="ayah-end";
+    marker.textContent=String(segment.ayah);
     quranText.appendChild(marker);
-
     quranText.appendChild(document.createTextNode(" "));
   });
 }
 
-/* ------------------------------
-   آڈیو کی رفتار
------------------------------- */
+/* =========================================
+   رفتار
+========================================= */
 
-function updateSpeed() {
-  audio.playbackRate = speed;
-  document.getElementById("speedValue").textContent =
-    speed.toFixed(2).replace(/0+$/,"").replace(/\.$/,"") + "×";
+function updateSpeed(){
+  audio.playbackRate=speed;
+  document.getElementById("speedValue").textContent=
+    speed.toFixed(2).replace(/0+$/,"").replace(/\.$/,"")+"×";
 }
 
-document.getElementById("speedDown").addEventListener("click",() => {
-  speed = Math.max(0.5,Math.round((speed - 0.25)*100)/100);
+document.getElementById("speedDown").onclick=()=>{
+  speed=Math.max(0.5,Math.round((speed-0.25)*100)/100);
   updateSpeed();
-});
+};
 
-document.getElementById("speedUp").addEventListener("click",() => {
-  speed = Math.min(1.75,Math.round((speed + 0.25)*100)/100);
+document.getElementById("speedUp").onclick=()=>{
+  speed=Math.min(1.75,Math.round((speed+0.25)*100)/100);
   updateSpeed();
-});
+};
 
-/* ------------------------------
-   آیت کے الفاظ ہائی لائٹ کریں
------------------------------- */
+/* =========================================
+   رینج
+========================================= */
 
-function clearHighlight() {
-  wordElements.forEach(el => el.classList.remove("active"));
+function getPlayableSegments(){
+  if(!rangeMode) return segments;
+
+  let start=Number(document.getElementById("rangeStart").value);
+  let end=Number(document.getElementById("rangeEnd").value);
+
+  start=Math.max(1,Math.min(7,start));
+  end=Math.max(1,Math.min(7,end));
+
+  if(start>end) [start,end]=[end,start];
+
+  return segments.filter(s=>s.ayah>=start && s.ayah<=end);
 }
 
-function highlightCurrentWord() {
+/* =========================================
+   ہائی لائٹ
+========================================= */
 
+function clearHighlight(){
+  wordElements.forEach(el=>el.classList.remove("active"));
+}
+
+function highlightCurrentWord(){
   if(!activeSegment || wordMode) return;
-
-  const time = audio.currentTime;
 
   clearHighlight();
 
-  wordElements.forEach(el => {
-    const ayah = Number(el.dataset.ayah);
-    const start = Number(el.dataset.start);
-    const end = Number(el.dataset.end);
+  wordElements.forEach(el=>{
+    if(Number(el.dataset.ayah)!==activeSegment.ayah) return;
 
-    if(
-      ayah === Number(activeSegment.ayah) &&
-      time >= start &&
-      time <= end
-    ) {
+    const start=Number(el.dataset.start);
+    const end=Number(el.dataset.end);
+
+    if(audio.currentTime>=start && audio.currentTime<=end){
       el.classList.add("active");
     }
   });
 }
 
-/* ------------------------------
-   آڈیو سیگمنٹ چلائیں
------------------------------- */
+/* =========================================
+   آیت چلائیں
+========================================= */
 
-function getRange() {
-
-  let start = Number(document.getElementById("rangeStart").value);
-  let end = Number(document.getElementById("rangeEnd").value);
-
-  start = Math.max(1,Math.min(7,start));
-  end = Math.max(1,Math.min(7,end));
-
-  if(start > end) {
-    [start,end] = [end,start];
-  }
-
-  return {start,end};
-}
-
-function getPlayableSegments() {
-
-  const range = getRange();
-
-  if(rangeMode) {
-    return segments.filter(item =>
-      Number(item.ayah) >= range.start &&
-      Number(item.ayah) <= range.end
-    );
-  }
-
-  return segments;
-}
-
-function playSegment(index) {
-
-  const list = getPlayableSegments();
+function playSegment(index){
+  const list=getPlayableSegments();
 
   if(!list.length) return;
 
-  if(index >= list.length) {
+  if(index>=list.length){
     surahDone++;
 
-    if(surahDone < surahCount) {
-      currentIndex = 0;
-      eachDone = 0;
-      playSegment(currentIndex);
-    } else {
+    if(surahDone<surahCount){
+      currentIndex=0;
+      eachDone=0;
+      playSegment(0);
+    }else{
       stopPlayback("تلاوت مکمل ہو گئی ہے");
     }
-
     return;
   }
 
-  currentIndex = index;
-  activeSegment = list[currentIndex];
-  activeEnd = Number(activeSegment.end);
-  wordMode = false;
+  currentIndex=index;
+  activeSegment=list[index];
+  segmentEnd=activeSegment.end;
+  wordMode=false;
 
   clearHighlight();
 
-  audio.currentTime = Number(activeSegment.start);
-  audio.playbackRate = speed;
+  audio.currentTime=activeSegment.start;
+  audio.playbackRate=speed;
+  playing=true;
+  playBtn.textContent="Ⅱ";
+  statusText.textContent="آیت "+activeSegment.ayah+" جاری ہے";
 
-  playing = true;
-  playBtn.textContent = "Ⅱ";
-  statusText.textContent = "آیت " + activeSegment.ayah + " جاری ہے";
-
-  audio.play().catch(() => {
-    stopPlayback("آڈیو چلانے میں مسئلہ ہے۔ آڈیو فائل کا راستہ چیک کریں۔");
+  audio.play().catch(()=>{
+    stopPlayback("آڈیو نہیں چل سکی۔ آڈیو فائل کا راستہ چیک کریں۔");
   });
 }
 
-/* ------------------------------
-   اگلی آیت اور وقفہ
------------------------------- */
+/* =========================================
+   آیت ختم ہونے پر اگلا عمل
+========================================= */
 
-function finishSegment() {
-
+function finishSegment(){
   if(!playing) return;
 
   audio.pause();
@@ -828,266 +574,239 @@ function finishSegment() {
 
   eachDone++;
 
-  if(eachDone < eachCount) {
+  if(eachDone<eachCount){
     playSegment(currentIndex);
     return;
   }
 
-  eachDone = 0;
+  eachDone=0;
 
-  const pauseValue = Number(
-    document.getElementById("pauseSelect").value
-  );
+  const pauseValue=Number(document.getElementById("pauseSelect").value);
 
-  if(pauseValue === 0) {
-    playSegment(currentIndex + 1);
+  if(pauseValue===0){
+    playSegment(currentIndex+1);
     return;
   }
 
-  let delay = pauseValue * 1000;
+  let delay=pauseValue*1000;
 
-  if(pauseValue === -1) {
-    const duration = Math.max(
-      0,
-      (Number(activeSegment.end) - Number(activeSegment.start)) * 1000
-    );
-    delay = duration;
+  if(pauseValue===-1){
+    delay=Math.max(0,(activeSegment.end-activeSegment.start)*1000);
   }
 
-  statusText.textContent = "وقفہ...";
+  statusText.textContent="وقفہ...";
 
-  gapTimer = setTimeout(() => {
-    if(playing) playSegment(currentIndex + 1);
+  gapTimer=setTimeout(()=>{
+    gapTimer=null;
+    if(playing) playSegment(currentIndex+1);
   },delay);
 }
 
-/* ------------------------------
+/* =========================================
    آڈیو کی نگرانی
------------------------------- */
+========================================= */
 
-audio.addEventListener("timeupdate",() => {
-
+audio.addEventListener("timeupdate",()=>{
   if(!playing) return;
 
-  if(wordMode) {
-
-    if(audio.currentTime >= wordEnd) {
-      stopPlayback("لفظ مکمل");
+  if(wordMode){
+    if(audio.currentTime>=wordEnd){
+      pausePlayback();
+      statusText.textContent="منتخب لفظ مکمل";
     }
-
     return;
   }
 
   highlightCurrentWord();
 
-  if(activeSegment && audio.currentTime >= activeEnd) {
+  if(activeSegment && audio.currentTime>=segmentEnd){
     finishSegment();
   }
 });
 
-audio.addEventListener("error",() => {
-  if(playing) {
+audio.addEventListener("error",()=>{
+  if(playing){
     stopPlayback("آڈیو فائل نہیں ملی۔ audio/fatiha-ayub.mp3 چیک کریں۔");
   }
 });
 
-/* ------------------------------
-   چلائیں اور روکیں
------------------------------- */
+/* =========================================
+   چلائیں، روکیں اور بند کریں
+========================================= */
 
-function startPlayback() {
-
+function startPlayback(){
   if(!segments.length) return;
-
   if(playing) return;
 
-  if(audio.currentTime > 0 && audio.paused && activeSegment) {
-    playing = true;
-    playBtn.textContent = "Ⅱ";
-    audio.play().catch(() => {
-      stopPlayback("آڈیو چلانے میں مسئلہ ہے");
-    });
+  if(gapTimer){
+    clearTimeout(gapTimer);
+    gapTimer=null;
+    playSegment(currentIndex+1);
     return;
   }
 
-  if(currentIndex >= getPlayableSegments().length) {
-    currentIndex = 0;
-    surahDone = 0;
+  if(activeSegment && audio.currentTime>0 && audio.paused && !wordMode){
+    playing=true;
+    playBtn.textContent="Ⅱ";
+    audio.play().catch(()=>stopPlayback("آڈیو چلانے میں مسئلہ ہے"));
+    return;
+  }
+
+  if(currentIndex>=getPlayableSegments().length){
+    currentIndex=0;
+    surahDone=0;
   }
 
   playSegment(currentIndex);
 }
 
-function pausePlayback() {
-
-  playing = false;
+function pausePlayback(){
+  playing=false;
   audio.pause();
 
-  if(gapTimer) {
+  if(gapTimer){
     clearTimeout(gapTimer);
-    gapTimer = null;
+    gapTimer=null;
   }
 
-  playBtn.textContent = "▶";
-  statusText.textContent = "تلاوت روک دی گئی ہے";
+  playBtn.textContent="▶";
+  statusText.textContent="تلاوت روک دی گئی ہے";
 }
 
-function stopPlayback(message = "تلاوت بند ہے") {
-
-  playing = false;
-  wordMode = false;
-
+function stopPlayback(message="تلاوت بند ہے"){
+  playing=false;
+  wordMode=false;
   audio.pause();
 
-  if(gapTimer) {
+  if(gapTimer){
     clearTimeout(gapTimer);
-    gapTimer = null;
+    gapTimer=null;
   }
 
-  audio.currentTime = 0;
-  currentIndex = 0;
-  eachDone = 0;
-  surahDone = 0;
-  activeSegment = null;
+  audio.currentTime=0;
+  currentIndex=0;
+  eachDone=0;
+  surahDone=0;
+  activeSegment=null;
 
   clearHighlight();
-
-  playBtn.textContent = "▶";
-  statusText.textContent = message;
+  playBtn.textContent="▶";
+  statusText.textContent=message;
 }
 
-playBtn.addEventListener("click",() => {
-  if(playing) {
-    pausePlayback();
-  } else {
-    startPlayback();
-  }
-});
+playBtn.onclick=()=>{
+  if(playing) pausePlayback();
+  else startPlayback();
+};
 
-/* ------------------------------
-   لفظ پر ٹچ کرنے سے آڈیو
------------------------------- */
+/* =========================================
+   لفظ پر ٹچ کرکے چلانا
+========================================= */
 
-function playWord(word,segment) {
-
+function playWord(word,segment){
   if(!Number.isFinite(Number(word.start)) ||
-     !Number.isFinite(Number(word.end))) {
-    return;
-  }
+     !Number.isFinite(Number(word.end))) return;
 
-  if(gapTimer) {
+  if(gapTimer){
     clearTimeout(gapTimer);
-    gapTimer = null;
+    gapTimer=null;
   }
 
-  playing = true;
-  wordMode = true;
-  activeSegment = segment;
-  wordEnd = Number(word.end);
+  playing=true;
+  wordMode=true;
+  activeSegment=segment;
+  wordEnd=Number(word.end);
 
-  audio.currentTime = Number(word.start);
-  audio.playbackRate = speed;
+  audio.currentTime=Number(word.start);
+  audio.playbackRate=speed;
 
   clearHighlight();
 
-  wordElements.forEach(el => {
+  wordElements.forEach(el=>{
     if(
-      Number(el.dataset.ayah) === Number(word.ayah) &&
-      Number(el.dataset.position) === Number(word.position)
-    ) {
+      Number(el.dataset.ayah)===Number(word.ayah) &&
+      Number(el.dataset.position)===Number(word.position)
+    ){
       el.classList.add("active");
     }
   });
 
-  playBtn.textContent = "Ⅱ";
-  statusText.textContent = "منتخب لفظ چل رہا ہے";
+  playBtn.textContent="Ⅱ";
+  statusText.textContent="منتخب لفظ چل رہا ہے";
 
-  audio.play().catch(() => {
+  audio.play().catch(()=>{
     stopPlayback("آڈیو چلانے میں مسئلہ ہے");
   });
 }
 
-/* ------------------------------
+/* =========================================
    تکرار کی تعداد
------------------------------- */
+========================================= */
 
-document.getElementById("eachRepeat").addEventListener("change",event => {
-  eachCount = Math.max(1,Math.min(20,Number(event.target.value) || 1));
-  event.target.value = eachCount;
-});
+document.getElementById("eachRepeat").onchange=e=>{
+  eachCount=Math.max(1,Math.min(20,Number(e.target.value)||1));
+  e.target.value=eachCount;
+};
 
-document.getElementById("surahRepeat").addEventListener("change",event => {
-  surahCount = Math.max(1,Math.min(20,Number(event.target.value) || 1));
-  event.target.value = surahCount;
-});
+document.getElementById("surahRepeat").onchange=e=>{
+  surahCount=Math.max(1,Math.min(20,Number(e.target.value)||1));
+  e.target.value=surahCount;
+};
 
-/* Range کو فعال یا غیر فعال کریں */
+function updateRange(){
+  rangeMode=true;
+  stopPlayback("منتخب آیات کی رینج تیار ہے");
+}
 
-document.getElementById("rangeStart").addEventListener("change",() => {
-  rangeMode = true;
-  stopPlayback("رینج منتخب ہے");
-});
+document.getElementById("rangeStart").onchange=updateRange;
+document.getElementById("rangeEnd").onchange=updateRange;
 
-document.getElementById("rangeEnd").addEventListener("change",() => {
-  rangeMode = true;
-  stopPlayback("رینج منتخب ہے");
-});
+/* =========================================
+   سورت اور پارہ منتخب کرنا
+========================================= */
 
-/* ------------------------------
-   سورت منتخب کرنا
------------------------------- */
-
-surahSelect.addEventListener("change",() => {
-
-  if(surahSelect.value !== "1") {
-    surahSelect.value = "1";
+surahSelect.onchange=()=>{
+  if(surahSelect.value!=="1"){
+    surahSelect.value="1";
     return;
   }
 
   stopPlayback("سورۃ الفاتحہ منتخب ہے");
-  document.getElementById("surahHeading").textContent = "سورۃ الفاتحہ";
-});
+  document.getElementById("surahHeading").textContent="سورۃ الفاتحہ";
+};
 
-/* پارہ منتخب کرنے کا انٹرفیس فی الحال تیار ہے۔
-   پاروں کی آیات کی تقسیم بعد میں مقرر کی جائے گی۔ */
-
-paraSelect.addEventListener("change",() => {
-  if(paraSelect.value) {
-    document.getElementById("paraHeading").textContent =
-      "پارہ " + paraSelect.value;
-  } else {
-    document.getElementById("paraHeading").textContent = "پارہ 1";
+paraSelect.onchange=()=>{
+  if(paraSelect.value){
+    document.getElementById("paraHeading").textContent="پارہ "+paraSelect.value;
+  }else{
+    document.getElementById("paraHeading").textContent="پارہ 1";
   }
-});
+};
 
-/* ------------------------------
-   ڈارک / لائٹ موڈ
------------------------------- */
+/* =========================================
+   ڈارک اور لائٹ موڈ
+========================================= */
 
-document.getElementById("themeBtn").addEventListener("click",() => {
-
+document.getElementById("themeBtn").onclick=()=>{
   document.body.classList.toggle("dark");
+  document.getElementById("themeBtn").textContent=
+    document.body.classList.contains("dark")?"☾":"☀";
+};
 
-  document.getElementById("themeBtn").textContent =
-    document.body.classList.contains("dark") ? "☾" : "☀";
-});
+/* مینو کا بٹن فی الحال خالی ہے؛
+   اس میں بعد میں ترتیبات شامل کی جائیں گی۔ */
+document.getElementById("menuBtn").onclick=()=>{};
 
-/* تین نقطوں کا بٹن
-   اضافی اختیارات بعد میں شامل کیے جائیں گے۔ */
+/* =========================================
+   ایپ شروع کریں
+========================================= */
 
-document.getElementById("menuBtn").addEventListener("click",() => {
-  // فی الحال کوئی غیر ضروری پاپ اَپ نہیں کھولا جائے گا۔
-});
+audio.src="./audio/fatiha-ayub.mp3";
+audio.load();
 
-/* رفتار شروع میں 1× */
-
+renderQuran();
 updateSpeed();
 
-/* قرآن کا ڈیٹا لوڈ کریں */
-
-loadQuranData();
-
 </script>
-
 </body>
 </html>
