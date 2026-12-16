@@ -100,6 +100,10 @@ body.dark .paper-header{color:#d9c18a}
   margin:7px 0;
   min-height:1.8em;
 }
+.quran-line:first-child{
+  border-bottom:1px solid rgba(196,154,67,.55);
+  padding-bottom:7px;margin-bottom:13px;
+}
 
 .word{
   cursor:pointer;
@@ -502,6 +506,7 @@ let appliedPause=0;
 let gapTimer=null;
 let wordMode=false;
 let wordEnd=0;
+let singleAyahMode=false;
 let rangeMode=false;
 let segmentEnd=0;
 
@@ -704,6 +709,12 @@ function finishSegment(){
   audio.pause();
   clearHighlight();
 
+  if(singleAyahMode){
+    singleAyahMode=false;
+    stopPlayback("منتخب آیت مکمل ہو گئی");
+    return;
+  }
+
   eachDone++;
 
   if(eachDone<eachCount){
@@ -769,6 +780,7 @@ audio.addEventListener("error",()=>{
 function startPlayback(){
   if(!segments.length) return;
   if(playing) return;
+  singleAyahMode=false;
 
   if(gapTimer){
     clearTimeout(gapTimer);
@@ -808,6 +820,7 @@ function pausePlayback(){
 function stopPlayback(message="تلاوت بند ہے"){
   playing=false;
   wordMode=false;
+  singleAyahMode=false;
   audio.pause();
 
   if(gapTimer){
@@ -859,6 +872,8 @@ function playAyah(ayahNumber){
   eachDone = 0;
   surahDone = 0;
   wordMode = false;
+  singleAyahMode = true;
+  eachCount = 1;
 
   playSegment(index);
 }
