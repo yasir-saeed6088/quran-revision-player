@@ -103,10 +103,17 @@ body.dark .paper-header{color:#477f87;background:#f7fbfa}
   border-bottom:1px solid rgba(91,157,166,.42);
 }
 .quran-line:last-child{border-bottom:0}
-.quran-line:first-child{
-  display:table;margin:0 auto 7px;padding:2px 25px 5px;
+.quran-line.bismillah-line{
+  display:table;margin:0 auto 7px;padding:5px 24px 8px;
   min-width:72%;border:1px solid #8dcbd0;border-radius:40px;
   color:#477f87;background:rgba(121,195,201,.09);
+  white-space:nowrap;
+}
+.bismillah-text{
+  font-family:'Amiri','Noto Naskh Arabic',serif;
+  font-size:1.12em;font-weight:700;letter-spacing:0;
+  word-spacing:0;line-height:1.8;display:inline-block;
+  direction:rtl;unicode-bidi:isolate;
 }
 
 .word{
@@ -535,10 +542,28 @@ function renderQuran(){
   quranText.innerHTML = "";
   wordElements = [];
 
-  FATIHA_LAYOUT.forEach(lineParts => {
+  FATIHA_LAYOUT.forEach((lineParts, lineIndex) => {
 
     const line = document.createElement("div");
     line.className = "quran-line";
+    if(lineIndex === 0) line.classList.add("bismillah-line");
+
+    // بسم اللہ کو الگ ایک مکمل عربی عبارت کے طور پر دکھائیں،
+    // تاکہ الفاظ کے ٹکڑوں اور غیر ضروری فاصلوں سے لکھاوٹ متاثر نہ ہو۔
+    if(lineIndex === 0){
+      const bismillah = document.createElement("span");
+      bismillah.className = "bismillah-text";
+      bismillah.textContent = segments[0].text_uthmani;
+      bismillah.addEventListener("click", () => playAyah(1));
+      line.appendChild(bismillah);
+      const marker = document.createElement("span");
+      marker.className = "ayah-end";
+      marker.textContent = "1";
+      marker.addEventListener("click", () => playAyah(1));
+      line.appendChild(marker);
+      quranText.appendChild(line);
+      return;
+    }
 
     lineParts.forEach(part => {
 
