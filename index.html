@@ -573,6 +573,7 @@ let rangeMode=false;
 let segmentEnd=0;
 let pausedDuringGap=false;
 let drillActive=false;
+let segmentFinished=false;
 
 
 /* =========================================
@@ -749,6 +750,7 @@ function playSegment(index){
   }
 
   currentIndex=index;
+  segmentFinished=false;
   activeSegment=list[index];
   segmentEnd=activeSegment.end;
   wordMode=false;
@@ -771,7 +773,10 @@ function playSegment(index){
 ========================================= */
 
 function finishSegment(){
-  if(!playing) return;
+  // timeupdate کئی مرتبہ آخری وقت پر چل سکتا ہے؛ ایک آیت کو صرف ایک بار ختم شمار کریں۔
+  if(!playing || segmentFinished) return;
+  segmentFinished=true;
+  playing=false;
 
   audio.pause();
   clearHighlight();
@@ -806,9 +811,14 @@ function finishSegment(){
 
   statusText.textContent="وقفہ...";
 
+  // وقفے کے دوران playing=false رہے گا تاکہ آخری آیت کا timeupdate
+  // دوبارہ finishSegment چلا کر اگلی آیت کو skip نہ کر دے۔
   gapTimer=setTimeout(()=>{
     gapTimer=null;
-    if(playing) playSegment(currentIndex+1);
+    if(!pausedDuringGap){
+      playing=true;
+      playSegment(currentIndex+1);
+    }
   },delay);
 }
 
@@ -851,6 +861,7 @@ function startPlayback(){
 
   if(pausedDuringGap){
     pausedDuringGap=false;
+    playing=true;
     playSegment(currentIndex+1);
     return;
   }
@@ -902,6 +913,7 @@ function stopPlayback(message="تلاوت بند ہے"){
     gapTimer=null;
   }
   pausedDuringGap=false;
+  segmentFinished=false;
 
   audio.currentTime=0;
   currentIndex=0;
