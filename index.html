@@ -156,6 +156,32 @@ body.dark .settings-title{color:#d9c18a}
 .apply-row{display:flex;justify-content:center;margin-top:10px}
 .apply-btn{background:var(--green);color:white;border:0;border-radius:7px;padding:8px 22px;font-size:13px}
 .note{font-size:10px;color:var(--muted);line-height:1.8;margin-top:7px}
+.drill-toggle{
+  width:100%;display:flex;align-items:center;justify-content:space-between;
+  padding:10px 12px;margin-top:11px;background:var(--control);
+  border:1px solid var(--green);color:var(--green);font-size:13px;font-weight:bold;
+}
+body.dark .drill-toggle{color:#d9c18a;border-color:#789c87}
+.drill-panel{margin-top:11px;padding:11px;border:1px solid var(--border);border-radius:8px;background:var(--control)}
+.drill-panel[hidden],.playback-tools[hidden]{display:none!important}
+.drill-intro{font-size:11px;color:var(--muted);line-height:1.8;margin:0 0 9px}
+.drill-range{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}
+.drill-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;direction:rtl}
+.drill-field{display:flex;flex-direction:column;gap:6px;min-width:0;text-align:center;font-size:11px;color:var(--muted)}
+.drill-field select,.drill-range input{
+  width:100%;min-width:0;padding:7px 4px;border:1px solid var(--border);
+  border-radius:6px;background:var(--paper);color:var(--text);font-size:12px;text-align:center;
+}
+.drill-range label{display:flex;flex-direction:column;gap:5px;font-size:11px;color:var(--muted)}
+.drill-start{width:100%;margin-top:12px;padding:9px;background:var(--green);color:white;border:0;border-radius:7px;font-size:13px}
+.volume-row{display:flex;align-items:center;gap:9px;margin-top:10px;font-size:11px;color:var(--muted)}
+.volume-row input{flex:1;min-width:0;accent-color:var(--green)}
+.playback-tools{margin-top:11px;padding-top:10px;border-top:1px solid var(--border)}
+.playback-status{font-size:11px;color:var(--muted);text-align:center;margin-bottom:9px}
+.playback-buttons{display:flex;align-items:center;justify-content:center;gap:10px}
+.playback-buttons button{width:42px;height:40px;font-size:17px}
+.playback-buttons .main-play{background:var(--green);color:white;border:0}
+.playback-buttons .stop-play{color:#b43c36}
 .menu-panel{display:none;background:var(--paper);border:1px solid var(--border);border-radius:8px;padding:10px;margin:9px auto;max-width:560px;font-size:12px}
 .menu-panel.open{display:block}
 
@@ -262,44 +288,68 @@ body.dark .settings-title{color:#d9c18a}
       </div>
     </div>
 
-    <div class="settings-title">تلاوت اور تکرار کی ترتیبات</div>
-    <div class="settings-grid">
-      <label class="setting-field">طریقۂ تلاوت
-        <select id="playMode">
-          <option value="normal">مسلسل تلاوت</option>
-          <option value="each">آیت بہ آیت تکرار</option>
-          <option value="range">منتخب رینج کی تکرار</option>
-        </select>
-      </label>
-      <label class="setting-field">ہر آیت کی تکرار
-        <input id="eachRepeat" type="number" min="1" max="20" value="1">
-      </label>
-      <label class="setting-field">رینج کی تکرار
-        <input id="surahRepeat" type="number" min="1" max="20" value="1">
-      </label>
-      <label class="setting-field">وقفہ
-        <select id="pauseSelect">
-          <option value="0" selected>کوئی وقفہ نہیں</option>
-          <option value="1">1 سیکنڈ</option>
-          <option value="2">2 سیکنڈ</option>
-          <option value="3">3 سیکنڈ</option>
-          <option value="5">5 سیکنڈ</option>
-          <option value="10">10 سیکنڈ</option>
-          <option value="-1">آیت کے دورانیے کے برابر</option>
-        </select>
-      </label>
-      <label class="setting-field">آیت نمبر سے
-        <input id="rangeStart" type="number" min="1" max="7" value="1">
-      </label>
-      <label class="setting-field">آیت نمبر تک
-        <input id="rangeEnd" type="number" min="1" max="7" value="7">
-      </label>
-      <label class="setting-field">آڈیو والیوم
-        <input id="volumeControl" type="range" min="0" max="1" step="0.05" value="1">
-      </label>
+    <div class="volume-row">
+      <span>آڈیو والیوم</span>
+      <input id="volumeControl" type="range" min="0" max="1" step="0.05" value="1">
+      <span id="volumeValue">100%</span>
     </div>
-    <div class="apply-row"><button class="apply-btn" id="applySettings">اطلاق کریں</button></div>
-    <div class="note">ترتیبات تبدیل کرنے کے بعد انہیں فعال کرنے کے لیے «اطلاق کریں» دبائیں۔ فی الحال آڈیو صرف سورۃ الفاتحہ اور قاری ایوب برماوی کی دستیاب ہے۔</div>
+
+    <button class="drill-toggle" id="drillToggle" aria-expanded="false">
+      <span>آیات کی مشق</span><span id="drillChevron">⌄</span>
+    </button>
+
+    <section class="drill-panel" id="drillPanel" hidden>
+      <div class="settings-title">مشق کے لیے آیات منتخب کریں</div>
+      <p class="drill-intro">جس آیت سے تلاوت شروع کرنی ہے اور جس آیت پر ختم کرنی ہے، ان کے نمبر درج کریں۔</p>
+      <div class="drill-range">
+        <label>شروع کی آیت
+          <input id="rangeStart" type="number" min="1" max="7" value="1">
+        </label>
+        <label>آخری آیت
+          <input id="rangeEnd" type="number" min="1" max="7" value="7">
+        </label>
+      </div>
+      <div class="settings-title">تکرار اور وقفے کی ترتیبات</div>
+      <div class="drill-fields">
+        <label class="drill-field">ہر آیت کی تکرار
+          <select id="eachRepeat">
+            <option value="1">1×</option><option value="2">2×</option><option value="3" selected>3×</option>
+            <option value="4">4×</option><option value="5">5×</option><option value="6">6×</option>
+            <option value="7">7×</option><option value="8">8×</option><option value="9">9×</option>
+            <option value="10">10×</option><option value="15">15×</option><option value="20">20×</option>
+          </select>
+        </label>
+        <label class="drill-field">رینج کی تکرار
+          <select id="surahRepeat">
+            <option value="1">1×</option><option value="2" selected>2×</option><option value="3">3×</option>
+            <option value="4">4×</option><option value="5">5×</option><option value="6">6×</option>
+            <option value="7">7×</option><option value="8">8×</option><option value="9">9×</option>
+            <option value="10">10×</option><option value="15">15×</option><option value="20">20×</option>
+          </select>
+        </label>
+        <label class="drill-field">آیات کے درمیان وقفہ
+          <select id="pauseSelect">
+            <option value="0" selected>0 سیکنڈ</option>
+            <option value="1">1 سیکنڈ</option><option value="2">2 سیکنڈ</option>
+            <option value="3">3 سیکنڈ</option><option value="4">4 سیکنڈ</option>
+            <option value="5">5 سیکنڈ</option><option value="10">10 سیکنڈ</option>
+            <option value="-1">آیت کے دورانیے کے برابر</option>
+          </select>
+        </label>
+      </div>
+      <button class="drill-start" id="startDrill">مشق شروع کریں</button>
+      <div class="note">مثلاً ہر آیت 3 مرتبہ پڑھی جائے گی، پھر اگلی آیت آئے گی۔ منتخب رینج مکمل ہونے پر پوری رینج مقررہ تعداد کے مطابق دوبارہ دہرائی جائے گی۔</div>
+    </section>
+
+    <section class="playback-tools" id="playbackTools" hidden>
+      <div class="playback-status" id="drillStatus">مشق جاری ہے</div>
+      <div class="playback-buttons">
+        <button id="previousAyah" title="پچھلی آیت" aria-label="پچھلی آیت">⏮</button>
+        <button id="pauseDrill" class="main-play" title="وقفہ" aria-label="وقفہ">Ⅱ</button>
+        <button id="nextAyah" title="اگلی آیت" aria-label="اگلی آیت">⏭</button>
+        <button id="stopDrill" class="stop-play" title="مشق بند کریں" aria-label="مشق بند کریں">■</button>
+      </div>
+    </section>
     <div class="status" id="status">سورۃ الفاتحہ تیار ہے</div>
   </section>
 </main>
@@ -521,6 +571,8 @@ let wordEnd=0;
 let singleAyahMode=false;
 let rangeMode=false;
 let segmentEnd=0;
+let pausedDuringGap=false;
+let drillActive=false;
 
 
 /* =========================================
@@ -749,7 +801,7 @@ function finishSegment(){
   let delay=pauseValue*1000;
 
   if(pauseValue===-1){
-    delay=Math.max(0,(activeSegment.end-activeSegment.start)*1000);
+    delay=Math.max(0,((activeSegment.end-activeSegment.start)/speed)*1000);
   }
 
   statusText.textContent="وقفہ...";
@@ -797,6 +849,12 @@ function startPlayback(){
   if(playing) return;
   singleAyahMode=false;
 
+  if(pausedDuringGap){
+    pausedDuringGap=false;
+    playSegment(currentIndex+1);
+    return;
+  }
+
   if(gapTimer){
     clearTimeout(gapTimer);
     gapTimer=null;
@@ -826,6 +884,7 @@ function pausePlayback(){
   if(gapTimer){
     clearTimeout(gapTimer);
     gapTimer=null;
+    pausedDuringGap=true;
   }
 
   playBtn.textContent="▶";
@@ -842,6 +901,7 @@ function stopPlayback(message="تلاوت بند ہے"){
     clearTimeout(gapTimer);
     gapTimer=null;
   }
+  pausedDuringGap=false;
 
   audio.currentTime=0;
   currentIndex=0;
@@ -897,31 +957,82 @@ function playAyah(ayahNumber){
    تکرار کی تعداد
 ========================================= */
 
-document.getElementById("applySettings").onclick=()=>{
-  const mode=document.getElementById("playMode").value;
-  const clamp=(v,min,max)=>Math.max(min,Math.min(max,Number(v)||min));
-  let start=clamp(document.getElementById("rangeStart").value,1,7);
-  let end=clamp(document.getElementById("rangeEnd").value,1,7);
-  if(start>end)[start,end]=[end,start];
-  document.getElementById("rangeStart").value=start;
-  document.getElementById("rangeEnd").value=end;
-  eachCount=clamp(document.getElementById("eachRepeat").value,1,20);
-  surahCount=clamp(document.getElementById("surahRepeat").value,1,20);
-  document.getElementById("eachRepeat").value=eachCount;
-  document.getElementById("surahRepeat").value=surahCount;
-  appliedMode=mode;
+function readDrillSettings(){
+  const start=Number(document.getElementById("rangeStart").value);
+  const end=Number(document.getElementById("rangeEnd").value);
+  if(!Number.isInteger(start)||!Number.isInteger(end)||start<1||end>7||start>end){
+    statusText.textContent="آیات کے درست نمبر درج کریں؛ آخری آیت شروع کی آیت سے کم نہ ہو۔";
+    return false;
+  }
   appliedRangeStart=start;
   appliedRangeEnd=end;
+  eachCount=Math.max(1,Math.min(20,Number(document.getElementById("eachRepeat").value)||1));
+  surahCount=Math.max(1,Math.min(20,Number(document.getElementById("surahRepeat").value)||1));
   appliedPause=Number(document.getElementById("pauseSelect").value);
-  rangeMode=mode==="range";
-  if(mode==="normal"){eachCount=1;surahCount=1;}
-  if(mode==="each") surahCount=1;
-  if(mode==="range") eachCount=1;
-  stopPlayback(mode==="range"?"منتخب آیات کی رینج لاگو ہو گئی":mode==="each"?"آیت بہ آیت تکرار لاگو ہو گئی":"مسلسل تلاوت لاگو ہو گئی");
+  appliedMode="range";
+  rangeMode=true;
+  return true;
+}
+
+document.getElementById("drillToggle").onclick=()=>{
+  const panel=document.getElementById("drillPanel");
+  const open=panel.hidden;
+  panel.hidden=!open;
+  document.getElementById("drillToggle").setAttribute("aria-expanded",String(open));
+  document.getElementById("drillChevron").textContent=open?"⌃":"⌄";
+};
+
+document.getElementById("startDrill").onclick=()=>{
+  if(!readDrillSettings()) return;
+  stopPlayback("مشق شروع ہو رہی ہے");
+  drillActive=true;
+  document.getElementById("drillPanel").hidden=true;
+  document.getElementById("drillToggle").hidden=true;
+  document.getElementById("playbackTools").hidden=false;
+  document.getElementById("drillStatus").textContent=
+    "آیات "+appliedRangeStart+" تا "+appliedRangeEnd+" کی مشق";
+  startPlayback();
+};
+
+document.getElementById("pauseDrill").onclick=()=>{
+  if(playing){
+    pausePlayback();
+    document.getElementById("pauseDrill").textContent="▶";
+    document.getElementById("drillStatus").textContent="مشق روک دی گئی ہے";
+  }else{
+    startPlayback();
+    document.getElementById("pauseDrill").textContent="Ⅱ";
+    document.getElementById("drillStatus").textContent="مشق جاری ہے";
+  }
+};
+
+function jumpDrill(delta){
+  if(!drillActive) return;
+  if(gapTimer){clearTimeout(gapTimer);gapTimer=null;}
+  pausedDuringGap=false;
+  const target=Math.max(0,Math.min(getPlayableSegments().length-1,currentIndex+delta));
+  eachDone=0;
+  surahDone=0;
+  singleAyahMode=false;
+  playSegment(target);
+  document.getElementById("pauseDrill").textContent="Ⅱ";
+}
+document.getElementById("previousAyah").onclick=()=>jumpDrill(-1);
+document.getElementById("nextAyah").onclick=()=>jumpDrill(1);
+
+document.getElementById("stopDrill").onclick=()=>{
+  stopPlayback("مشق بند کر دی گئی ہے");
+  drillActive=false;
+  document.getElementById("playbackTools").hidden=true;
+  document.getElementById("drillToggle").hidden=false;
+  document.getElementById("drillPanel").hidden=false;
+  document.getElementById("drillToggle").setAttribute("aria-expanded","true");
+  document.getElementById("drillChevron").textContent="⌃";
 };
 
 document.getElementById("volumeControl").oninput=e=>{
   audio.volume=Number(e.target.value);
+  document.getElementById("volumeValue").textContent=Math.round(audio.volume*100)+"%";
 };
 
 /* =========================================
