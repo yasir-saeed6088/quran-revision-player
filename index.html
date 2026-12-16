@@ -616,6 +616,7 @@ function playSegment(index){
   }
 
   currentIndex=index;
+  document.getElementById("playbackTools").hidden=false;
   segmentFinished=false;
   activeSegment=list[index];
   segmentEnd=activeSegment.end;
@@ -789,6 +790,7 @@ function stopPlayback(message="تلاوت بند ہے"){
   activeSegment=null;
 
   clearHighlight();
+  document.getElementById("playbackTools").hidden=true;
   playBtn.textContent="▶";
   statusText.textContent=message;
 }
