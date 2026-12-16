@@ -10,12 +10,10 @@
 :root{--green:#103e32;--green2:#185b48;--green3:#e9f1ec;--gold:#c5a15b;--gold2:#e8d7ad;--ink:#202923;--muted:#78827b;--paper:#fbfaf5;--surface:#fff;--line:#e8e8df;--shadow:0 14px 40px rgba(16,62,50,.09)}
 *{box-sizing:border-box}body{margin:0;background:#f1f3ee;color:var(--ink);font-family:"DM Sans",system-ui,sans-serif}
 .app{width:min(100%,680px);min-height:100svh;margin:auto;background:#f8f8f3;position:relative;overflow:hidden;padding-bottom:28px}
-.topbar{height:62px;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 17px;box-shadow:0 5px 20px #103e3220}
-.brand{display:flex;align-items:center;gap:9px}.brand-mark{width:32px;height:32px;border:1px solid #c5a15b99;border-radius:10px;display:grid;place-items:center;color:var(--gold2);font-family:"Amiri",serif;font-size:20px}
+.topbar{height:66px;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,#0d382e 0%,#155441 55%,#103e32 100%);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 17px;border-radius:0 0 15px 15px;border-bottom:1px solid #c5a15b99;box-shadow:0 7px 22px #103e3218}.topbar:before{content:"القرآن المجيد";position:absolute;z-index:-1;left:50%;top:50%;transform:translate(-50%,-54%);white-space:nowrap;font-family:"Amiri",serif;font-size:38px;font-weight:700;letter-spacing:1px;color:#e8d7ad;opacity:.105;pointer-events:none}.topbar:after{content:"";position:absolute;z-index:-1;left:22%;right:22%;bottom:0;height:1px;background:linear-gradient(90deg,transparent,#e8d7ad80,transparent;pointer-events:none}
+.brand{display:flex;align-items:center;gap:9px;position:relative;z-index:1}.brand-mark{width:32px;height:32px;border:1px solid #c5a15b99;border-radius:10px;display:grid;place-items:center;color:var(--gold2);font-family:"Amiri",serif;font-size:20px}
 .brand-name{font-weight:700;font-size:14px}.brand-sub{font-size:8px;color:#d4e1da;margin-top:2px;letter-spacing:1.2px}
-.top-actions{display:flex;align-items:center;gap:7px}.lang,.icon-btn{border:1px solid #ffffff35;background:#ffffff12;color:#fff;border-radius:9px;height:31px;padding:0 9px;font:600 10px "DM Sans",sans-serif}.icon-btn{width:31px;padding:0;font-size:14px}
-.intro{padding:20px 18px 14px;background:linear-gradient(150deg,#103e32,#185b48);color:white;border-radius:0 0 23px 23px}
-.eyebrow{font-size:9px;letter-spacing:1.6px;color:#e2cc9b;margin-bottom:5px}.intro h1{font-family:"Amiri",serif;font-size:25px;font-weight:700;margin:0 0 3px}.intro p{font-size:11px;color:#d6e4dc;margin:0;line-height:1.8}.ornament{height:1px;background:linear-gradient(90deg,transparent,#c5a15b99,transparent);margin-top:14px}
+.top-actions{display:flex;align-items:center;gap:7px;position:relative;z-index:1}.lang,.icon-btn{border:1px solid #ffffff35;background:#ffffff12;color:#fff;border-radius:9px;height:31px;padding:0 9px;font:600 10px "DM Sans",sans-serif}.icon-btn{width:31px;padding:0;font-size:14px}
 .section{padding:16px 15px 0}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}.section-title{font-size:12px;font-weight:700;color:var(--green)}.section-note{font-size:9px;color:var(--muted)}
 .selection-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.select-card{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:10px 12px;box-shadow:0 4px 13px #183b280c}
 .select-label{font-size:9px;color:var(--muted);margin-bottom:6px}.select-value{display:flex;align-items:center;justify-content:space-between;color:var(--green);font-size:12px;font-weight:700}.select-value span:last-child{color:var(--gold);font-size:14px}
@@ -32,8 +30,8 @@
 .bottom-hint{margin:17px 15px 0;padding:10px 12px;border-radius:12px;background:#edf2ed;border:1px solid #dfe8df;display:flex;align-items:center;gap:9px;color:var(--green)}
 .hint-icon{width:27px;height:27px;flex:0 0 27px;border-radius:9px;background:#dce9df;display:grid;place-items:center}.bottom-hint p{font-size:9px;line-height:1.7;margin:0;color:#53675b}.bottom-hint b{color:var(--green)}
 [dir="ltr"] .mushaf-meta{direction:ltr}[dir="ltr"] .section-head,[dir="ltr"] .select-value{direction:ltr}
-@media(min-width:600px){.app{margin:22px auto;min-height:calc(100svh - 44px);border-radius:24px;box-shadow:0 20px 70px #183b2814}.topbar{border-radius:24px 24px 0 0}.intro{border-radius:0 0 27px 27px}}
-@media(max-width:360px){.topbar{padding:0 12px}.brand-name{font-size:13px}.intro{padding-inline:15px}.section,.mushaf-wrap{padding-inline:12px}.mushaf{padding-inline:13px;min-height:590px}.qline,.qline.basmala{font-size:22px}.qline{min-height:62px}}
+@media(min-width:600px){.app{margin:22px auto;min-height:calc(100svh - 44px);border-radius:24px;box-shadow:0 20px 70px #183b2814}.topbar{border-radius:24px 24px 15px 15px}}
+@media(max-width:360px){.topbar{padding:0 12px}.brand-name{font-size:13px}.section,.mushaf-wrap{padding-inline:12px}.mushaf{padding-inline:13px;min-height:590px}.qline,.qline.basmala{font-size:22px}.qline{min-height:62px}}
 </style>
 </head>
 <body>
@@ -42,7 +40,6 @@
  <div class="brand"><div class="brand-mark" aria-hidden="true">ق</div><div><div class="brand-name">Finger Quran</div><div class="brand-sub">QURAN REVISION COMPANION</div></div></div>
  <div class="top-actions"><button class="lang" id="langToggle" type="button">English</button><button class="icon-btn" type="button" aria-label="Settings">⚙</button></div>
 </header>
-<section class="intro"><div class="eyebrow" data-i18n="eyebrow">YOUR DAILY QURAN COMPANION</div><h1 data-i18n="hero">قرآنِ مجید</h1><p data-i18n="tagline">تلاوت، حفظ اور دہرائی — ایک پُرسکون اور منظم تجربہ</p><div class="ornament"></div></section>
 <section class="section">
  <div class="section-head"><div class="section-title" data-i18n="selection">انتخابِ قرآن</div><div class="section-note" data-i18n="surahPara">سورت اور پارہ</div></div>
  <div class="selection-grid">
@@ -79,12 +76,21 @@ ur:{eyebrow:"آپ کا روزانہ قرآن ساتھی",hero:"قرآنِ مجی
 en:{eyebrow:"YOUR DAILY QURAN COMPANION",hero:"The Holy Quran",tagline:"Recitation, memorisation and revision — a calm, organised experience",selection:"Quran Selection",surahPara:"Surah & Juz",chooseSurah:"Choose Surah",fatiha:"Al-Fatihah",chooseJuz:"Choose Juz",juzOne:"Juz 1",mushafView:"Mushaf Preview",pageOne:"Page 1",surahFatiha:"Surah Al-Fatihah",juzMeta:"Juz One",pagePreview:"Page design preview",recitation:"Recitation",revision:"Revision",bookmarks:"Bookmarks",stepLabel:"Step 1 — Base Design",hint:"This is the initial visual layout. More features will be added in the next stages."}
 };
 let language="ur";
-document.getElementById("langToggle").addEventListener("click",()=>{
- language=language==="ur"?"en":"ur";
+function applyLanguage(nextLanguage){
+ language=nextLanguage==="en"?"en":"ur";
  document.documentElement.lang=language;
  document.documentElement.dir=language==="ur"?"rtl":"ltr";
- document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;el.textContent=translations[language][key]});
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+  const key=el.dataset.i18n;
+  if(translations[language][key]!==undefined) el.textContent=translations[language][key];
+ });
  document.getElementById("langToggle").textContent=language==="ur"?"English":"اردو";
+}
+try{applyLanguage(localStorage.getItem("fingerQuranLanguage")||"ur")}catch(error){applyLanguage("ur")}
+document.getElementById("langToggle").addEventListener("click",()=>{
+ const nextLanguage=language==="ur"?"en":"ur";
+ try{localStorage.setItem("fingerQuranLanguage",nextLanguage)}catch(error){}
+ applyLanguage(nextLanguage);
 });
 </script>
 </body></html>
