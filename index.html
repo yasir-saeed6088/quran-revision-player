@@ -167,7 +167,7 @@ function applyLanguage(nextLanguage){
  document.getElementById("langToggle").textContent=language==="ur"?"English":"اردو";
  if(typeof updateAudioLanguage==="function")updateAudioLanguage();
 }
-try{applyLanguage(localStorage.getItem("fingerQuranLanguage")||"ur")}catch(error){applyLanguage("ur")}
+
 
 
 const rootStyle=document.documentElement.style;
@@ -196,10 +196,10 @@ seek.addEventListener("input",()=>{if(Number.isFinite(audio.duration)){stopAt=nu
 document.getElementById("speedDown").addEventListener("click",()=>{playbackSpeed=Math.max(.5,Number((playbackSpeed-.25).toFixed(2)));audio.playbackRate=playbackSpeed;document.getElementById("speedValue").textContent=playbackSpeed.toFixed(2)+"×"});
 document.getElementById("speedUp").addEventListener("click",()=>{playbackSpeed=Math.min(1.75,Number((playbackSpeed+.25).toFixed(2)));audio.playbackRate=playbackSpeed;document.getElementById("speedValue").textContent=playbackSpeed.toFixed(2)+"×"});
 audio.addEventListener("timeupdate",()=>{syncAudio();if(stopAt!==null&&audio.currentTime>=stopAt){audio.pause();audio.currentTime=stopAt;stopAt=null;document.getElementById("audioStatus").textContent=translations[language].audioEnded}});
-audio.addEventListener("play",()=>{playButton.textContent="Ⅱ";playButton.setAttribute("aria-label","Pause");document.getElementById("audioStatus").textContent=translations[language].audioPlaying});
-audio.addEventListener("pause",()=>{playButton.textContent="▶";playButton.setAttribute("aria-label","Play");if(audio.currentTime>0&&stopAt===null)document.getElementById("audioStatus").textContent=translations[language].audioPaused});
+audio.addEventListener("play",()=>{playButton.textContent="Ⅱ";playButton.setAttribute("aria-label",translations[language].pause);document.getElementById("audioStatus").textContent=translations[language].audioPlaying});
+audio.addEventListener("pause",()=>{playButton.textContent="▶";playButton.setAttribute("aria-label",translations[language].play);if(audio.currentTime>0&&stopAt===null)document.getElementById("audioStatus").textContent=translations[language].audioPaused});
 audio.addEventListener("ended",()=>{stopAt=null;audio.currentTime=0;syncAudio();document.getElementById("audioStatus").textContent=translations[language].audioEnded});
-document.querySelectorAll(".ayah-tap").forEach(el=>el.addEventListener("click",()=>{if(currentPage!==0)return;const timing=ayahTimings[el.dataset.ayah];if(!timing)return;document.querySelectorAll(".ayah-tap").forEach(x=>x.classList.remove("is-playing"));el.classList.add("is-playing");audio.currentTime=timing[0];stopAt=timing[1];audio.play().catch(()=>{stopAt=null;document.getElementById("audioStatus").textContent="آڈیو نہیں چل سکی"});document.getElementById("controlsPanel").hidden=false;document.getElementById("controlsToggle").setAttribute("aria-expanded","true")}));
+document.querySelectorAll(".ayah-tap").forEach(el=>el.addEventListener("click",()=>{if(currentPage!==0)return;const timing=ayahTimings[el.dataset.ayah];if(!timing)return;document.querySelectorAll(".ayah-tap").forEach(x=>x.classList.remove("is-playing"));el.classList.add("is-playing");audio.currentTime=timing[0];stopAt=timing[1];audio.play().catch(()=>{stopAt=null;document.getElementById("audioStatus").textContent=translations[language].audioFailed});document.getElementById("controlsPanel").hidden=false;document.getElementById("controlsToggle").setAttribute("aria-expanded","true")}));
 const controlsPanel=document.getElementById("controlsPanel"),controlsToggle=document.getElementById("controlsToggle");
 function toggleControls(open){controlsPanel.hidden=!open;controlsToggle.setAttribute("aria-expanded",String(open));document.getElementById("controlsChevron").textContent=open?"⌄":"⌃"}
 controlsToggle.addEventListener("click",()=>toggleControls(controlsPanel.hidden));
@@ -210,5 +210,6 @@ document.getElementById("langToggle").addEventListener("click",()=>{
  try{localStorage.setItem("fingerQuranLanguage",nextLanguage)}catch(error){}
  applyLanguage(nextLanguage);
 });
+try{applyLanguage(localStorage.getItem("fingerQuranLanguage")||"ur")}catch(error){applyLanguage("ur")}
 </script>
 </body></html>
