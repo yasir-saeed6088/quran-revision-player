@@ -37,6 +37,12 @@
 .mushaf{width:min(100%,12cm)}
 :root{--quran-font-size:19px;--quran-line-height:1.65}
 .qline{font-size:var(--quran-font-size);line-height:var(--quran-line-height)}
+.audio-card{width:min(100%,12cm);margin:17px auto 0;padding:13px 14px 10px;border:1px solid #dce3d8;border-radius:15px;background:#fffefa;box-shadow:0 5px 18px #183b2810}
+.audio-top{display:flex;justify-content:space-between;align-items:center}.audio-top strong{display:block;color:#164a3b;font-size:12px}.audio-top small{display:block;color:#7b837d;font-size:9px;margin-top:3px}.audio-status{padding:4px 8px;border-radius:20px;background:#edf3ed;color:#52715e;font-size:9px}
+.audio-progress{display:flex;align-items:center;gap:8px;margin-top:12px;color:#78827b;font-size:9px;font-variant-numeric:tabular-nums}.audio-progress input,.audio-volume input{flex:1;min-width:0;accent-color:#185b48;height:16px}
+.audio-actions{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:8px}.audio-actions button{border:1px solid #d8dfd5;background:#f8faf6;color:#285c48;border-radius:9px;width:29px;height:29px;font-size:13px}.audio-actions .audio-play{width:36px;height:36px;border-radius:50%;background:linear-gradient(145deg,#185b48,#103e32);color:white;border:0;box-shadow:0 3px 9px #103e3230}
+.audio-speed,.audio-volume{display:flex;align-items:center;gap:5px}.audio-speed span{min-width:38px;text-align:center;color:#826b3e;font-size:9px;font-weight:700}.audio-speed button{width:25px;height:25px}.audio-volume{flex:1;max-width:105px;color:#8b7449;font-size:14px}
+.audio-note{margin:8px 0 0;color:#899189;font-size:9px;line-height:1.5}.audio-card.audio-unavailable{opacity:.55}.audio-card.audio-unavailable button,.audio-card.audio-unavailable input{pointer-events:none}
 .quick-controls{position:fixed;z-index:25;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(calc(100% - 22px),440px);display:flex;justify-content:space-around;gap:8px;padding:8px 10px;border:1px solid #d8c79f;border-radius:17px;background:rgba(255,253,247,.97);box-shadow:0 8px 28px #183b2820;backdrop-filter:blur(12px)}
 .quick-control{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;color:#53645a;font-size:10px;font-weight:600;white-space:nowrap}
 .quick-control button{width:29px;height:29px;border:1px solid #d5c18f;border-radius:9px;background:linear-gradient(145deg,#fff,#f2eee2);color:#185b48;font:700 18px/1 "DM Sans",sans-serif;box-shadow:0 2px 5px #173b2910}
@@ -100,6 +106,17 @@
   </div>
  </div>
  <div class="page-navigation"><button id="previousPage" type="button" aria-label="Previous page">‹</button><span id="pageStatus">صفحہ ١ / ٢</span><button id="nextPage" type="button" aria-label="Next page">›</button></div>
+ <section class="audio-card" id="audioCard" aria-label="Quran audio player">
+  <div class="audio-top"><div><strong>تلاوتِ قرآن</strong><small>قاری ایوب برماوی · سورۃ الفاتحہ</small></div><span class="audio-status" id="audioStatus">تیار</span></div>
+  <audio id="quranAudio" preload="metadata" src="audio/fatiha-ayub.mp3"></audio>
+  <div class="audio-progress"><span id="audioCurrent">0:00</span><input id="audioSeek" type="range" min="0" max="1000" value="0" aria-label="Audio progress"><span id="audioDuration">0:00</span></div>
+  <div class="audio-actions">
+   <button id="audioStop" type="button" aria-label="Stop">■</button><button id="audioPlay" class="audio-play" type="button" aria-label="Play">▶</button>
+   <div class="audio-speed"><button id="speedDown" type="button" aria-label="Decrease speed">−</button><span id="speedValue">1.00×</span><button id="speedUp" type="button" aria-label="Increase speed">+</button></div>
+   <div class="audio-volume"><span>◖</span><input id="audioVolume" type="range" min="0" max="1" step=".05" value=".8" aria-label="Volume"></div>
+  </div>
+  <p class="audio-note" id="audioNote">اس وقت دستیاب تلاوت صرف سورۃ الفاتحہ کے لیے ہے۔</p>
+ </section>
 </section>
 <section class="feature-row" aria-label="App sections preview">
  <div class="feature"><div class="feature-icon">♫</div><b data-i18n="recitation">تلاوت</b><small>Audio Player</small></div>
@@ -145,6 +162,25 @@ let touchStartX=0;
 document.getElementById("pagesViewport").addEventListener("touchstart",e=>{touchStartX=e.changedTouches[0].clientX},{passive:true});
 document.getElementById("pagesViewport").addEventListener("touchend",e=>{const delta=e.changedTouches[0].clientX-touchStartX;if(Math.abs(delta)>45)showPage(delta<0?1:0)},{passive:true});
 renderTypography();showPage(0);
+
+const audio=document.getElementById("quranAudio"),playButton=document.getElementById("audioPlay"),seek=document.getElementById("audioSeek");
+let playbackSpeed=1;
+function formatTime(seconds){if(!Number.isFinite(seconds))return "0:00";const m=Math.floor(seconds/60),sec=Math.floor(seconds%60);return m+":"+String(sec).padStart(2,"0")}
+function syncAudio(){document.getElementById("audioCurrent").textContent=formatTime(audio.currentTime);document.getElementById("audioDuration").textContent=formatTime(audio.duration);if(Number.isFinite(audio.duration)&&audio.duration>0)seek.value=Math.round(audio.currentTime/audio.duration*1000)}
+function setAudioAvailability(available){const card=document.getElementById("audioCard");card.classList.toggle("audio-unavailable",!available);document.getElementById("audioNote").textContent=available?"اس وقت دستیاب تلاوت صرف سورۃ الفاتحہ کے لیے ہے۔":"سورۃ النبأ کی آڈیو ابھی شامل نہیں کی گئی۔";document.getElementById("audioStatus").textContent=available?"تیار":"آڈیو دستیاب نہیں"}
+playButton.addEventListener("click",()=>{if(currentPage!==0)return;if(audio.paused)audio.play().catch(()=>document.getElementById("audioStatus").textContent="آڈیو نہیں چل سکی");else audio.pause()});
+document.getElementById("audioStop").addEventListener("click",()=>{audio.pause();audio.currentTime=0;syncAudio()});
+document.getElementById("audioVolume").addEventListener("input",e=>audio.volume=Number(e.target.value));
+seek.addEventListener("input",()=>{if(Number.isFinite(audio.duration))audio.currentTime=Number(seek.value)/1000*audio.duration});
+document.getElementById("speedDown").addEventListener("click",()=>{playbackSpeed=Math.max(.5,Number((playbackSpeed-.25).toFixed(2)));audio.playbackRate=playbackSpeed;document.getElementById("speedValue").textContent=playbackSpeed.toFixed(2)+"×"});
+document.getElementById("speedUp").addEventListener("click",()=>{playbackSpeed=Math.min(1.75,Number((playbackSpeed+.25).toFixed(2)));audio.playbackRate=playbackSpeed;document.getElementById("speedValue").textContent=playbackSpeed.toFixed(2)+"×"});
+audio.addEventListener("timeupdate",syncAudio);audio.addEventListener("loadedmetadata",syncAudio);
+audio.addEventListener("play",()=>{playButton.textContent="Ⅱ";playButton.setAttribute("aria-label","Pause");document.getElementById("audioStatus").textContent="چل رہی ہے"});
+audio.addEventListener("pause",()=>{playButton.textContent="▶";playButton.setAttribute("aria-label","Play");if(audio.currentTime>0)document.getElementById("audioStatus").textContent="روکی گئی"});
+audio.addEventListener("ended",()=>{audio.currentTime=0;syncAudio();document.getElementById("audioStatus").textContent="مکمل"});
+const showPageOriginal=showPage;
+showPage=function(index){showPageOriginal(index);setAudioAvailability(currentPage===0);if(currentPage===1){audio.pause();audio.currentTime=0;syncAudio()}};
+setAudioAvailability(true);
 
 document.getElementById("langToggle").addEventListener("click",()=>{
  const nextLanguage=language==="ur"?"en":"ur";
