@@ -18,8 +18,15 @@
 .selection-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.select-card{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:10px 12px;box-shadow:0 4px 13px #183b280c}
 .select-label{font-size:9px;color:var(--muted);margin-bottom:6px}.select-value{display:flex;align-items:center;justify-content:space-between;color:var(--green);font-size:12px;font-weight:700}.select-value span:last-child{color:var(--gold);font-size:14px}
 .mushaf-wrap{padding:17px 15px 0}.mushaf-top{display:flex;align-items:center;justify-content:space-between;padding:0 3px 9px}.mushaf-top strong{font-size:12px;color:var(--green)}.page-count{font-size:9px;color:var(--muted)}
-.mushaf{position:relative;background:var(--paper);border:1px solid #d8c89f;border-radius:5px;padding:19px 15px 24px;box-shadow:var(--shadow);width:min(100%,430px);min-height:620px;margin:auto}
-.mushaf:before{content:"";position:absolute;inset:6px;border:1px solid #c5a15b80;pointer-events:none}.mushaf:after{content:"";position:absolute;inset:10px;border:1px solid #d8c89f70;pointer-events:none}
+.mushaf{position:relative;background:var(--paper);border:1px solid #cbd9c8;border-radius:5px;padding:19px 15px 24px;box-shadow:var(--shadow);width:min(100%,430px);min-height:620px;margin:auto;overflow:hidden}
+.mushaf:before{content:"";position:absolute;inset:6px;border:1px solid #b9d0bd;pointer-events:none;z-index:0}
+.mushaf:after{content:"";position:absolute;inset:10px;border:1px solid #e8c3cb;pointer-events:none;z-index:0}
+.mushaf-ornament{position:absolute;z-index:2;color:#d99eae;font-family:"Amiri",serif;font-size:25px;line-height:1;opacity:.82;pointer-events:none;text-shadow:0 1px 0 #fff}
+.mushaf-ornament:after{content:"";position:absolute;width:9px;height:5px;border-radius:100% 0 100% 0;background:#b9cdb5;opacity:.9}
+.mushaf-ornament.tl{top:8px;left:12px}.mushaf-ornament.tl:after{left:18px;top:15px;transform:rotate(25deg)}
+.mushaf-ornament.tr{top:8px;right:12px}.mushaf-ornament.tr:after{right:18px;top:15px;transform:rotate(65deg)}
+.mushaf-ornament.bl{bottom:8px;left:12px}.mushaf-ornament.bl:after{left:18px;bottom:15px;transform:rotate(-25deg)}
+.mushaf-ornament.br{bottom:8px;right:12px}.mushaf-ornament.br:after{right:18px;bottom:15px;transform:rotate(-65deg)}
 .mushaf-meta{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;font-size:9px;color:#756342;border-bottom:1px solid #c9b783;padding:0 4px 9px}
 .quran-lines{position:relative;z-index:1;margin-top:14px}.qline{min-height:0;display:block;text-align:center;padding:9px 2px;border-bottom:1px solid #c9b78375;color:#273b30;font-family:"KFGQPC Hafs V3","Amiri Quran","Amiri",serif;font-size:19px;line-height:2.05;direction:rtl;white-space:nowrap}
 .qline.basmala{font-family:"KFGQPC Hafs V3","Amiri Quran","Amiri",serif;font-size:19px;font-style:normal;font-weight:400;color:#273b30;min-height:0;line-height:2.05;padding:9px 2px;border-bottom:1px solid #c9b78375;white-space:nowrap;letter-spacing:0}.qline:last-child{border-bottom:0}
@@ -50,6 +57,7 @@
 <section class="mushaf-wrap">
  <div class="mushaf-top"><strong data-i18n="mushafView">مصحف کا منظر</strong><span class="page-count" data-i18n="pageOne">صفحہ ۱</span></div>
  <article class="mushaf" aria-label="Quran page design preview">
+   <span class="mushaf-ornament tl" aria-hidden="true">❀</span><span class="mushaf-ornament tr" aria-hidden="true">❀</span><span class="mushaf-ornament bl" aria-hidden="true">❀</span><span class="mushaf-ornament br" aria-hidden="true">❀</span>
   <div class="mushaf-meta"><span data-i18n="surahFatiha">سورۃ الفاتحہ</span><span>١</span><span data-i18n="juzMeta">الجزء الأول</span></div>
   <div class="quran-lines">
    <div class="qline basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ <span class="ayah-mark">١</span></div>
