@@ -86,11 +86,11 @@
      <div class="mushaf-meta"><span class="meta-side juz-number">پارہ ۱</span><span class="meta-side page-number">١</span><span class="meta-side surah-name">الْفَاتِحَة</span></div>
      <div class="basmala-line">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
      <div class="quran-lines" dir="rtl">
-      <div class="qline"><span class="ayah-tap" data-ayah="1">الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ <span class="ayah-mark">٢</span></span> <span class="ayah-tap" data-ayah="2">الرَّحْمَٰنِ</span></div>
-      <div class="qline"><span class="ayah-tap" data-ayah="2">الرَّحِيمِ <span class="ayah-mark">٣</span></span> <span class="ayah-tap" data-ayah="3">مَالِكِ يَوْمِ الدِّينِ <span class="ayah-mark">٤</span></span> <span class="ayah-tap" data-ayah="4">إِيَّاكَ</span></div>
-      <div class="qline"><span class="ayah-tap" data-ayah="4">نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ <span class="ayah-mark">٥</span></span> <span class="ayah-tap" data-ayah="5">اهْدِنَا</span></div>
-      <div class="qline"><span class="ayah-tap" data-ayah="5">الصِّرَاطَ الْمُسْتَقِيمَ <span class="ayah-mark">٦</span></span> <span class="ayah-tap" data-ayah="6">صِرَاطَ الَّذِينَ</span></div>
-      <div class="qline"><span class="ayah-tap" data-ayah="6">أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ</span></div>
+      <div class="qline"><span class="ayah-tap" data-ayah="2">الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ <span class="ayah-mark">٢</span></span> <span class="ayah-tap" data-ayah="3">الرَّحْمَٰنِ</span></div>
+      <div class="qline"><span class="ayah-tap" data-ayah="3">الرَّحِيمِ <span class="ayah-mark">٣</span></span> <span class="ayah-tap" data-ayah="4">مَالِكِ يَوْمِ الدِّينِ <span class="ayah-mark">٤</span></span> <span class="ayah-tap" data-ayah="5">إِيَّاكَ</span></div>
+      <div class="qline"><span class="ayah-tap" data-ayah="5">نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ <span class="ayah-mark">٥</span></span> <span class="ayah-tap" data-ayah="6">اهْدِنَا</span></div>
+      <div class="qline"><span class="ayah-tap" data-ayah="6">الصِّرَاطَ الْمُسْتَقِيمَ <span class="ayah-mark">٦</span></span> <span class="ayah-tap" data-ayah="7">صِرَاطَ الَّذِينَ</span></div>
+      <div class="qline"><span class="ayah-tap" data-ayah="7">أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ</span></div>
       <div class="qline final-line"><span class="ayah-tap" data-ayah="7">وَلَا الضَّالِّينَ <span class="ayah-mark">٧</span></span></div>
      </div>
     </article>
@@ -186,7 +186,7 @@ renderTypography();
 
 const audio=document.getElementById("quranAudio"),playButton=document.getElementById("audioPlay"),seek=document.getElementById("audioSeek");
 let playbackSpeed=1,stopAt=null;
-const ayahTimings={1:[8.201,13.565],2:[14.725,20.329],3:[21.369,25.112],4:[26.292,30.035],5:[31.036,36.940],6:[37.981,42.745],7:[43.985,58.296]};
+const ayahTimings={2:[8.201,13.565],3:[14.725,20.329],4:[21.369,25.112],5:[26.292,30.035],6:[31.036,36.940],7:[37.981,58.296]};
 function updateAudioLanguage(){const t=translations[language];document.getElementById("audioNote").textContent=currentPage===0?t.audioNote:t.nabaSubtitle;document.getElementById("audioSubtitle").textContent=currentPage===0?t.fatihaSubtitle:t.nabaSubtitle;playButton.setAttribute("aria-label",audio.paused?t.play:t.pause);document.getElementById("audioStop").setAttribute("aria-label",t.stop);document.getElementById("speedDown").setAttribute("aria-label",t.decreaseSpeed);document.getElementById("speedUp").setAttribute("aria-label",t.increaseSpeed);document.getElementById("audioVolume").setAttribute("aria-label",t.volume);seek.setAttribute("aria-label",t.audioProgress)}
 function setAudioAvailability(available){const controls=document.getElementById("controlsPanel");playButton.disabled=!available;document.getElementById("audioStop").disabled=!available;seek.disabled=!available;document.getElementById("speedDown").disabled=!available;document.getElementById("speedUp").disabled=!available;document.getElementById("audioVolume").disabled=!available;controls.classList.toggle("audio-unavailable",!available);if(!available){audio.pause();audio.currentTime=0;stopAt=null;document.getElementById("audioStatus").textContent=translations[language].audioUnavailable}else document.getElementById("audioStatus").textContent=translations[language].audioReady;updateAudioLanguage()}
 function syncAudio(){if(Number.isFinite(audio.duration)&&audio.duration>0)seek.value=Math.round(audio.currentTime/audio.duration*1000)}
