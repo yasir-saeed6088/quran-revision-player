@@ -33,7 +33,28 @@
 [dir="ltr"] .mushaf-meta{direction:ltr}[dir="ltr"] .mushaf-meta .meta-side:last-child{text-align:right}[dir="ltr"] .section-head,[dir="ltr"] .select-value{direction:ltr}
 @media(min-width:600px){.app{margin:22px auto;min-height:calc(100svh - 44px);border-radius:24px;box-shadow:0 20px 70px #183b2814}.topbar{border-radius:24px 24px 15px 15px}}
 @media(max-width:360px){.topbar{padding:0 12px}.brand-name{font-size:13px}.section,.mushaf-wrap{padding-inline:12px}.mushaf{padding-inline:11px}.mushaf-meta{min-height:22px;padding-inline:5px}.surah-banner{font-size:13px;min-height:32px}.basmala-line{font-size:17px}.qline{font-size:17px;min-height:36px;line-height:1.65}}
-.pages-viewport{width:100%;overflow:hidden;touch-action:pan-y;direction:ltr}.pages-track{display:flex;flex-direction:row;gap:14px;transition:transform .38s cubic-bezier(.2,.7,.25,1);will-change:transform}.page-card{flex:0 0 100%;width:min(100%,12cm);aspect-ratio:3/5}.page-text{font-size:15px;line-height:1.9;text-align:justify;text-align-last:justify;word-spacing:0;overflow:hidden;max-height:calc(100% - 130px);color:#273b30;font-family:"KFGQPC Hafs V3","Amiri Quran","Amiri",serif}.page-text .qline{min-height:0;padding:1px 2px;font-size:inherit;line-height:inherit;border:0;white-space:nowrap}.naziat-banner{margin-top:8px}.naziat-text{font-size:14px;line-height:1.65}.naziat-text .qline{white-space:normal;text-align:justify;text-align-last:justify}.page-controls{display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 0 2px;direction:ltr}.page-controls button{width:30px;height:30px;border:1px solid #c9b783;border-radius:50%;background:#fffefa;color:#72572e;font-size:20px;line-height:1}#pageHint{font-size:10px;color:var(--muted);direction:rtl;text-align:center}@media(max-width:360px){.page-card{padding:15px 10px 18px}.page-text{font-size:12px;line-height:1.85}.naziat-text{font-size:11px;line-height:1.55}}</style>
+.pages-viewport{width:100%;overflow:hidden;touch-action:pan-y;direction:ltr}.pages-track{display:flex;flex-direction:row;gap:14px;transition:transform .38s cubic-bezier(.2,.7,.25,1);will-change:transform}.page-card{flex:0 0 100%;width:min(100%,12cm);aspect-ratio:3/5}.page-text{font-size:15px;line-height:1.9;text-align:justify;text-align-last:justify;word-spacing:0;overflow:hidden;max-height:calc(100% - 130px);color:#273b30;font-family:"KFGQPC Hafs V3","Amiri Quran","Amiri",serif}.page-text .qline{min-height:0;padding:1px 2px;font-size:inherit;line-height:inherit;border:0;white-space:nowrap}.naziat-banner{margin-top:8px}.naziat-text{font-size:14px;line-height:1.65}.naziat-text .qline{white-space:normal;text-align:justify;text-align-last:justify}.page-controls{display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 0 2px;direction:ltr}.page-controls button{width:30px;height:30px;border:1px solid #c9b783;border-radius:50%;background:#fffefa;color:#72572e;font-size:20px;line-height:1}#pageHint{font-size:10px;color:var(--muted);direction:rtl;text-align:center}@media(max-width:360px){.page-card{padding:15px 10px 18px}.page-text{font-size:12px;line-height:1.85}.naziat-text{font-size:11px;line-height:1.55}} 
+.mushaf{width:min(100%,var(--page-width,12cm))}
+.quran-lines{--quran-font-size:19px;--quran-line-height:1.65}
+.qline{font-size:var(--quran-font-size);line-height:var(--quran-line-height)}
+.control-launcher{position:fixed;z-index:30;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:9px;padding:11px 22px;border:1px solid #d9c38e;border-radius:999px;background:linear-gradient(120deg,#103e32,#1a604b);color:#fff;font:700 12px "DM Sans",sans-serif;box-shadow:0 8px 26px #103e3240;cursor:pointer}
+.control-launcher .launcher-icon{font-size:16px;color:#ead9ae}
+.sheet-backdrop{position:fixed;inset:0;z-index:39;background:#101c18a6;opacity:0;visibility:hidden;transition:opacity .22s,visibility .22s}
+.control-sheet{position:fixed;z-index:40;left:50%;bottom:0;transform:translate(-50%,105%);width:min(100%,680px);padding:10px 19px calc(22px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;background:#fbfaf5;box-shadow:0 -12px 40px #102c2230;transition:transform .28s cubic-bezier(.2,.75,.25,1);color:var(--ink)}
+.sheet-open .sheet-backdrop{opacity:1;visibility:visible}.sheet-open .control-sheet{transform:translate(-50%,0)}
+.sheet-grip{width:38px;height:4px;border-radius:9px;background:#d6d8ce;margin:0 auto 13px}
+.sheet-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
+.sheet-heading strong{font-size:14px;color:var(--green)}
+.sheet-close{width:30px;height:30px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--green);font-size:17px}
+.page-setting{padding:11px 0;border-top:1px solid #e8e8df}
+.setting-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;font-size:11px;color:#46584e}
+.setting-value{font-size:10px;color:#8a7449;font-weight:700}
+.page-setting input{width:100%;accent-color:#185b48;height:20px}
+.sheet-note{font-size:9px;line-height:1.7;color:#7b837d;margin:10px 0 0}
+body.sheet-open{overflow:hidden}
+@media(max-width:360px){.control-launcher{bottom:max(10px,env(safe-area-inset-bottom));padding:10px 19px}.control-sheet{padding-inline:16px}}
+
+</style>
 </head>
 <body>
 <main class="app">
@@ -70,11 +91,22 @@
  <div class="feature"><div class="feature-icon">☆</div><b data-i18n="bookmarks">محفوظ آیات</b><small>Bookmarks</small></div>
 </section>
 <div class="bottom-hint"><div class="hint-icon">✦</div><p><b data-i18n="stepLabel">مرحلہ ۱ — بنیادی ڈیزائن</b><br><span data-i18n="hint">یہ ابتدائی بصری خاکہ ہے۔ اگلے مراحل میں مزید سہولیات شامل کی جائیں گی۔</span></p></div>
+<div class="sheet-backdrop" id="sheetBackdrop"></div>
+<button class="control-launcher" id="controlLauncher" type="button" aria-expanded="false" aria-controls="controlSheet"><span class="launcher-icon">☷</span><span data-i18n="controls">قرآن کے کنٹرولز</span></button>
+<section class="control-sheet" id="controlSheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+ <div class="sheet-grip"></div>
+ <div class="sheet-heading"><strong id="sheetTitle" data-i18n="pageSettings">صفحے کی ترتیب</strong><button class="sheet-close" id="sheetClose" type="button" aria-label="Close">×</button></div>
+ <div class="page-setting"><div class="setting-head"><label for="fontSizeControl" data-i18n="fontSize">عربی تحریر کا سائز</label><span class="setting-value" id="fontSizeValue">19 px</span></div><input id="fontSizeControl" type="range" min="16" max="24" step="1" value="19"></div>
+ <div class="page-setting"><div class="setting-head"><label for="pageWidthControl" data-i18n="pageWidth">قرآن کے صفحے کی چوڑائی</label><span class="setting-value" id="pageWidthValue">12 cm</span></div><input id="pageWidthControl" type="range" min="10" max="14" step=".5" value="12"></div>
+ <div class="page-setting"><div class="setting-head"><label for="lineHeightControl" data-i18n="lineSpacing">سطروں کے درمیان فاصلہ</label><span class="setting-value" id="lineHeightValue">1.65</span></div><input id="lineHeightControl" type="range" min="1.35" max="2" step=".05" value="1.65"></div>
+ <p class="sheet-note" data-i18n="settingsNote">یہ تبدیلیاں صرف صفحے کی ظاہری ترتیب پر اثر انداز ہوں گی؛ قرآنی متن تبدیل نہیں ہوگا۔</p>
+</section>
+
 </main>
 <script>
 const translations={
-ur:{eyebrow:"آپ کا روزانہ قرآن ساتھی",hero:"قرآنِ مجید",tagline:"تلاوت، حفظ اور دہرائی — ایک پُرسکون اور منظم تجربہ",selection:"انتخابِ قرآن",surahPara:"سورت اور پارہ",chooseSurah:"سورت منتخب کریں",fatiha:"الفاتحہ",chooseJuz:"پارہ منتخب کریں",juzOne:"پارہ ۱",mushafView:"مصحف کا منظر",pageOne:"صفحہ ۱",surahFatiha:"سورۃ الفاتحہ",juzMeta:"الجزء الأول",pagePreview:"صفحے کا ابتدائی نمونہ",recitation:"تلاوت",revision:"تکرار",bookmarks:"محفوظ آیات",stepLabel:"مرحلہ ۱ — بنیادی ڈیزائن",hint:"یہ ابتدائی بصری خاکہ ہے۔ اگلے مراحل میں مزید سہولیات شامل کی جائیں گی۔"},
-en:{eyebrow:"YOUR DAILY QURAN COMPANION",hero:"The Holy Quran",tagline:"Recitation, memorisation and revision — a calm, organised experience",selection:"Quran Selection",surahPara:"Surah & Juz",chooseSurah:"Choose Surah",fatiha:"Al-Fatihah",chooseJuz:"Choose Juz",juzOne:"Juz 1",mushafView:"Mushaf Preview",pageOne:"Page 1",surahFatiha:"Surah Al-Fatihah",juzMeta:"Juz One",pagePreview:"Page design preview",recitation:"Recitation",revision:"Revision",bookmarks:"Bookmarks",stepLabel:"Step 1 — Base Design",hint:"This is the initial visual layout. More features will be added in the next stages."}
+ur:{eyebrow:"آپ کا روزانہ قرآن ساتھی",hero:"قرآنِ مجید",tagline:"تلاوت، حفظ اور دہرائی — ایک پُرسکون اور منظم تجربہ",selection:"انتخابِ قرآن",surahPara:"سورت اور پارہ",chooseSurah:"سورت منتخب کریں",fatiha:"الفاتحہ",chooseJuz:"پارہ منتخب کریں",juzOne:"پارہ ۱",mushafView:"مصحف کا منظر",pageOne:"صفحہ ۱",surahFatiha:"سورۃ الفاتحہ",juzMeta:"الجزء الأول",pagePreview:"صفحے کا ابتدائی نمونہ",recitation:"تلاوت",revision:"تکرار",bookmarks:"محفوظ آیات",stepLabel:"مرحلہ ۱ — بنیادی ڈیزائن",hint:"یہ ابتدائی بصری خاکہ ہے۔ اگلے مراحل میں مزید سہولیات شامل کی جائیں گی۔",controls:"قرآن کے کنٹرولز",pageSettings:"صفحے کی ترتیب",fontSize:"عربی تحریر کا سائز",pageWidth:"قرآن کے صفحے کی چوڑائی",lineSpacing:"سطروں کے درمیان فاصلہ",settingsNote:"یہ تبدیلیاں صرف صفحے کی ظاہری ترتیب پر اثر انداز ہوں گی؛ قرآنی متن تبدیل نہیں ہوگا۔"},
+en:{eyebrow:"YOUR DAILY QURAN COMPANION",hero:"The Holy Quran",tagline:"Recitation, memorisation and revision — a calm, organised experience",selection:"Quran Selection",surahPara:"Surah & Juz",chooseSurah:"Choose Surah",fatiha:"Al-Fatihah",chooseJuz:"Choose Juz",juzOne:"Juz 1",mushafView:"Mushaf Preview",pageOne:"Page 1",surahFatiha:"Surah Al-Fatihah",juzMeta:"Juz One",pagePreview:"Page design preview",recitation:"Recitation",revision:"Revision",bookmarks:"Bookmarks",stepLabel:"Step 1 — Base Design",hint:"This is the initial visual layout. More features will be added in the next stages.",controls:"Quran Controls",pageSettings:"Page Appearance",fontSize:"Arabic text size",pageWidth:"Quran page width",lineSpacing:"Line spacing",settingsNote:"These settings change only the page appearance. The Quranic text remains unchanged."}
 };
 let language="ur";
 function applyLanguage(nextLanguage){
@@ -88,6 +120,22 @@ function applyLanguage(nextLanguage){
  document.getElementById("langToggle").textContent=language==="ur"?"English":"اردو";
 }
 try{applyLanguage(localStorage.getItem("fingerQuranLanguage")||"ur")}catch(error){applyLanguage("ur")}
+
+const app=document.querySelector(".app");
+const mushaf=document.querySelector(".mushaf");
+const quranLines=document.querySelector(".quran-lines");
+const sheet=document.getElementById("controlSheet");
+const launcher=document.getElementById("controlLauncher");
+function setSheet(open){document.body.classList.toggle("sheet-open",open);app.classList.toggle("sheet-open",open);launcher.setAttribute("aria-expanded",String(open));}
+launcher.addEventListener("click",()=>setSheet(true));
+document.getElementById("sheetBackdrop").addEventListener("click",()=>setSheet(false));
+document.getElementById("sheetClose").addEventListener("click",()=>setSheet(false));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")setSheet(false)});
+const fontControl=document.getElementById("fontSizeControl"),widthControl=document.getElementById("pageWidthControl"),lineControl=document.getElementById("lineHeightControl");
+fontControl.addEventListener("input",()=>{quranLines.style.setProperty("--quran-font-size",fontControl.value+"px");document.getElementById("fontSizeValue").textContent=fontControl.value+" px"});
+widthControl.addEventListener("input",()=>{mushaf.style.setProperty("--page-width",widthControl.value+"cm");document.getElementById("pageWidthValue").textContent=widthControl.value+" cm"});
+lineControl.addEventListener("input",()=>{quranLines.style.setProperty("--quran-line-height",lineControl.value);document.getElementById("lineHeightValue").textContent=Number(lineControl.value).toFixed(2)});
+
 document.getElementById("langToggle").addEventListener("click",()=>{
  const nextLanguage=language==="ur"?"en":"ur";
  try{localStorage.setItem("fingerQuranLanguage",nextLanguage)}catch(error){}
