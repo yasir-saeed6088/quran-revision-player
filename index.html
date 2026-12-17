@@ -15,7 +15,7 @@
 .brand-name{font-weight:700;font-size:14px}.brand-sub{font-size:8px;color:#d4e1da;margin-top:2px;letter-spacing:1.2px}
 .top-actions{display:flex;align-items:center;gap:7px;position:relative;z-index:1}.lang,.icon-btn{border:1px solid #ffffff35;background:#ffffff12;color:#fff;border-radius:9px;height:31px;padding:0 9px;font:600 10px "DM Sans",sans-serif}.icon-btn{width:31px;padding:0;font-size:14px}
 .section{padding:16px 15px 0}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}.section-title{font-size:12px;font-weight:700;color:var(--green)}.section-note{font-size:9px;color:var(--muted)}
-.selection-grid{display:grid;grid-template-columns:repeat(2,minmax(0,150px));justify-content:center;gap:7px}.select-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:7px 9px;box-shadow:0 3px 9px #183b280c;min-width:0}
+.selection-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,430px);margin:auto;gap:6px}.select-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:7px 9px;box-shadow:0 3px 9px #183b280c;min-width:0}
 .select-label{font-size:8px;color:var(--muted);margin-bottom:3px}.select-value{display:flex;align-items:center;justify-content:space-between;color:var(--green);font-size:11px;font-weight:700}.select-value span:last-child{color:var(--gold);font-size:12px}
 .mushaf-wrap{padding:17px 15px 90px}.mushaf-top{display:none}.pages-viewport{width:100%;overflow:hidden;direction:ltr;touch-action:pan-y}.pages-track{display:flex;width:200%;transition:transform .38s cubic-bezier(.2,.7,.25,1);will-change:transform}.mushaf-page{width:50%;flex:0 0 50%;display:flex;justify-content:center;padding:0 2px}.mushaf-page .mushaf{width:min(100%,12cm)}.page-navigation{display:flex;justify-content:center;align-items:center;gap:15px;padding:12px 0 0;direction:ltr}.page-navigation button{width:32px;height:32px;border:1px solid #d5c18f;border-radius:50%;background:#fffdf7;color:#185b48;font-size:18px;box-shadow:0 3px 10px #173b2912}.page-navigation span{font:600 10px "DM Sans",sans-serif;color:#6f796f;direction:rtl}
 .mushaf{position:relative;background:var(--paper);border:1px solid #cbd9c8;border-radius:5px;padding:19px 15px 24px;box-shadow:var(--shadow);width:min(100%,12cm);aspect-ratio:3/5;min-height:0;margin:auto;overflow:hidden;flex:0 0 auto}
@@ -44,10 +44,6 @@
 .controls-panel-head,.controls-audio-head{display:flex;align-items:center;justify-content:space-between}
 .controls-panel-head{padding-bottom:9px;border-bottom:1px solid #e8e0cf;color:#164a3b;font-size:13px}
 .controls-panel-head button{border:0;background:none;color:#826b3e;font-size:23px;line-height:1}
-.controls-font-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee8dc;font-size:11px;font-weight:700}
-.font-stepper{display:flex;align-items:center;gap:10px;direction:ltr}
-.font-stepper button,.controls-audio-actions button{width:29px;height:29px;border:1px solid #d5c18f;border-radius:9px;background:#fff;color:#185b48;font-size:18px}
-.font-stepper output{min-width:23px;text-align:center;color:#806b42;font-size:11px}
 .controls-audio-head{padding-top:10px;color:#164a3b;font-size:11px}.controls-audio-head small{font-size:9px;color:#8a7040}
 .controls-audio-sub{margin-top:3px;color:#7b837d;font-size:9px}
 .audio-seek-row{padding:5px 0 0}.audio-seek-row input{width:100%;accent-color:#185b48;height:17px}
@@ -68,8 +64,8 @@
 .playback-bar{position:fixed;z-index:50;left:50%;bottom:max(9px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(calc(100% - 16px),560px);min-height:58px;padding:8px 10px;border:1px solid #bca66f;border-radius:18px;background:linear-gradient(135deg,rgba(255,255,251,.99),rgba(246,244,233,.99));box-shadow:0 12px 34px #103e3238,inset 0 1px 0 #fff;display:flex;align-items:center;justify-content:space-between;gap:7px;direction:ltr;backdrop-filter:blur(14px)}
 .playback-bar[hidden]{display:none}body.is-playing .quran-controls-dock{bottom:64px}
 .playback-bar button{width:32px;height:32px;flex:0 0 32px;display:grid;place-items:center;border:1px solid #d7c99f;border-radius:11px;background:linear-gradient(180deg,#fff,#f6f3e9);color:#245b49;line-height:1;box-shadow:0 2px 5px #173b2910;transition:transform .12s ease,background .12s ease,box-shadow .12s ease,border-color .12s ease}.playback-bar button svg{width:17px;height:17px;display:block}.playback-bar button:active,.quick-play-button:active,.quran-controls-toggle:active,.quran-controls-panel button:active{transform:translateY(2px) scale(.94);filter:brightness(.93);box-shadow:inset 0 2px 5px #103e322b}.playback-bar button:focus-visible,.quick-play-button:focus-visible,.quran-controls-toggle:focus-visible{outline:3px solid #d9b866;outline-offset:2px}.playback-bar .bar-main{width:39px;height:39px;flex-basis:39px;border:1px solid #c6a65d;border-radius:14px;background:linear-gradient(145deg,#1c684f,#103e32);color:white;box-shadow:0 5px 12px #103e3233}.playback-bar .bar-main svg{width:19px;height:19px}.bar-speed{display:flex;align-items:center;gap:4px;padding:3px 5px;border:1px solid #e2d9c2;border-radius:11px;background:#f7f5ed}.bar-speed button{width:25px;height:25px;flex-basis:25px;border-radius:8px;font-size:12px}.bar-speed span{min-width:32px;text-align:center;font:700 10px "DM Sans",sans-serif;color:#715b32}.bar-volume{display:flex;align-items:center;gap:5px;color:#806b42;min-width:65px;max-width:94px;padding:4px 6px;border:1px solid #e2d9c2;border-radius:11px;background:#f7f5ed}.bar-volume svg{width:16px;height:16px;flex:0 0 16px}.bar-volume input{width:100%;min-width:30px;accent-color:#185b48;height:18px}.playback-bar button[title]:hover{background:#edf3ed;border-color:#bca66f;box-shadow:0 3px 9px #103e3218}
-.quran-controls-panel{max-width:min(340px,calc(100vw - 24px))}
-.reciter-row{gap:10px}.reciter-row label{font-size:11px;font-weight:700}.reciter-select{max-width:58%;border:1px solid #d8c79f;border-radius:9px;background:#fffdf7;color:#185b48;padding:7px 8px;font:600 11px "Amiri",serif;direction:rtl}
+.quran-controls-panel{max-width:min(360px,calc(100vw - 24px))}
+.reciter-card .real-select{font-size:10px}.controls-feature-row{grid-template-columns:repeat(3,minmax(0,1fr));padding:12px 0 4px;gap:6px}.controls-feature-row .feature{padding:10px 3px}.controls-feature-row .feature b{font-size:9px}.controls-feature-row .feature small{font-size:7px}
 </style>
 </head>
 <body>
@@ -81,6 +77,7 @@
 <section class="section">
  <div class="selection-grid">
   <label class="select-card"><div class="select-label" data-i18n="chooseSurah">سورت منتخب کریں</div><select class="real-select" id="surahSelect"><option value="1" selected>1. الفاتحة</option><option value="2">2. البقرة</option><option value="3">3. آل عمران</option><option value="4">4. النساء</option><option value="5">5. المائدة</option><option value="6">6. الأنعام</option><option value="7">7. الأعراف</option><option value="8">8. الأنفال</option><option value="9">9. التوبة</option><option value="10">10. يونس</option><option value="11">11. هود</option><option value="12">12. يوسف</option><option value="13">13. الرعد</option><option value="14">14. إبراهيم</option><option value="15">15. الحجر</option><option value="16">16. النحل</option><option value="17">17. الإسراء</option><option value="18">18. الكهف</option><option value="19">19. مريم</option><option value="20">20. طه</option><option value="21">21. الأنبياء</option><option value="22">22. الحج</option><option value="23">23. المؤمنون</option><option value="24">24. النور</option><option value="25">25. الفرقان</option><option value="26">26. الشعراء</option><option value="27">27. النمل</option><option value="28">28. القصص</option><option value="29">29. العنكبوت</option><option value="30">30. الروم</option><option value="31">31. لقمان</option><option value="32">32. السجدة</option><option value="33">33. الأحزاب</option><option value="34">34. سبأ</option><option value="35">35. فاطر</option><option value="36">36. يس</option><option value="37">37. الصافات</option><option value="38">38. ص</option><option value="39">39. الزمر</option><option value="40">40. غافر</option><option value="41">41. فصلت</option><option value="42">42. الشورى</option><option value="43">43. الزخرف</option><option value="44">44. الدخان</option><option value="45">45. الجاثية</option><option value="46">46. الأحقاف</option><option value="47">47. محمد</option><option value="48">48. الفتح</option><option value="49">49. الحجرات</option><option value="50">50. ق</option><option value="51">51. الذاريات</option><option value="52">52. الطور</option><option value="53">53. النجم</option><option value="54">54. القمر</option><option value="55">55. الرحمن</option><option value="56">56. الواقعة</option><option value="57">57. الحديد</option><option value="58">58. المجادلة</option><option value="59">59. الحشر</option><option value="60">60. الممتحنة</option><option value="61">61. الصف</option><option value="62">62. الجمعة</option><option value="63">63. المنافقون</option><option value="64">64. التغابن</option><option value="65">65. الطلاق</option><option value="66">66. التحريم</option><option value="67">67. الملك</option><option value="68">68. القلم</option><option value="69">69. الحاقة</option><option value="70">70. المعارج</option><option value="71">71. نوح</option><option value="72">72. الجن</option><option value="73">73. المزمل</option><option value="74">74. المدثر</option><option value="75">75. القيامة</option><option value="76">76. الإنسان</option><option value="77">77. المرسلات</option><option value="78">78. النبأ</option><option value="79">79. النازعات</option><option value="80">80. عبس</option><option value="81">81. التكوير</option><option value="82">82. الانفطار</option><option value="83">83. المطففين</option><option value="84">84. الانشقاق</option><option value="85">85. البروج</option><option value="86">86. الطارق</option><option value="87">87. الأعلى</option><option value="88">88. الغاشية</option><option value="89">89. الفجر</option><option value="90">90. البلد</option><option value="91">91. الشمس</option><option value="92">92. الليل</option><option value="93">93. الضحى</option><option value="94">94. الشرح</option><option value="95">95. التين</option><option value="96">96. العلق</option><option value="97">97. القدر</option><option value="98">98. البينة</option><option value="99">99. الزلزلة</option><option value="100">100. العاديات</option><option value="101">101. القارعة</option><option value="102">102. التكاثر</option><option value="103">103. العصر</option><option value="104">104. الهمزة</option><option value="105">105. الفيل</option><option value="106">106. قريش</option><option value="107">107. الماعون</option><option value="108">108. الكوثر</option><option value="109">109. الكافرون</option><option value="110">110. النصر</option><option value="111">111. المسد</option><option value="112">112. الإخلاص</option><option value="113">113. الفلق</option><option value="114">114. الناس</option></select></label>
+  <label class="select-card reciter-card"><div class="select-label" data-i18n="chooseReciter">قاری منتخب کریں</div><select id="reciterSelect" class="real-select"><option value="ayub" selected>ایوب برماوی</option><option value="mishary" disabled>مشاری العفاسی</option><option value="sudais" disabled>السدیس</option><option value="shuraim" disabled>الشریم</option><option value="wali" disabled>ولی الارکانی</option></select></label>
   <label class="select-card"><div class="select-label" data-i18n="chooseJuz">پارہ منتخب کریں</div><select class="real-select" id="juzSelect"><option value="1" selected>پارہ 1 — الم</option><option value="2">پارہ 2 — سيقول</option><option value="3">پارہ 3 — تلك الرسل</option><option value="4">پارہ 4 — لن تنالوا</option><option value="5">پارہ 5 — والمحصنات</option><option value="6">پارہ 6 — لا يحب الله</option><option value="7">پارہ 7 — وإذا سمعوا</option><option value="8">پارہ 8 — ولو أننا</option><option value="9">پارہ 9 — قال الملأ</option><option value="10">پارہ 10 — واعلموا</option><option value="11">پارہ 11 — يعتذرون</option><option value="12">پارہ 12 — وما من دابة</option><option value="13">پارہ 13 — وما أبرئ</option><option value="14">پارہ 14 — ربما</option><option value="15">پارہ 15 — سبحان الذي</option><option value="16">پارہ 16 — قال ألم</option><option value="17">پارہ 17 — اقترب</option><option value="18">پارہ 18 — قد أفلح</option><option value="19">پارہ 19 — وقال الذين</option><option value="20">پارہ 20 — أمن خلق</option><option value="21">پارہ 21 — اتل ما أوحي</option><option value="22">پارہ 22 — ومن يقنت</option><option value="23">پارہ 23 — وما لي</option><option value="24">پارہ 24 — فمن أظلم</option><option value="25">پارہ 25 — إليه يرد</option><option value="26">پارہ 26 — حم</option><option value="27">پارہ 27 — قال فما خطبكم</option><option value="28">پارہ 28 — قد سمع الله</option><option value="29">پارہ 29 — تبارك الذي</option><option value="30">پارہ 30 — عمّ</option></select></label>
  </div><p id="selectionNotice" class="selection-notice" role="status" hidden></p>
 </section>
@@ -105,11 +102,6 @@
   </div>
  </div>
 </section>
-<section class="feature-row" aria-label="App sections preview">
- <div class="feature"><div class="feature-icon">♫</div><b data-i18n="recitation">تلاوت</b><small>Audio Player</small></div>
- <div class="feature"><div class="feature-icon">↻</div><b data-i18n="revision">تکرار</b><small>Revision</small></div>
- <div class="feature"><div class="feature-icon">☆</div><b data-i18n="bookmarks">محفوظ آیات</b><small>Bookmarks</small></div>
-</section>
 <div class="bottom-hint"><div class="hint-icon">✦</div><p><b data-i18n="stepLabel">مرحلہ ۱ — بنیادی ڈیزائن</b><br><span data-i18n="hint">یہ ابتدائی بصری خاکہ ہے۔ اگلے مراحل میں مزید سہولیات شامل کی جائیں گی۔</span></p></div>
 <div class="playback-bar" id="playbackBar" hidden>
  <button id="prevAyah" type="button" aria-label="Previous ayah" title="پچھلی آیت"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 5v14M19 6l-9 6 9 6V6Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="barPlay" class="bar-main" type="button" aria-label="Pause" title="تلاوت روکیں"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5.5h3v13H8zM14 5.5h3v13h-3z" fill="currentColor"/></svg></button><button id="nextAyah" type="button" aria-label="Next ayah" title="اگلی آیت"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 5v14M5 6l9 6-9 6V6Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="barStop" type="button" aria-label="Stop" title="تلاوت بند کریں"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.8"/></svg></button>
@@ -122,20 +114,11 @@
  </button></div>
  <section class="quran-controls-panel" id="controlsPanel" hidden>
   <div class="controls-panel-head"><strong data-i18n="controls">قرآن کنٹرولز</strong><button type="button" id="controlsClose" aria-label="Close">×</button></div>
-  <div class="controls-font-row">
-   <span data-i18n="ayatSize">آیت کا سائز</span>
-   <div class="font-stepper"><button type="button" id="fontMinus" aria-label="Decrease ayat size">−</button><output id="fontOutput">19</output><button type="button" id="fontPlus" aria-label="Increase ayat size">+</button></div>
-  </div>
-  <div class="controls-font-row reciter-row">
-   <label for="reciterSelect" data-i18n="chooseReciter">قاری منتخب کریں</label>
-   <select id="reciterSelect" class="reciter-select">
-    <option value="ayub" selected>قاری ایوب برماوی</option>
-    <option value="mishary" disabled>مشاری العفاسی — آڈیو شامل نہیں</option>
-    <option value="sudais" disabled>عبدالرحمن السدیس — آڈیو شامل نہیں</option>
-    <option value="shuraim" disabled>سعود الشریم — آڈیو شامل نہیں</option>
-    <option value="wali" disabled>ولی الارکانی — آڈیو شامل نہیں</option>
-   </select>
-  </div>
+  <section class="feature-row controls-feature-row" aria-label="قرآن کے حصے">
+   <div class="feature"><div class="feature-icon">♫</div><b data-i18n="recitation">تلاوت</b><small>Audio Player</small></div>
+   <div class="feature"><div class="feature-icon">↻</div><b data-i18n="revision">تکرار</b><small>Revision</small></div>
+   <div class="feature"><div class="feature-icon">☆</div><b data-i18n="bookmarks">محفوظ آیات</b><small>Bookmarks</small></div>
+  </section>
   <p class="audio-note" id="audioNote">تلاوت شروع کرنے کے لیے کسی آیت پر ٹچ کریں۔</p>
  </section>
 </div>
@@ -161,10 +144,6 @@ function applyLanguage(nextLanguage){
 
 
 
-const rootStyle=document.documentElement.style;let ayatSize=19;
-function renderTypography(){rootStyle.setProperty("--quran-font-size",ayatSize+"px");document.getElementById("fontOutput").textContent=ayatSize}
-document.getElementById("fontMinus").addEventListener("click",()=>{ayatSize=Math.max(14,ayatSize-1);renderTypography()});
-document.getElementById("fontPlus").addEventListener("click",()=>{ayatSize=Math.min(27,ayatSize+1);renderTypography()});renderTypography();
 const audio=document.getElementById("quranAudio"),playbackBar=document.getElementById("playbackBar");
 let playbackSpeed=1,stopAt=null,currentAyah=null;
 const ayahTimings={2:[14.725,20.329],3:[21.369,25.112],4:[26.292,30.035],5:[31.036,36.940],6:[37.981,42.745],7:[43.985,58.296]};
