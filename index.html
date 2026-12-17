@@ -39,8 +39,8 @@
 
 .ayah-tap{font:inherit;color:inherit;cursor:pointer;border-radius:0;transition:background .15s}
 .ayah-tap:active,.ayah-tap.is-playing{background:transparent}
-.quran-controls-dock{position:fixed;z-index:40;left:50%;bottom:max(9px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(calc(100% - 22px),440px);direction:rtl}
-.quran-controls-toggle{width:100%;height:46px;border:1px solid #c9b783;border-radius:15px;background:linear-gradient(120deg,#103e32,#185b48);color:#fff;box-shadow:0 7px 24px #103e3233;display:flex;align-items:center;justify-content:center;gap:10px;font:700 13px inherit}
+.quran-controls-dock{position:fixed;z-index:40;left:50%;bottom:max(9px,env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100% - 20px);direction:rtl}
+.quran-controls-toggle{width:auto;min-width:0;padding:0 15px;height:38px;border:1px solid #c9b783;border-radius:15px;background:linear-gradient(120deg,#103e32,#185b48);color:#fff;box-shadow:0 7px 24px #103e3233;display:flex;align-items:center;justify-content:center;gap:10px;font:700 13px inherit}
 .controls-toggle-icon{font-size:18px;color:#e8d7ad}.controls-chevron{font-size:17px;color:#e8d7ad}
 .quran-controls-panel{margin-bottom:8px;padding:12px 14px;border:1px solid #d8c79f;border-radius:16px;background:rgba(255,253,247,.98);box-shadow:0 10px 32px #183b2828;backdrop-filter:blur(14px);color:#31483b}
 .controls-panel-head,.controls-audio-head{display:flex;align-items:center;justify-content:space-between}
@@ -63,6 +63,17 @@
 .audio-note{margin:7px 0 0;color:#899189;font-size:9px;line-height:1.5}
 @media(max-width:360px){.quran-controls-dock{width:calc(100% - 16px)}.quran-controls-panel{padding:10px}.controls-audio-actions{gap:5px}}
 
+.real-select{display:block;width:100%;border:0;outline:0;background:transparent;color:var(--green);font:700 12px "Amiri",serif;padding:1px 0;direction:rtl}
+.selection-notice{margin:8px 2px 0;color:#806b42;font:11px/1.7 "Amiri",serif;text-align:center}
+.mushaf-meta .surah-name{text-align:right}.mushaf-meta .juz-number{text-align:left}
+.mushaf-dots{display:flex;justify-content:center;gap:5px;margin:8px auto 0;position:relative;z-index:2}.mushaf-dots i{display:block;width:5px;height:5px;border-radius:50%;background:#185b48}
+.playback-bar{position:fixed;z-index:50;left:50%;bottom:max(9px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(calc(100% - 16px),560px);min-height:48px;padding:6px 8px;border:1px solid #c9b783;border-radius:15px;background:rgba(255,253,247,.98);box-shadow:0 8px 28px #103e3233;display:flex;align-items:center;justify-content:space-between;gap:5px;direction:ltr;backdrop-filter:blur(12px)}
+.playback-bar[hidden]{display:none}body.is-playing .quran-controls-dock{bottom:64px}
+.playback-bar button{width:29px;height:29px;flex:0 0 29px;border:1px solid #d5c18f;border-radius:9px;background:#fff;color:#185b48;font-size:17px;line-height:1}
+.playback-bar .bar-main{width:34px;height:34px;flex-basis:34px;border:0;border-radius:50%;background:#185b48;color:white}
+.bar-speed{display:flex;align-items:center;gap:3px}.bar-speed button{width:24px;height:25px;flex-basis:24px;font-size:14px}.bar-speed span{min-width:30px;text-align:center;font:700 9px "DM Sans",sans-serif;color:#806b42}
+.bar-volume{display:flex;align-items:center;gap:4px;color:#806b42;font-size:14px;min-width:55px;max-width:85px}.bar-volume input{width:100%;min-width:35px;accent-color:#185b48}
+.quran-controls-panel{max-width:min(340px,calc(100vw - 24px))}
 </style>
 </head>
 <body>
@@ -74,16 +85,16 @@
 <section class="section">
  <div class="section-head"><div class="section-title" data-i18n="selection">انتخابِ قرآن</div><div class="section-note" data-i18n="surahPara">سورت اور پارہ</div></div>
  <div class="selection-grid">
-  <div class="select-card"><div class="select-label" data-i18n="chooseSurah">سورت منتخب کریں</div><div class="select-value"><span data-i18n="fatiha">الفاتحہ</span><span>⌄</span></div></div>
-  <div class="select-card"><div class="select-label" data-i18n="chooseJuz">پارہ منتخب کریں</div><div class="select-value"><span data-i18n="juzOne">پارہ ۱</span><span>⌄</span></div></div>
- </div>
+  <label class="select-card"><div class="select-label" data-i18n="chooseSurah">سورت منتخب کریں</div><select class="real-select" id="surahSelect"><option value="1" selected>1. الفاتحة</option><option value="2">2. البقرة</option><option value="3">3. آل عمران</option><option value="4">4. النساء</option><option value="5">5. المائدة</option><option value="6">6. الأنعام</option><option value="7">7. الأعراف</option><option value="8">8. الأنفال</option><option value="9">9. التوبة</option><option value="10">10. يونس</option><option value="11">11. هود</option><option value="12">12. يوسف</option><option value="13">13. الرعد</option><option value="14">14. إبراهيم</option><option value="15">15. الحجر</option><option value="16">16. النحل</option><option value="17">17. الإسراء</option><option value="18">18. الكهف</option><option value="19">19. مريم</option><option value="20">20. طه</option><option value="21">21. الأنبياء</option><option value="22">22. الحج</option><option value="23">23. المؤمنون</option><option value="24">24. النور</option><option value="25">25. الفرقان</option><option value="26">26. الشعراء</option><option value="27">27. النمل</option><option value="28">28. القصص</option><option value="29">29. العنكبوت</option><option value="30">30. الروم</option><option value="31">31. لقمان</option><option value="32">32. السجدة</option><option value="33">33. الأحزاب</option><option value="34">34. سبأ</option><option value="35">35. فاطر</option><option value="36">36. يس</option><option value="37">37. الصافات</option><option value="38">38. ص</option><option value="39">39. الزمر</option><option value="40">40. غافر</option><option value="41">41. فصلت</option><option value="42">42. الشورى</option><option value="43">43. الزخرف</option><option value="44">44. الدخان</option><option value="45">45. الجاثية</option><option value="46">46. الأحقاف</option><option value="47">47. محمد</option><option value="48">48. الفتح</option><option value="49">49. الحجرات</option><option value="50">50. ق</option><option value="51">51. الذاريات</option><option value="52">52. الطور</option><option value="53">53. النجم</option><option value="54">54. القمر</option><option value="55">55. الرحمن</option><option value="56">56. الواقعة</option><option value="57">57. الحديد</option><option value="58">58. المجادلة</option><option value="59">59. الحشر</option><option value="60">60. الممتحنة</option><option value="61">61. الصف</option><option value="62">62. الجمعة</option><option value="63">63. المنافقون</option><option value="64">64. التغابن</option><option value="65">65. الطلاق</option><option value="66">66. التحريم</option><option value="67">67. الملك</option><option value="68">68. القلم</option><option value="69">69. الحاقة</option><option value="70">70. المعارج</option><option value="71">71. نوح</option><option value="72">72. الجن</option><option value="73">73. المزمل</option><option value="74">74. المدثر</option><option value="75">75. القيامة</option><option value="76">76. الإنسان</option><option value="77">77. المرسلات</option><option value="78">78. النبأ</option><option value="79">79. النازعات</option><option value="80">80. عبس</option><option value="81">81. التكوير</option><option value="82">82. الانفطار</option><option value="83">83. المطففين</option><option value="84">84. الانشقاق</option><option value="85">85. البروج</option><option value="86">86. الطارق</option><option value="87">87. الأعلى</option><option value="88">88. الغاشية</option><option value="89">89. الفجر</option><option value="90">90. البلد</option><option value="91">91. الشمس</option><option value="92">92. الليل</option><option value="93">93. الضحى</option><option value="94">94. الشرح</option><option value="95">95. التين</option><option value="96">96. العلق</option><option value="97">97. القدر</option><option value="98">98. البينة</option><option value="99">99. الزلزلة</option><option value="100">100. العاديات</option><option value="101">101. القارعة</option><option value="102">102. التكاثر</option><option value="103">103. العصر</option><option value="104">104. الهمزة</option><option value="105">105. الفيل</option><option value="106">106. قريش</option><option value="107">107. الماعون</option><option value="108">108. الكوثر</option><option value="109">109. الكافرون</option><option value="110">110. النصر</option><option value="111">111. المسد</option><option value="112">112. الإخلاص</option><option value="113">113. الفلق</option><option value="114">114. الناس</option></select></label>
+  <label class="select-card"><div class="select-label" data-i18n="chooseJuz">پارہ منتخب کریں</div><select class="real-select" id="juzSelect"><option value="1" selected>پارہ 1 — الم</option><option value="2">پارہ 2 — سيقول</option><option value="3">پارہ 3 — تلك الرسل</option><option value="4">پارہ 4 — لن تنالوا</option><option value="5">پارہ 5 — والمحصنات</option><option value="6">پارہ 6 — لا يحب الله</option><option value="7">پارہ 7 — وإذا سمعوا</option><option value="8">پارہ 8 — ولو أننا</option><option value="9">پارہ 9 — قال الملأ</option><option value="10">پارہ 10 — واعلموا</option><option value="11">پارہ 11 — يعتذرون</option><option value="12">پارہ 12 — وما من دابة</option><option value="13">پارہ 13 — وما أبرئ</option><option value="14">پارہ 14 — ربما</option><option value="15">پارہ 15 — سبحان الذي</option><option value="16">پارہ 16 — قال ألم</option><option value="17">پارہ 17 — اقترب</option><option value="18">پارہ 18 — قد أفلح</option><option value="19">پارہ 19 — وقال الذين</option><option value="20">پارہ 20 — أمن خلق</option><option value="21">پارہ 21 — اتل ما أوحي</option><option value="22">پارہ 22 — ومن يقنت</option><option value="23">پارہ 23 — وما لي</option><option value="24">پارہ 24 — فمن أظلم</option><option value="25">پارہ 25 — إليه يرد</option><option value="26">پارہ 26 — حم</option><option value="27">پارہ 27 — قال فما خطبكم</option><option value="28">پارہ 28 — قد سمع الله</option><option value="29">پارہ 29 — تبارك الذي</option><option value="30">پارہ 30 — عمّ</option></select></label>
+ </div><p id="selectionNotice" class="selection-notice" role="status" hidden></p>
 </section>
 <section class="mushaf-wrap">
  <div class="pages-viewport" id="pagesViewport">
   <div class="pages-track" id="pagesTrack">
    <div class="mushaf-page">
     <article class="mushaf" aria-label="Surah Al-Fatihah">
-     <div class="mushaf-meta"><span class="meta-side juz-number">پارہ ۱</span><span class="meta-side page-number">١</span><span class="meta-side surah-name">الْفَاتِحَة</span></div>
+     <div class="mushaf-meta"><span class="meta-side surah-name">الْفَاتِحَة</span><span class="meta-side page-number">١</span><span class="meta-side juz-number">پارہ ۱</span></div>
      <div class="basmala-line">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
      <div class="quran-lines" dir="rtl">
       <div class="qline"><span class="ayah-tap" data-ayah="2">الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ <span class="ayah-mark">٢</span></span> <span class="ayah-tap" data-ayah="3">الرَّحْمَٰنِ</span></div>
@@ -95,30 +106,9 @@
      </div>
     </article>
    </div>
-   <div class="mushaf-page">
-    <article class="mushaf" aria-label="Surah An-Naba, page 582">
-     <div class="mushaf-meta"><span class="meta-side juz-number">پارہ ۳۰</span><span class="meta-side page-number">٥٨٢</span><span class="meta-side surah-name">النَّبَإ</span></div>
-     <div class="basmala-line">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-     <div class="quran-lines" dir="rtl">
-      <div class="qline">عَمَّ يَتَسَآءَلُونَ <span class="ayah-mark">١</span> عَنِ النَّبَإِ الْعَظِيمِ <span class="ayah-mark">٢</span> الَّذِي هُمْ فِيهِ مُخْتَلِفُونَ <span class="ayah-mark">٣</span></div>
-      <div class="qline">كَلَّا سَيَعْلَمُونَ <span class="ayah-mark">٤</span> ثُمَّ كَلَّا سَيَعْلَمُونَ <span class="ayah-mark">٥</span> أَلَمْ نَجْعَلِ الْأَرْضَ مِهَادًا <span class="ayah-mark">٦</span></div>
-      <div class="qline">وَالْجِبَالَ أَوْتَادًا <span class="ayah-mark">٧</span> وَخَلَقْنَاكُمْ أَزْوَاجًا <span class="ayah-mark">٨</span> وَجَعَلْنَا نَوْمَكُمْ سُبَاتًا <span class="ayah-mark">٩</span></div>
-      <div class="qline">وَجَعَلْنَا اللَّيْلَ لِبَاسًا <span class="ayah-mark">١٠</span> وَجَعَلْنَا النَّهَارَ مَعَاشًا <span class="ayah-mark">١١</span> وَبَنَيْنَا</div>
-      <div class="qline">فَوْقَكُمْ سَبْعًا شِدَادًا <span class="ayah-mark">١٢</span> وَجَعَلْنَا سِرَاجًا وَهَّاجًا <span class="ayah-mark">١٣</span> وَأَنْزَلْنَا</div>
-      <div class="qline">مِنَ الْمُعْصِرَاتِ مَاءً ثَجَّاجًا <span class="ayah-mark">١٤</span> لِنُخْرِجَ بِهِ حَبًّا وَنَبَاتًا <span class="ayah-mark">١٥</span> وَجَنَّاتٍ</div>
-      <div class="qline">أَلْفَافًا <span class="ayah-mark">١٦</span> إِنَّ يَوْمَ الْفَصْلِ كَانَ مِيقَاتًا <span class="ayah-mark">١٧</span> يَوْمَ يُنْفَخُ فِي الصُّورِ</div>
-      <div class="qline">فَتَأْتُونَ أَفْوَاجًا <span class="ayah-mark">١٨</span> وَفُتِحَتِ السَّمَاءُ فَكَانَتْ أَبْوَابًا <span class="ayah-mark">١٩</span> وَسُيِّرَتِ</div>
-      <div class="qline">الْجِبَالُ فَكَانَتْ سَرَابًا <span class="ayah-mark">٢٠</span> إِنَّ جَهَنَّمَ كَانَتْ مِرْصَادًا <span class="ayah-mark">٢١</span> لِلطَّاغِينَ</div>
-      <div class="qline">مَآبًا <span class="ayah-mark">٢٢</span> لَابِثِينَ فِيهَا أَحْقَابًا <span class="ayah-mark">٢٣</span> لَا يَذُوقُونَ فِيهَا بَرْدًا وَلَا شَرَابًا <span class="ayah-mark">٢٤</span></div>
-      <div class="qline">إِلَّا حَمِيمًا وَغَسَّاقًا <span class="ayah-mark">٢٥</span> جَزَاءً وِفَاقًا <span class="ayah-mark">٢٦</span> إِنَّهُمْ كَانُوا لَا</div>
-      <div class="qline">يَرْجُونَ حِسَابًا <span class="ayah-mark">٢٧</span> وَكَذَّبُوا بِآيَاتِنَا كِذَّابًا <span class="ayah-mark">٢٨</span> وَكُلَّ شَيْءٍ</div>
-      <div class="qline">أَحْصَيْنَاهُ كِتَابًا <span class="ayah-mark">٢٩</span> فَذُوقُوا فَلَنْ نَزِيدَكُمْ إِلَّا عَذَابًا <span class="ayah-mark">٣٠</span></div>
-     </div>
-    </article>
-   </div>
+
   </div>
  </div>
- <div class="page-navigation"><button id="previousPage" type="button" aria-label="Previous page">‹</button><span id="pageStatus">صفحہ ١ / ٢</span><button id="nextPage" type="button" aria-label="Next page">›</button></div>
 </section>
 <section class="feature-row" aria-label="App sections preview">
  <div class="feature"><div class="feature-icon">♫</div><b data-i18n="recitation">تلاوت</b><small>Audio Player</small></div>
@@ -126,6 +116,11 @@
  <div class="feature"><div class="feature-icon">☆</div><b data-i18n="bookmarks">محفوظ آیات</b><small>Bookmarks</small></div>
 </section>
 <div class="bottom-hint"><div class="hint-icon">✦</div><p><b data-i18n="stepLabel">مرحلہ ۱ — بنیادی ڈیزائن</b><br><span data-i18n="hint">یہ ابتدائی بصری خاکہ ہے۔ اگلے مراحل میں مزید سہولیات شامل کی جائیں گی۔</span></p></div>
+<div class="playback-bar" id="playbackBar" hidden>
+ <button id="prevAyah" type="button" aria-label="Previous ayah">‹</button><button id="barPlay" class="bar-main" type="button" aria-label="Pause">Ⅱ</button><button id="nextAyah" type="button" aria-label="Next ayah">›</button><button id="barStop" type="button" aria-label="Stop">■</button>
+ <div class="bar-speed"><button id="barSpeedDown" type="button" aria-label="Decrease speed">−</button><span id="barSpeedValue">1×</span><button id="barSpeedUp" type="button" aria-label="Increase speed">+</button></div>
+ <label class="bar-volume" aria-label="Volume">◖<input id="barVolume" type="range" min="0" max="1" step=".05" value=".8"></label>
+</div><audio id="quranAudio" preload="metadata" src="audio/fatiha-ayub.mp3"></audio>
 <div class="quran-controls-dock">
  <button class="quran-controls-toggle" id="controlsToggle" type="button" aria-expanded="false">
   <span class="controls-toggle-icon">☷</span><span data-i18n="controls">قرآن کنٹرولز</span><span class="controls-chevron" id="controlsChevron">⌃</span>
@@ -136,17 +131,7 @@
    <span data-i18n="ayatSize">آیت کا سائز</span>
    <div class="font-stepper"><button type="button" id="fontMinus" aria-label="Decrease ayat size">−</button><output id="fontOutput">19</output><button type="button" id="fontPlus" aria-label="Increase ayat size">+</button></div>
   </div>
-  <div class="controls-audio-head"><strong data-i18n="recitation">تلاوت</strong><small id="audioStatus">تیار</small></div>
-  <div class="controls-audio-sub" id="audioSubtitle">قاری ایوب برماوی · سورۃ الفاتحہ</div>
-  <audio id="quranAudio" preload="metadata" src="audio/fatiha-ayub.mp3"></audio>
-  <div class="audio-seek-row"><input id="audioSeek" type="range" min="0" max="1000" value="0" aria-label="Audio progress"></div>
-  <div class="controls-audio-actions">
-   <button id="audioStop" type="button" aria-label="Stop">■</button>
-   <button id="audioPlay" class="audio-play" type="button" aria-label="Play">▶</button>
-   <div class="audio-speed"><button id="speedDown" type="button" aria-label="Decrease speed">−</button><span id="speedValue">1.00×</span><button id="speedUp" type="button" aria-label="Increase speed">+</button></div>
-   <div class="audio-volume"><span>◖</span><input id="audioVolume" type="range" min="0" max="1" step=".05" value=".8" aria-label="Volume"></div>
-  </div>
-  <p class="audio-note" id="audioNote">آیت پر ٹچ کریں، اسی آیت کی تلاوت ہوگی۔</p>
+  <p class="audio-note" id="audioNote">تلاوت شروع کرنے کے لیے کسی آیت پر ٹچ کریں۔</p>
  </section>
 </div>
 
@@ -171,41 +156,39 @@ function applyLanguage(nextLanguage){
 
 
 
-const rootStyle=document.documentElement.style;
-let ayatSize=19,currentPage=0;
+const rootStyle=document.documentElement.style;let ayatSize=19;
 function renderTypography(){rootStyle.setProperty("--quran-font-size",ayatSize+"px");document.getElementById("fontOutput").textContent=ayatSize}
 document.getElementById("fontMinus").addEventListener("click",()=>{ayatSize=Math.max(14,ayatSize-1);renderTypography()});
-document.getElementById("fontPlus").addEventListener("click",()=>{ayatSize=Math.min(27,ayatSize+1);renderTypography()});
-function showPage(index){currentPage=Math.max(0,Math.min(1,index));document.getElementById("pagesTrack").style.transform=currentPage===0?"translateX(0)":"translateX(-50%)";document.getElementById("pageStatus").textContent=currentPage===0?"صفحہ ١ / ٢":"صفحہ ٢ / ٢";document.getElementById("previousPage").disabled=currentPage===0;document.getElementById("nextPage").disabled=currentPage===1;setAudioAvailability(currentPage===0)}
-document.getElementById("previousPage").addEventListener("click",()=>showPage(currentPage-1));
-document.getElementById("nextPage").addEventListener("click",()=>showPage(currentPage+1));
-let touchStartX=0;
-document.getElementById("pagesViewport").addEventListener("touchstart",e=>{touchStartX=e.changedTouches[0].clientX},{passive:true});
-document.getElementById("pagesViewport").addEventListener("touchend",e=>{const delta=e.changedTouches[0].clientX-touchStartX;if(Math.abs(delta)>45)showPage(delta<0?1:0)},{passive:true});
-renderTypography();
-
-const audio=document.getElementById("quranAudio"),playButton=document.getElementById("audioPlay"),seek=document.getElementById("audioSeek");
-let playbackSpeed=1,stopAt=null;
-const ayahTimings={2:[8.201,13.565],3:[14.725,20.329],4:[21.369,25.112],5:[26.292,30.035],6:[31.036,36.940],7:[37.981,58.296]};
-function updateAudioLanguage(){const t=translations[language];document.getElementById("audioNote").textContent=currentPage===0?t.audioNote:t.nabaSubtitle;document.getElementById("audioSubtitle").textContent=currentPage===0?t.fatihaSubtitle:t.nabaSubtitle;playButton.setAttribute("aria-label",audio.paused?t.play:t.pause);document.getElementById("audioStop").setAttribute("aria-label",t.stop);document.getElementById("speedDown").setAttribute("aria-label",t.decreaseSpeed);document.getElementById("speedUp").setAttribute("aria-label",t.increaseSpeed);document.getElementById("audioVolume").setAttribute("aria-label",t.volume);seek.setAttribute("aria-label",t.audioProgress)}
-function setAudioAvailability(available){const controls=document.getElementById("controlsPanel");playButton.disabled=!available;document.getElementById("audioStop").disabled=!available;seek.disabled=!available;document.getElementById("speedDown").disabled=!available;document.getElementById("speedUp").disabled=!available;document.getElementById("audioVolume").disabled=!available;controls.classList.toggle("audio-unavailable",!available);if(!available){audio.pause();audio.currentTime=0;stopAt=null;document.getElementById("audioStatus").textContent=translations[language].audioUnavailable}else document.getElementById("audioStatus").textContent=translations[language].audioReady;updateAudioLanguage()}
-function syncAudio(){if(Number.isFinite(audio.duration)&&audio.duration>0)seek.value=Math.round(audio.currentTime/audio.duration*1000)}
-playButton.addEventListener("click",()=>{if(currentPage!==0)return;if(audio.paused){stopAt=null;audio.play().catch(()=>document.getElementById("audioStatus").textContent=translations[language].audioFailed)}else audio.pause()});
-document.getElementById("audioStop").addEventListener("click",()=>{audio.pause();audio.currentTime=0;stopAt=null;syncAudio()});
-document.getElementById("audioVolume").addEventListener("input",e=>audio.volume=Number(e.target.value));
-seek.addEventListener("input",()=>{if(Number.isFinite(audio.duration)){stopAt=null;audio.currentTime=Number(seek.value)/1000*audio.duration}});
-document.getElementById("speedDown").addEventListener("click",()=>{playbackSpeed=Math.max(.5,Number((playbackSpeed-.25).toFixed(2)));audio.playbackRate=playbackSpeed;document.getElementById("speedValue").textContent=playbackSpeed.toFixed(2)+"×"});
-document.getElementById("speedUp").addEventListener("click",()=>{playbackSpeed=Math.min(1.75,Number((playbackSpeed+.25).toFixed(2)));audio.playbackRate=playbackSpeed;document.getElementById("speedValue").textContent=playbackSpeed.toFixed(2)+"×"});
-audio.addEventListener("timeupdate",()=>{syncAudio();if(stopAt!==null&&audio.currentTime>=stopAt){audio.pause();audio.currentTime=stopAt;stopAt=null;document.getElementById("audioStatus").textContent=translations[language].audioEnded}});
-audio.addEventListener("play",()=>{playButton.textContent="Ⅱ";playButton.setAttribute("aria-label",translations[language].pause);document.getElementById("audioStatus").textContent=translations[language].audioPlaying});
-audio.addEventListener("pause",()=>{playButton.textContent="▶";playButton.setAttribute("aria-label",translations[language].play);if(audio.currentTime>0&&stopAt===null)document.getElementById("audioStatus").textContent=translations[language].audioPaused});
-audio.addEventListener("ended",()=>{stopAt=null;audio.currentTime=0;syncAudio();document.getElementById("audioStatus").textContent=translations[language].audioEnded});
-document.querySelectorAll(".ayah-tap").forEach(el=>el.addEventListener("click",()=>{if(currentPage!==0)return;const timing=ayahTimings[el.dataset.ayah];if(!timing)return;document.querySelectorAll(".ayah-tap").forEach(x=>x.classList.remove("is-playing"));el.classList.add("is-playing");audio.currentTime=timing[0];stopAt=timing[1];audio.play().catch(()=>{stopAt=null;document.getElementById("audioStatus").textContent=translations[language].audioFailed});document.getElementById("controlsPanel").hidden=false;document.getElementById("controlsToggle").setAttribute("aria-expanded","true")}));
+document.getElementById("fontPlus").addEventListener("click",()=>{ayatSize=Math.min(27,ayatSize+1);renderTypography()});renderTypography();
+const audio=document.getElementById("quranAudio"),playbackBar=document.getElementById("playbackBar");
+let playbackSpeed=1,stopAt=null,currentAyah=null;
+const ayahTimings={2:[14.725,20.329],3:[21.369,25.112],4:[26.292,30.035],5:[31.036,36.940],6:[37.981,42.745],7:[43.985,58.296]};
+const ayahOrder=[2,3,4,5,6,7];
+function updateAudioLanguage(){const t=translations[language];document.getElementById("audioNote").textContent=t.audioNote;document.getElementById("barPlay").setAttribute("aria-label",audio.paused?t.play:t.pause);document.getElementById("barStop").setAttribute("aria-label",t.stop)}
+function showPlaybackBar(show){playbackBar.hidden=!show;document.body.classList.toggle("is-playing",show)}
+function updateSpeed(){audio.playbackRate=playbackSpeed;document.getElementById("barSpeedValue").textContent=playbackSpeed.toFixed(2)+"×"}
+function playAyah(number){const timing=ayahTimings[number];if(!timing)return;currentAyah=number;stopAt=timing[1];audio.currentTime=timing[0];document.querySelectorAll(".ayah-tap").forEach(x=>x.classList.toggle("is-playing",Number(x.dataset.ayah)===number));showPlaybackBar(true);audio.play().catch(()=>{stopAt=null;document.getElementById("audioNote").textContent=translations[language].audioFailed});toggleControls(false)}
+function stopRecitation(){audio.pause();audio.currentTime=0;stopAt=null;currentAyah=null;document.querySelectorAll(".ayah-tap").forEach(x=>x.classList.remove("is-playing"));showPlaybackBar(false)}
+function moveAyah(step){if(currentAyah===null)return;const i=ayahOrder.indexOf(currentAyah),next=ayahOrder[Math.max(0,Math.min(ayahOrder.length-1,i+step))];if(next!==currentAyah)playAyah(next)}
+document.querySelectorAll(".ayah-tap").forEach(el=>el.addEventListener("click",()=>playAyah(Number(el.dataset.ayah))));
+document.getElementById("barPlay").addEventListener("click",()=>{if(audio.paused){if(currentAyah!==null&&stopAt===null&&audio.currentTime>=ayahTimings[currentAyah][1]){playAyah(currentAyah);return}showPlaybackBar(true);audio.play().catch(()=>document.getElementById("audioNote").textContent=translations[language].audioFailed)}else audio.pause()});
+document.getElementById("barStop").addEventListener("click",stopRecitation);
+document.getElementById("prevAyah").addEventListener("click",()=>moveAyah(-1));document.getElementById("nextAyah").addEventListener("click",()=>moveAyah(1));
+document.getElementById("barSpeedDown").addEventListener("click",()=>{playbackSpeed=Math.max(.5,Number((playbackSpeed-.25).toFixed(2)));updateSpeed()});
+document.getElementById("barSpeedUp").addEventListener("click",()=>{playbackSpeed=Math.min(1.75,Number((playbackSpeed+.25).toFixed(2)));updateSpeed()});
+document.getElementById("barVolume").addEventListener("input",e=>audio.volume=Number(e.target.value));audio.volume=.8;updateSpeed();
+audio.addEventListener("play",()=>{document.getElementById("barPlay").textContent="Ⅱ";document.getElementById("barPlay").setAttribute("aria-label",translations[language].pause);showPlaybackBar(true)});
+audio.addEventListener("pause",()=>{document.getElementById("barPlay").textContent="▶";document.getElementById("barPlay").setAttribute("aria-label",translations[language].play)});
+audio.addEventListener("timeupdate",()=>{if(stopAt!==null&&audio.currentTime>=stopAt){audio.pause();audio.currentTime=stopAt;stopAt=null;document.getElementById("audioNote").textContent=translations[language].audioEnded}});
+audio.addEventListener("ended",stopRecitation);
 const controlsPanel=document.getElementById("controlsPanel"),controlsToggle=document.getElementById("controlsToggle");
 function toggleControls(open){controlsPanel.hidden=!open;controlsToggle.setAttribute("aria-expanded",String(open));document.getElementById("controlsChevron").textContent=open?"⌄":"⌃"}
-controlsToggle.addEventListener("click",()=>toggleControls(controlsPanel.hidden));
-document.getElementById("controlsClose").addEventListener("click",()=>toggleControls(false));
-setAudioAvailability(true);showPage(0);
+controlsToggle.addEventListener("click",()=>toggleControls(controlsPanel.hidden));document.getElementById("controlsClose").addEventListener("click",()=>toggleControls(false));
+const surahSelect=document.getElementById("surahSelect"),juzSelect=document.getElementById("juzSelect"),selectionNotice=document.getElementById("selectionNotice");
+function showSelectionNotice(message){selectionNotice.textContent=message;selectionNotice.hidden=false}
+surahSelect.addEventListener("change",()=>{if(surahSelect.value==="1"){selectionNotice.hidden=true;return}showSelectionNotice("اس نمونے میں فی الحال صرف سورۃ الفاتحہ کا صفحہ اور آڈیو موجود ہے۔ منتخب سورت کا مکمل صفحہ ابھی شامل نہیں۔")});
+juzSelect.addEventListener("change",()=>{if(juzSelect.value==="1"){selectionNotice.hidden=true;return}showSelectionNotice("پارہ منتخب ہوگیا؛ اس نمونے میں فی الحال صرف پارہ ۱ کا صفحہ موجود ہے۔ باقی پاروں کے صفحات ابھی شامل نہیں۔")});
+updateAudioLanguage();
 document.getElementById("langToggle").addEventListener("click",()=>{
  const nextLanguage=language==="ur"?"en":"ur";
  try{localStorage.setItem("fingerQuranLanguage",nextLanguage)}catch(error){}
