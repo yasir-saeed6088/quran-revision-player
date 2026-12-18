@@ -106,7 +106,7 @@
 .title-page-rule{width:54%;background:linear-gradient(90deg,transparent,#b99a5c,transparent)}
 .title-page-center p{color:#806137;font-size:17px}
 .title-page-bottom{position:relative;z-index:1;color:#6b603e;font-size:12px}
-</style>
+\n/* Premium cover typography and clean page navigation */\n.title-page-center h1{font-family:"Amiri","KFGQPC Hafs V3","Amiri Quran",serif;font-size:clamp(25px,6.6vw,38px);font-weight:700;letter-spacing:.15px;white-space:nowrap;line-height:2.05;text-shadow:0 1px 0 #fff,0 2px 1px #b99a5b66;color:#123f30}\n.title-page-center{gap:11px}\n.title-page-frame{background:radial-gradient(ellipse at center,#fffdf7 0%,#f7f0df 72%,#eee3c9 100%)}\n.mushaf-meta .page-number{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;min-width:0!important;color:#756342!important;font-weight:400}\n.page-navigation{gap:14px;justify-content:center}\n.page-navigation button{width:38px;height:38px;flex:0 0 38px;border-radius:50%;display:grid;place-items:center;font-family:Arial,sans-serif;font-size:21px;line-height:1}\n</style>
 </head>
 <body>
 <main class="app">
@@ -146,11 +146,14 @@
        <circle cx="300" cy="380" r="148" fill="#fbf8ee" stroke="#b99a5c" stroke-width="3"/>
        <circle cx="300" cy="380" r="137" fill="none" stroke="#d9c89d" stroke-width="2"/>
        <g><use href="#cover-rosette" transform="translate(300 223) scale(.55)"/><use href="#cover-rosette" transform="translate(300 537) scale(.55)"/></g>
+       <g fill="none" stroke="#b99a5c" stroke-width="2" opacity=".9"><path d="M300 66 C345 105 385 105 421 66 M300 66 C255 105 215 105 179 66 M300 694 C345 655 385 655 421 694 M300 694 C255 655 215 655 179 694"/><path d="M66 300 C105 255 105 215 66 179 M66 300 C105 345 105 385 66 421 M534 300 C495 255 495 215 534 179 M534 300 C495 345 495 385 534 421"/></g>
+       <g fill="#b99a5c" stroke="#1d573f" stroke-width="1.5"><path d="M300 105 l10 15 -10 15 -10 -15Z M300 625 l10 15 -10 15 -10 -15Z M105 380 l15 -10 15 10 -15 10Z M465 380 l15 -10 15 10 -15 10Z"/></g>
+       <g fill="none" stroke="#1d573f" stroke-width="2.2" opacity=".78"><path d="M82 160 Q120 115 160 82 Q135 135 82 160Z M518 160 Q480 115 440 82 Q465 135 518 160Z M82 600 Q120 645 160 678 Q135 625 82 600Z M518 600 Q480 645 440 678 Q465 625 518 600Z"/><path d="M145 300 Q180 260 220 250 M455 300 Q420 260 380 250 M145 460 Q180 500 220 510 M455 460 Q420 500 380 510"/></g>
       </svg>
       <div class="title-page-top">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
       <div class="title-page-center">
        <div class="title-page-emblem">۞</div>
-       <h1>الْقُرْآنُ الْكَرِيمُ</h1>
+       <h1>الْقُــرْآنُ الْكَــرِيــمُ</h1>
        <div class="title-page-rule"></div>
        <p>کلامُ اللہ</p>
       </div>
@@ -178,7 +181,6 @@
  </div>
  <div class="page-navigation" aria-label="صفحہ تبدیل کرنے کے کنٹرول">
   <button type="button" id="pageNext" aria-label="اگلا صفحہ" title="اگلا صفحہ">→</button>
-  <span id="pageHint">اگلا صفحہ دیکھنے کے لیے دائیں طرف کھینچیں</span>
   <button type="button" id="pagePrev" aria-label="پچھلا صفحہ" title="پچھلا صفحہ">←</button>
  </div>
 </section>
@@ -326,8 +328,7 @@ function renderMushafPage(){
  pagesTrack.style.transform="translateX(-"+offset+"%)";
  document.getElementById("pagePrev").disabled=currentPageIndex===0;
  document.getElementById("pageNext").disabled=currentPageIndex===total-1;
- const hint=document.getElementById("pageHint");
- hint.textContent=currentPageIndex===0?"اگلا صفحہ دیکھنے کے لیے دائیں طرف کھینچیں":currentPageIndex===total-1?"پچھلا صفحہ دیکھنے کے لیے بائیں طرف کھینچیں":"صفحہ "+(currentPageIndex+1)+" — دائیں یا بائیں کھینچیں";
+
 }
 function turnMushafPage(step){const next=Math.max(0,Math.min(pageItems.length-1,currentPageIndex+step));if(next===currentPageIndex)return;currentPageIndex=next;renderMushafPage()}
 document.getElementById("pageNext").addEventListener("click",()=>turnMushafPage(1));
