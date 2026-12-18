@@ -106,7 +106,7 @@
 .title-page-rule{width:54%;background:linear-gradient(90deg,transparent,#b99a5c,transparent)}
 .title-page-center p{color:#806137;font-size:17px}
 .title-page-bottom{position:relative;z-index:1;color:#6b603e;font-size:12px}
-\n/* Premium cover typography and clean page navigation */\n.title-page-center h1{font-family:"Amiri","KFGQPC Hafs V3","Amiri Quran",serif;font-size:clamp(25px,6.6vw,38px);font-weight:700;letter-spacing:.15px;white-space:nowrap;line-height:2.05;text-shadow:0 1px 0 #fff,0 2px 1px #b99a5b66;color:#123f30}\n.title-page-center{gap:11px}\n.title-page-frame{background:radial-gradient(ellipse at center,#fffdf7 0%,#f7f0df 72%,#eee3c9 100%)}\n.mushaf-meta .page-number{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;min-width:0!important;color:#756342!important;font-weight:400}\n.page-navigation{gap:14px;justify-content:center}\n.page-navigation button{width:38px;height:38px;flex:0 0 38px;border-radius:50%;display:grid;place-items:center;font-family:Arial,sans-serif;font-size:21px;line-height:1}\n\n/* Page number at top centre; centre the complete Fatihah text block without changing type size */\n.mushaf.title-page{position:relative}\n.mushaf.title-page>.title-page-number{position:absolute;top:12px;left:50%;transform:translateX(-50%);margin:0;z-index:3;border:0;border-radius:0;padding:0;background:transparent;font-size:13px;color:#806b42}\n/* Centre the complete Fatihah text block, including Bismillah; preserve all existing sizes and styling */\n.mushaf[aria-label="Surah Al-Fatihah"]{display:flex!important;flex-direction:column!important}\n.mushaf[aria-label="Surah Al-Fatihah"] .basmala-line{flex:0 0 auto!important;margin-top:auto!important;margin-bottom:5px!important}\n.mushaf[aria-label="Surah Al-Fatihah"] .quran-lines{flex:0 0 auto!important;margin-top:0!important;margin-bottom:auto!important}\n
+\n/* Premium cover typography and clean page navigation */\n.title-page-center h1{font-family:"Amiri","KFGQPC Hafs V3","Amiri Quran",serif;font-size:clamp(25px,6.6vw,38px);font-weight:700;letter-spacing:.15px;white-space:nowrap;line-height:2.05;text-shadow:0 1px 0 #fff,0 2px 1px #b99a5b66;color:#123f30}\n.title-page-center{gap:11px}\n.title-page-frame{background:radial-gradient(ellipse at center,#fffdf7 0%,#f7f0df 72%,#eee3c9 100%)}\n.mushaf-meta .page-number{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;min-width:0!important;color:#756342!important;font-weight:400}\n.page-navigation{gap:14px;justify-content:center}\n.page-navigation button{width:38px;height:38px;flex:0 0 38px;border-radius:50%;display:grid;place-items:center;font-family:Arial,sans-serif;font-size:21px;line-height:1}\n\n/* Page number at top centre; centre the complete Fatihah text block without changing type size */\n.mushaf.title-page{position:relative}\n.mushaf.title-page>.title-page-number{position:absolute;top:12px;left:50%;transform:translateX(-50%);margin:0;z-index:3;border:0;border-radius:0;padding:0;background:transparent;font-size:13px;color:#806b42}\n/* Centre Bismillah and the complete Fatihah text together without changing their design or size */\n.mushaf[aria-label="Surah Al-Fatihah"]{display:flex!important;flex-direction:column!important}\n.mushaf[aria-label="Surah Al-Fatihah"] .fatihah-content{flex:1 1 auto!important;min-height:0!important;display:flex!important;flex-direction:column!important;justify-content:center!important}\n.mushaf[aria-label="Surah Al-Fatihah"] .fatihah-content .basmala-line{flex:0 0 auto!important;margin-top:0!important;margin-bottom:5px!important}\n.mushaf[aria-label="Surah Al-Fatihah"] .fatihah-content .quran-lines{flex:0 0 auto!important;margin-top:0!important;margin-bottom:0!important}\n
 /* Full-page soft ivory and champagne-gold Quran cover */
 .mushaf.title-page{position:relative;display:block;padding:0!important;border:0!important;border-radius:0!important;background:#f5efe2!important;overflow:hidden;box-shadow:0 14px 40px rgba(111,87,48,.10)}
 .mushaf.title-page:before,.mushaf.title-page:after{display:none!important}
@@ -216,6 +216,7 @@ article.mushaf[aria-label="Surah Al-Fatihah"] .mushaf-meta > span.page-number::a
    <div class="mushaf-page">
     <article class="mushaf" aria-label="Surah Al-Fatihah">
      <div class="mushaf-meta"><span class="meta-side surah-name">سُورَةُ الْفَاتِحَة</span><span class="meta-side page-number">۲</span><span class="meta-side juz-number">پارہ ۱</span></div>
+     <div class="fatihah-content">
      <div class="basmala-line"><span class="ayah-tap ayah-start" data-ayah="1">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ <span class="ayah-mark basmala-ayah-mark" aria-label="آیت نمبر ۱">١</span></span></div>
      <div class="quran-lines" dir="rtl">
       <div class="qline"><span class="ayah-tap ayah-start" data-ayah="2">الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ <span class="ayah-mark">٢</span></span> <span class="ayah-tap ayah-start" data-ayah="3">الرَّحْمَٰنِ</span></div>
@@ -225,14 +226,15 @@ article.mushaf[aria-label="Surah Al-Fatihah"] .mushaf-meta > span.page-number::a
       <div class="qline"><span class="ayah-tap" data-ayah="7">أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ</span></div>
       <div class="qline final-line"><span class="ayah-tap" data-ayah="7">وَلَا الضَّالِّينَ <span class="ayah-mark">٧</span></span></div>
      </div>
+     </div>
     </article>
    </div>
 
   </div>
  </div>
  <div class="page-navigation" aria-label="صفحہ تبدیل کرنے کے کنٹرول">
-  <button type="button" id="pageNext" aria-label="اگلا صفحہ" title="اگلا صفحہ">→</button>
   <button type="button" id="pagePrev" aria-label="پچھلا صفحہ" title="پچھلا صفحہ">←</button>
+  <button type="button" id="pageNext" aria-label="اگلا صفحہ" title="اگلا صفحہ">→</button>
  </div>
 </section>
 <div class="bottom-hint"><div class="hint-icon">✦</div><p><b data-i18n="stepLabel">مرحلہ ۱ — بنیادی ڈیزائن</b><br><span data-i18n="hint">یہ ابتدائی بصری خاکہ ہے۔ اگلے مراحل میں مزید سہولیات شامل کی جائیں گی۔</span></p></div>
