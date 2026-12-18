@@ -106,7 +106,22 @@
 .title-page-rule{width:54%;background:linear-gradient(90deg,transparent,#b99a5c,transparent)}
 .title-page-center p{color:#806137;font-size:17px}
 .title-page-bottom{position:relative;z-index:1;color:#6b603e;font-size:12px}
-\n/* Premium cover typography and clean page navigation */\n.title-page-center h1{font-family:"Amiri","KFGQPC Hafs V3","Amiri Quran",serif;font-size:clamp(25px,6.6vw,38px);font-weight:700;letter-spacing:.15px;white-space:nowrap;line-height:2.05;text-shadow:0 1px 0 #fff,0 2px 1px #b99a5b66;color:#123f30}\n.title-page-center{gap:11px}\n.title-page-frame{background:radial-gradient(ellipse at center,#fffdf7 0%,#f7f0df 72%,#eee3c9 100%)}\n.mushaf-meta .page-number{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;min-width:0!important;color:#756342!important;font-weight:400}\n.page-navigation{gap:14px;justify-content:center}\n.page-navigation button{width:38px;height:38px;flex:0 0 38px;border-radius:50%;display:grid;place-items:center;font-family:Arial,sans-serif;font-size:21px;line-height:1}\n\n/* Page number at top centre; centre the complete Fatihah text block without changing type size */\n.mushaf.title-page{position:relative}\n.mushaf.title-page>.title-page-number{position:absolute;top:12px;left:50%;transform:translateX(-50%);margin:0;z-index:3;border:0;border-radius:0;padding:0;background:transparent;font-size:13px;color:#806b42}\n.mushaf[aria-label="Surah Al-Fatihah"]{display:flex;flex-direction:column}\n.mushaf[aria-label="Surah Al-Fatihah"] .basmala-line{margin-top:auto;margin-bottom:5px}\n.mushaf[aria-label="Surah Al-Fatihah"] .quran-lines{margin-top:0;margin-bottom:auto}\n</style>
+\n/* Premium cover typography and clean page navigation */\n.title-page-center h1{font-family:"Amiri","KFGQPC Hafs V3","Amiri Quran",serif;font-size:clamp(25px,6.6vw,38px);font-weight:700;letter-spacing:.15px;white-space:nowrap;line-height:2.05;text-shadow:0 1px 0 #fff,0 2px 1px #b99a5b66;color:#123f30}\n.title-page-center{gap:11px}\n.title-page-frame{background:radial-gradient(ellipse at center,#fffdf7 0%,#f7f0df 72%,#eee3c9 100%)}\n.mushaf-meta .page-number{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;min-width:0!important;color:#756342!important;font-weight:400}\n.page-navigation{gap:14px;justify-content:center}\n.page-navigation button{width:38px;height:38px;flex:0 0 38px;border-radius:50%;display:grid;place-items:center;font-family:Arial,sans-serif;font-size:21px;line-height:1}\n\n/* Page number at top centre; centre the complete Fatihah text block without changing type size */\n.mushaf.title-page{position:relative}\n.mushaf.title-page>.title-page-number{position:absolute;top:12px;left:50%;transform:translateX(-50%);margin:0;z-index:3;border:0;border-radius:0;padding:0;background:transparent;font-size:13px;color:#806b42}\n.mushaf[aria-label="Surah Al-Fatihah"]{display:flex;flex-direction:column}\n.mushaf[aria-label="Surah Al-Fatihah"] .basmala-line{margin-top:auto;margin-bottom:5px}\n.mushaf[aria-label="Surah Al-Fatihah"] .quran-lines{margin-top:0;margin-bottom:auto}\n
+/* Full-page royal navy and gold Quran cover */
+.mushaf.title-page{position:relative;display:block;padding:0!important;border:0!important;border-radius:0!important;background:#091a36!important;overflow:hidden;box-shadow:0 14px 40px rgba(4,15,35,.22)}
+.mushaf.title-page:before,.mushaf.title-page:after{display:none!important}
+.mushaf.title-page>.title-page-number{position:absolute;top:3.2%;left:50%;transform:translateX(-50%);z-index:4;margin:0;border:0;border-radius:0;padding:0;background:transparent;color:#f0d28d;font:14px "Amiri",serif}
+.mushaf.title-page .title-page-frame{position:absolute;inset:0;z-index:1;display:block;margin:0;padding:0;border:0;outline:0;background:transparent;overflow:hidden}
+.title-page .cover-ornament{position:absolute;inset:0;width:100%;height:100%;display:block}
+.title-page-top,.title-page-center,.title-page-bottom{position:absolute;left:8%;right:8%;z-index:2;text-align:center}
+.title-page-top{top:15%;color:#f0d28d;font-family:"KFGQPC Hafs V3","Amiri Quran","Amiri",serif;font-size:clamp(15px,4vw,20px);line-height:1.9;text-shadow:0 2px 8px #0008}
+.title-page-center{top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:clamp(8px,2.5vw,16px)}
+.title-page-emblem{color:#e3c27b;font-family:"Amiri",serif;font-size:clamp(34px,9vw,49px);line-height:1;text-shadow:0 2px 10px #0008}
+.title-page-center h1{margin:0;color:#f6dda2;font-family:"KFGQPC Hafs V3","Amiri Quran","Amiri",serif;font-size:clamp(29px,8vw,43px);font-weight:400;line-height:1.8;text-shadow:0 3px 12px #0009}
+.title-page-rule{width:48%;height:1px;background:linear-gradient(90deg,transparent,#e4c47e,transparent)}
+.title-page-center p{margin:0;color:#e4c47e;font-family:"Amiri",serif;font-size:clamp(17px,4.5vw,23px)}
+.title-page-bottom{bottom:13%;color:#d8c18f;font-family:"Amiri",serif;font-size:clamp(12px,3.2vw,16px);line-height:2;text-shadow:0 2px 8px #0008}
+</style>
 </head>
 <body>
 <main class="app">
@@ -129,38 +144,42 @@
     <article class="mushaf title-page" aria-label="قرآن کریم کا ٹائٹل صفحہ">
      <div class="title-page-number">۱</div>
      <div class="title-page-frame">
-      <svg class="cover-ornament" viewBox="0 0 600 760" role="img" aria-label="قرآنی سرورق کے روایتی نقش و نگار" xmlns="http://www.w3.org/2000/svg">
+      <svg class="cover-ornament" viewBox="0 0 600 1000" preserveAspectRatio="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
        <defs>
-        <g id="cover-leaf"><path d="M0 0 C-34 -25 -32 -65 0 -88 C32 -65 34 -25 0 0Z" fill="#245b43" stroke="#b99a5c" stroke-width="3"/><path d="M0 -5 Q0 -43 0 -78" fill="none" stroke="#e6d5a8" stroke-width="2"/><path d="M0 -27 Q-13 -40 -23 -43 M0 -45 Q14 -57 23 -61" fill="none" stroke="#b9d0a8" stroke-width="2"/></g>
-        <g id="cover-rosette"><circle r="34" fill="#f5efdc" stroke="#b99a5c" stroke-width="4"/><g fill="#2c684c" stroke="#b99a5c" stroke-width="2"><ellipse cy="-19" rx="9" ry="18"/><ellipse cy="-19" rx="9" ry="18" transform="rotate(45)"/><ellipse cy="-19" rx="9" ry="18" transform="rotate(90)"/><ellipse cy="-19" rx="9" ry="18" transform="rotate(135)"/><ellipse cy="-19" rx="9" ry="18" transform="rotate(180)"/><ellipse cy="-19" rx="9" ry="18" transform="rotate(225)"/><ellipse cy="-19" rx="9" ry="18" transform="rotate(270)"/><ellipse cy="-19" rx="9" ry="18" transform="rotate(315)"/></g><circle r="8" fill="#c5a15b"/></g>
-        <g id="cover-petal"><path d="M300 218 C270 198 278 179 300 170 C322 179 330 198 300 218Z" fill="#2b684b" stroke="#b99a5c" stroke-width="3"/><path d="M300 215 Q300 194 300 174" stroke="#e7d8b1" stroke-width="2" fill="none"/></g>
+        <linearGradient id="coverNavy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#07152f"/><stop offset=".48" stop-color="#102b55"/><stop offset="1" stop-color="#061329"/></linearGradient>
+        <radialGradient id="coverGlow"><stop offset="0" stop-color="#254879" stop-opacity=".65"/><stop offset="1" stop-color="#07152f" stop-opacity="0"/></radialGradient>
+        <g id="goldFlower" fill="none" stroke="#d9b66d" stroke-width="2.2"><circle r="18"/><circle r="7"/><path d="M0-34 C-13-23-13-12 0-7 C13-12 13-23 0-34Z M34 0 C23-13 12-13 7 0 C12 13 23 13 34 0Z M0 34 C13 23 13 12 0 7 C-13 12-13 23 0 34Z M-34 0 C-23 13-12 13-7 0 C-12-13-23-13-34 0Z"/></g>
        </defs>
-       <rect x="12" y="12" width="576" height="736" rx="18" fill="none" stroke="#1d573f" stroke-width="8"/>
-       <rect x="25" y="25" width="550" height="710" rx="13" fill="none" stroke="#c5a15b" stroke-width="3"/>
-       <rect x="36" y="36" width="528" height="688" rx="9" fill="none" stroke="#6d966d" stroke-width="2" stroke-dasharray="3 7"/>
-       <g><use href="#cover-rosette" x="63" y="63"/><use href="#cover-rosette" x="537" y="63"/><use href="#cover-rosette" x="63" y="697"/><use href="#cover-rosette" x="537" y="697"/></g>
-       <g opacity=".98"><use href="#cover-leaf" transform="translate(95 130) rotate(-42)"/><use href="#cover-leaf" transform="translate(505 130) rotate(42)"/><use href="#cover-leaf" transform="translate(95 630) rotate(-138)"/><use href="#cover-leaf" transform="translate(505 630) rotate(138)"/></g>
-       <circle cx="300" cy="380" r="204" fill="#f7f2e4" stroke="#1e5a42" stroke-width="9"/>
-       <circle cx="300" cy="380" r="190" fill="none" stroke="#c5a15b" stroke-width="5"/>
-       <circle cx="300" cy="380" r="177" fill="none" stroke="#72936c" stroke-width="2" stroke-dasharray="4 6"/>
-       <g><use href="#cover-petal" transform="rotate(0 300 380)"/><use href="#cover-petal" transform="rotate(15 300 380)"/><use href="#cover-petal" transform="rotate(30 300 380)"/><use href="#cover-petal" transform="rotate(45 300 380)"/><use href="#cover-petal" transform="rotate(60 300 380)"/><use href="#cover-petal" transform="rotate(75 300 380)"/><use href="#cover-petal" transform="rotate(90 300 380)"/><use href="#cover-petal" transform="rotate(105 300 380)"/><use href="#cover-petal" transform="rotate(120 300 380)"/><use href="#cover-petal" transform="rotate(135 300 380)"/><use href="#cover-petal" transform="rotate(150 300 380)"/><use href="#cover-petal" transform="rotate(165 300 380)"/><use href="#cover-petal" transform="rotate(180 300 380)"/><use href="#cover-petal" transform="rotate(195 300 380)"/><use href="#cover-petal" transform="rotate(210 300 380)"/><use href="#cover-petal" transform="rotate(225 300 380)"/><use href="#cover-petal" transform="rotate(240 300 380)"/><use href="#cover-petal" transform="rotate(255 300 380)"/><use href="#cover-petal" transform="rotate(270 300 380)"/><use href="#cover-petal" transform="rotate(285 300 380)"/><use href="#cover-petal" transform="rotate(300 300 380)"/><use href="#cover-petal" transform="rotate(315 300 380)"/><use href="#cover-petal" transform="rotate(330 300 380)"/><use href="#cover-petal" transform="rotate(345 300 380)"/></g>
-       <circle cx="300" cy="380" r="148" fill="#fbf8ee" stroke="#b99a5c" stroke-width="3"/>
-       <circle cx="300" cy="380" r="137" fill="none" stroke="#d9c89d" stroke-width="2"/>
-       <g><use href="#cover-rosette" transform="translate(300 223) scale(.55)"/><use href="#cover-rosette" transform="translate(300 537) scale(.55)"/></g>
-       <g fill="none" stroke="#b99a5c" stroke-width="2" opacity=".9"><path d="M300 66 C345 105 385 105 421 66 M300 66 C255 105 215 105 179 66 M300 694 C345 655 385 655 421 694 M300 694 C255 655 215 655 179 694"/><path d="M66 300 C105 255 105 215 66 179 M66 300 C105 345 105 385 66 421 M534 300 C495 255 495 215 534 179 M534 300 C495 345 495 385 534 421"/></g>
-       <g fill="#b99a5c" stroke="#1d573f" stroke-width="1.5"><path d="M300 105 l10 15 -10 15 -10 -15Z M300 625 l10 15 -10 15 -10 -15Z M105 380 l15 -10 15 10 -15 10Z M465 380 l15 -10 15 10 -15 10Z"/></g>
-       <g fill="none" stroke="#1d573f" stroke-width="2.2" opacity=".78"><path d="M82 160 Q120 115 160 82 Q135 135 82 160Z M518 160 Q480 115 440 82 Q465 135 518 160Z M82 600 Q120 645 160 678 Q135 625 82 600Z M518 600 Q480 645 440 678 Q465 625 518 600Z"/><path d="M145 300 Q180 260 220 250 M455 300 Q420 260 380 250 M145 460 Q180 500 220 510 M455 460 Q420 500 380 510"/></g>
+       <rect width="600" height="1000" fill="url(#coverNavy)"/>
+       <rect width="600" height="1000" fill="url(#coverGlow)"/>
+       <g fill="none" stroke="#c9a45e" opacity=".9">
+        <path d="M0 0H600M0 9H600M0 991H600M0 1000H600" stroke-width="2"/>
+        <path d="M14 0V1000M586 0V1000" stroke-width="1.5"/>
+        <path d="M28 0V1000M572 0V1000" stroke-width=".7" opacity=".55"/>
+       </g>
+       <g fill="none" stroke="#d9b66d" stroke-width="2" opacity=".85">
+        <path d="M15 130 Q75 130 75 70 Q75 15 135 15 M585 130 Q525 130 525 70 Q525 15 465 15 M15 870 Q75 870 75 930 Q75 985 135 985 M585 870 Q525 870 525 930 Q525 985 465 985"/>
+        <path d="M15 155 Q90 155 90 80 Q90 15 165 15 M585 155 Q510 155 510 80 Q510 15 435 15 M15 845 Q90 845 90 920 Q90 985 165 985 M585 845 Q510 845 510 920 Q510 985 435 985" opacity=".55"/>
+       </g>
+       <g><use href="#goldFlower" x="75" y="75"/><use href="#goldFlower" x="525" y="75"/><use href="#goldFlower" x="75" y="925"/><use href="#goldFlower" x="525" y="925"/></g>
+       <g fill="none" stroke="#d9b66d" opacity=".75">
+        <circle cx="300" cy="505" r="205" stroke-width="2.5"/>
+        <circle cx="300" cy="505" r="194" stroke-width="1" stroke-dasharray="3 8"/>
+        <circle cx="300" cy="505" r="178" stroke-width="1.5"/>
+        <path d="M300 285 L318 325 L360 315 L350 357 L390 375 L350 393 L360 435 L318 425 L300 465 L282 425 L240 435 L250 393 L210 375 L250 357 L240 315 L282 325Z" stroke-width="2"/>
+       </g>
+       <g fill="#d9b66d"><circle cx="300" cy="300" r="4"/><circle cx="300" cy="710" r="4"/><circle cx="95" cy="505" r="4"/><circle cx="505" cy="505" r="4"/></g>
+       <g fill="none" stroke="#d9b66d" stroke-width="1.4" opacity=".65"><path d="M145 235 Q205 180 260 235 Q300 275 340 235 Q395 180 455 235 M145 775 Q205 830 260 775 Q300 735 340 775 Q395 830 455 775"/></g>
       </svg>
       <div class="title-page-top">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
       <div class="title-page-center">
        <div class="title-page-emblem">۞</div>
-       <h1>الْقُــرْآنُ الْكَــرِيــمُ</h1>
+       <h1>الْقُرْآنُ الْكَرِيمُ</h1>
        <div class="title-page-rule"></div>
-       <p>کلامُ اللہ</p>
+       <p>كَلَامُ اللَّهِ</p>
       </div>
-      <div class="title-page-bottom">اللہ کا آخری کلام، تمام انسانیت کے لیے ہدایت</div>
+      <div class="title-page-bottom">هُدًى لِلنَّاسِ وَبَيِّنَاتٍ مِنَ الْهُدَىٰ وَالْفُرْقَانِ</div>
      </div>
-     
     </article>
    </div>
    <div class="mushaf-page">
