@@ -247,12 +247,12 @@ article.mushaf[aria-label="Surah Al-Baqarah"] .mushaf-meta > span.page-number::a
       <div class="fatihah-title">سُورَةُ الْبَقَرَةِ مَدَنِيَّةٌ</div>
       <div class="basmala-line"><span>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span></div>
       <div class="quran-lines" dir="rtl">
-       <div class="qline">الٓمٓۚ <span class="ayah-mark">١</span> ذَٰلِكَ ٱلْكِتَٰبُ لَا رَيْبَ ۛ فِيهِ ۛ</div>
-       <div class="qline">هُدًى لِّلْمُتَّقِينَ <span class="ayah-mark">٢</span> ٱلَّذِينَ يُؤْمِنُونَ</div>
-       <div class="qline">بِٱلْغَيْبِ وَيُقِيمُونَ ٱلصَّلَوٰةَ وَمِمَّا رَزَقْنَـٰهُمْ</div>
-       <div class="qline">يُنفِقُونَ <span class="ayah-mark">٣</span> وَٱلَّذِينَ يُؤْمِنُونَ بِمَآ</div>
-       <div class="qline">أُنزِلَ إِلَيْكَ وَمَآ أُنزِلَ مِن قَبْلِكَ</div>
-       <div class="qline final-line">وَبِٱلْآخِرَةِ هُمْ يُوقِنُونَ <span class="ayah-mark">٤</span></div>
+       <div class="qline"><span class="ayah-tap ayah-start" data-surah="2" data-ayah="1">الٓمٓۚ <span class="ayah-mark">١</span></span> <span class="ayah-tap ayah-start" data-surah="2" data-ayah="2">ذَٰلِكَ ٱلْكِتَٰبُ لَا رَيْبَ ۛ فِيهِ ۛ</span></div>
+       <div class="qline"><span class="ayah-tap" data-surah="2" data-ayah="2">هُدًى لِّلْمُتَّقِينَ <span class="ayah-mark">٢</span></span> <span class="ayah-tap ayah-start" data-surah="2" data-ayah="3">ٱلَّذِينَ يُؤْمِنُونَ</span></div>
+       <div class="qline"><span class="ayah-tap" data-surah="2" data-ayah="3">بِٱلْغَيْبِ وَيُقِيمُونَ ٱلصَّلَوٰةَ وَمِمَّا رَزَقْنَـٰهُمْ</span></div>
+       <div class="qline"><span class="ayah-tap" data-surah="2" data-ayah="3">يُنفِقُونَ <span class="ayah-mark">٣</span></span> <span class="ayah-tap ayah-start" data-surah="2" data-ayah="4">وَٱلَّذِينَ يُؤْمِنُونَ بِمَآ</span></div>
+       <div class="qline"><span class="ayah-tap" data-surah="2" data-ayah="4">أُنزِلَ إِلَيْكَ وَمَآ أُنزِلَ مِن قَبْلِكَ</span></div>
+       <div class="qline final-line"><span class="ayah-tap" data-surah="2" data-ayah="4">وَبِٱلْآخِرَةِ هُمْ يُوقِنُونَ <span class="ayah-mark">٤</span></span></div>
       </div>
      </div>
     </article>
@@ -345,8 +345,8 @@ function populateRepeatSurahSelects(){
   target.innerHTML="";
   [...source.options].forEach(option=>target.add(new Option(option.textContent,option.value)));
  });
- document.getElementById("repeatStartSurah").value="1";
- document.getElementById("repeatEndSurah").value="1";
+ document.getElementById("repeatStartSurah").value=String(activeAudioSurah);
+ document.getElementById("repeatEndSurah").value=String(activeAudioSurah);
  updateRepeatAyahLimits();
 }
 function updateRepeatAyahLimits(){
@@ -409,7 +409,15 @@ function renderMushafPage(){
  pagesTrack.style.transform="translateX(-"+offset+"%)";
  document.getElementById("pagePrev").disabled=currentPageIndex===0;
  document.getElementById("pageNext").disabled=currentPageIndex===total-1;
-
+}
+function showSurahPage(surahNumber){
+ const targetIndex=surahNumber===1?1:surahNumber===2?2:-1;
+ if(targetIndex<0)return;
+ if(currentPageIndex!==targetIndex){
+  currentPageIndex=targetIndex;
+  try{localStorage.setItem("fingerQuranCurrentPage",String(currentPageIndex))}catch(error){}
+  renderMushafPage();
+ }
 }
 function turnMushafPage(step){const next=Math.max(0,Math.min(pageItems.length-1,currentPageIndex+step));if(next===currentPageIndex)return;currentPageIndex=next;try{localStorage.setItem("fingerQuranCurrentPage",String(currentPageIndex))}catch(error){}renderMushafPage()}
 document.getElementById("pageNext").addEventListener("click",()=>turnMushafPage(1));
@@ -490,8 +498,9 @@ async function startRepeat(){
  if(!Number.isInteger(start)||!Number.isInteger(end)||startSurah<1||endSurah<1||start<1||end<1||start>surahAyahCounts[startSurah-1]||end>surahAyahCounts[endSurah-1]||(endSurah<startSurah)||(endSurah===startSurah&&end<start)){document.getElementById("repeatStatus").textContent=translations[language].repeatInvalid;return}
  if(startSurah!==endSurah||!surahAudioConfig[startSurah]){document.getElementById("repeatStatus").textContent=translations[language].repeatAudioUnavailable;return}
  if(document.getElementById("eachAyahCount").value==="custom"&&(!document.getElementById("eachAyahCustom").value.trim()||!Number.isInteger(Number(document.getElementById("eachAyahCustom").value))||eachCount<1)||document.getElementById("wholeRangeCount").value==="custom"&&(!document.getElementById("wholeRangeCustom").value.trim()||!Number.isInteger(Number(document.getElementById("wholeRangeCustom").value))||cycleCount<1)){document.getElementById("repeatStatus").textContent=translations[language].repeatInvalid;return}
- try{await loadSurahAudio(startSurah)}catch(error){document.getElementById("repeatStatus").textContent=error.message;document.getElementById("audioNote").textContent=error.message;return}
+ try{if(startSurah!==activeAudioSurah)await loadSurahAudio(startSurah)}catch(error){document.getElementById("repeatStatus").textContent=error.message;document.getElementById("audioNote").textContent=error.message;return}
  surahSelect.value=String(startSurah);
+ showSurahPage(startSurah);
  repeatState={start,end,eachCount,cycleCount,intervalMode,ayah:start,ayahCount:0,cycles:0};
  document.getElementById("repeatStatus").textContent=translations[language].repeatRunning;
  document.getElementById("audioNote").textContent=translations[language].repeatRunning;
@@ -517,12 +526,12 @@ function updateQuickPlayIcon(playing){const button=document.getElementById("quic
 function updateAudioLanguage(){const t=translations[language];document.getElementById("audioNote").textContent=t.audioNote;document.getElementById("barPlay").setAttribute("aria-label",audio.paused?t.play:t.pause);document.getElementById("barStop").setAttribute("aria-label",t.stop);updateQuickPlayIcon(!audio.paused)}
 function showPlaybackBar(show){playbackBar.hidden=!show;document.body.classList.toggle("is-playing",show)}
 function updateSpeed(){audio.playbackRate=playbackSpeed;document.getElementById("barSpeedValue").textContent=playbackSpeed.toFixed(2)+"×"}
-function markAyah(number){document.querySelectorAll(".ayah-tap").forEach(x=>{const match=Number(x.dataset.ayah)===number;x.classList.toggle("is-selected",match);x.classList.toggle("is-playing",match)})}
+function markAyah(number){document.querySelectorAll(".ayah-tap").forEach(x=>{const match=Number(x.dataset.ayah)===number&&Number(x.dataset.surah||1)===activeAudioSurah;x.classList.toggle("is-selected",match);x.classList.toggle("is-playing",match)})}
 function clearAyahMarks(){document.querySelectorAll(".ayah-tap").forEach(x=>x.classList.remove("is-playing","is-selected"))}
 function playAyah(number,fromRepeat=false){const timing=ayahTimings[number];if(!timing)return;if(!fromRepeat)cancelRepeat(false);currentAyah=number;stopAt=timing[1];audio.currentTime=timing[0];markAyah(number);showPlaybackBar(true);audio.play().catch(()=>{stopAt=null;document.getElementById("audioNote").textContent=translations[language].audioFailed});toggleControls(false)}
 function stopRecitation(){cancelRepeat(false);audio.pause();audio.currentTime=0;stopAt=null;currentAyah=null;clearAyahMarks();showPlaybackBar(false)}
 function moveAyah(step){if(currentAyah===null)return;const i=ayahOrder.indexOf(currentAyah),next=ayahOrder[Math.max(0,Math.min(ayahOrder.length-1,i+step))];if(next!==currentAyah)playAyah(next)}
-document.querySelectorAll(".ayah-tap").forEach(el=>el.addEventListener("click",()=>playAyah(Number(el.dataset.ayah))));
+document.querySelectorAll(".ayah-tap").forEach(el=>el.addEventListener("click",async()=>{const surah=Number(el.dataset.surah||1);if(surah!==activeAudioSurah){try{await loadSurahAudio(surah)}catch(error){document.getElementById("audioNote").textContent=error.message;return}}playAyah(Number(el.dataset.ayah))}));
 document.getElementById("quickPlay").addEventListener("click",()=>{if(audio.paused){if(currentAyah===null){audio.currentTime=0;stopAt=null}showPlaybackBar(true);toggleControls(false);audio.play().catch(()=>document.getElementById("audioNote").textContent=translations[language].audioFailed)}else audio.pause()});
 document.getElementById("barPlay").addEventListener("click",()=>{if(audio.paused){if(currentAyah!==null&&stopAt===null&&audio.currentTime>=ayahTimings[currentAyah][1]){playAyah(currentAyah);return}showPlaybackBar(true);audio.play().catch(()=>document.getElementById("audioNote").textContent=translations[language].audioFailed)}else audio.pause()});
 document.getElementById("barStop").addEventListener("click",stopRecitation);
@@ -549,16 +558,16 @@ const surahSelect=document.getElementById("surahSelect"),juzSelect=document.getE
 function showSelectionNotice(message){selectionNotice.textContent=message;selectionNotice.hidden=false}
 surahSelect.addEventListener("change",async()=>{
  const requested=Number(surahSelect.value);
- if(requested===activeAudioSurah){selectionNotice.hidden=true;return}
  if(!surahAudioConfig[requested]){
   surahSelect.value=String(activeAudioSurah);
-  showSelectionNotice("اس سورت کی آڈیو ابھی شامل نہیں؛ فی الحال سورۃ الفاتحہ اور سورۃ البقرہ کی آڈیو دستیاب ہیں۔");
+  showSelectionNotice("اس سورت کی آڈیو ابھی شامل نہیں؛ فی الحال سورۃ الفاتحہ اور سورۃ البقرہ دستیاب ہیں۔");
   return;
  }
  try{
-  await loadSurahAudio(requested);
-  if(requested===1)selectionNotice.hidden=true;
-  else showSelectionNotice("سورۃ البقرہ کی آڈیو اور 286 آیات کی ٹائمنگ دستیاب ہے؛ اس کا مصحف صفحہ ابھی شامل نہیں۔");
+  if(requested!==activeAudioSurah)await loadSurahAudio(requested);
+  showSurahPage(requested);
+  selectionNotice.hidden=true;
+  if(requested===2)document.getElementById("audioNote").textContent="سورۃ البقرہ کی چار آیات پر تلاوت، ٹچ اور تکرار دستیاب ہے۔";
  }catch(error){
   surahSelect.value=String(activeAudioSurah);
   showSelectionNotice(error.message);
