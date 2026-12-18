@@ -54,7 +54,7 @@
 .audio-speed button{width:25px;height:25px;font-size:14px}
 .audio-volume{flex:1;max-width:100px;color:#8b7449;font-size:14px}
 .audio-volume input{width:100%;min-width:0;accent-color:#185b48;height:16px}
-.audio-note{margin:7px 0 0;color:#899189;font-size:9px;line-height:1.5}
+.audio-note{margin:7px 0 0;color:#899189;font-size:9px;line-height:1.5;direction:inherit;text-align:start}
 @media(max-width:360px){.quran-controls-dock{width:calc(100% - 16px)}.quran-controls-panel{padding:10px}.controls-audio-actions{gap:5px}}
 
 .real-select{display:block;width:100%;border:0;outline:0;background:transparent;color:var(--green);font:700 11px "Amiri",serif;padding:0;direction:rtl;min-width:0}
@@ -71,9 +71,9 @@
 .revision-feature{font:inherit;cursor:pointer;width:100%}.revision-feature:active{transform:scale(.98)}
 .repeat-panel{margin-top:5px;padding:10px;border:1px solid #d8c79f;border-radius:14px;background:linear-gradient(145deg,#fffef9,#f5f2e8);color:#31483b}
 .detail-panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:7px;border-bottom:1px solid #e8e0cf;color:#164a3b;font-size:12px}.detail-back{border:1px solid #d8c79f;border-radius:9px;background:#fffdf7;color:#725b32;padding:5px 10px;font:700 10px inherit}.repeat-panel[hidden],.controls-feature-row[hidden]{display:none}
-.repeat-range{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}.repeat-range label,.repeat-field{display:flex;flex-direction:column;gap:5px;min-width:0;color:#786641;font-size:10px;font-weight:700}
+.repeat-panel{direction:inherit;text-align:start}.repeat-panel label,.repeat-panel p,.repeat-panel strong{direction:inherit;text-align:start}.repeat-range{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}.repeat-range label,.repeat-field{display:flex;flex-direction:column;gap:5px;min-width:0;color:#786641;font-size:10px;font-weight:700}
 .repeat-field{margin-top:9px}.repeat-select,.repeat-input{width:100%;min-height:36px;border:1px solid #ded3b8;border-radius:9px;background:#fff;color:#234c3d;padding:6px 9px;font:600 12px inherit;outline:none}
-.repeat-select{direction:inherit}.repeat-input{direction:ltr;text-align:center}.repeat-custom-input{margin-top:5px}.repeat-range label{direction:inherit}
+.repeat-select{direction:inherit;text-align:start}.repeat-input{direction:ltr;text-align:center}.repeat-custom-input{margin-top:5px}.repeat-range label{direction:inherit}
 .repeat-help{margin:9px 0 0;color:#7b837d;font-size:9px;line-height:1.7}
 .repeat-actions{display:flex;gap:8px;margin-top:11px}.repeat-actions button{flex:1;min-height:38px;border:1px solid #1b604b;border-radius:10px;background:linear-gradient(145deg,#1c684f,#103e32);color:white;font:700 11px inherit;padding:7px}.repeat-actions .repeat-stop{background:#fff;color:#8b493d;border-color:#d8b8ae}
 .repeat-status{min-height:14px;margin:7px 0 0;color:#806b42;font-size:10px;text-align:center}
@@ -149,12 +149,12 @@
    <p class="repeat-help" id="repeatRangeSummary" aria-live="polite">سورۃ الفاتحہ، آیت ۱ سے سورۃ الفاتحہ، آیت ۷ تک</p>
    <div class="repeat-range">
     <label><span data-i18n="eachAyahCount">ہر آیت کی تکرار</span>
-     <select id="eachAyahCount" class="repeat-select"><option value="1">1×</option><option value="2" selected>2×</option><option value="3">3×</option><option value="4">4×</option><option value="5">5×</option><option value="6">6×</option><option value="7">7×</option><option value="8">8×</option><option value="9">9×</option><option value="10">10×</option><option value="11">11×</option><option value="12">12×</option><option value="13">13×</option><option value="14">14×</option><option value="15">15×</option><option value="16">16×</option><option value="17">17×</option><option value="18">18×</option><option value="19">19×</option><option value="20">20×</option><option value="custom" data-i18n="customValue">اپنی تعداد درج کریں</option></select>
-     <input id="eachAyahCustom" class="repeat-input repeat-custom-input" type="number" inputmode="numeric" min="1" max="1000" value="21" placeholder="21" hidden>
+     <select id="eachAyahCount" class="repeat-select"><option value="1" selected>1×</option><option value="3">3×</option><option value="5">5×</option><option value="7">7×</option><option value="9">9×</option><option value="custom" data-i18n="customValue">اپنی تعداد درج کریں</option></select>
+     <input id="eachAyahCustom" class="repeat-input repeat-custom-input" type="number" inputmode="numeric" min="1" max="1000" value="" placeholder="" hidden>
     </label>
     <label><span data-i18n="wholeRangeCount">مکمل منتخب آیات کے چکر</span>
-     <select id="wholeRangeCount" class="repeat-select"><option value="1">1×</option><option value="2">2×</option><option value="3" selected>3×</option><option value="4">4×</option><option value="5">5×</option><option value="6">6×</option><option value="7">7×</option><option value="8">8×</option><option value="9">9×</option><option value="10">10×</option><option value="custom" data-i18n="customValue">اپنی تعداد درج کریں</option></select>
-     <input id="wholeRangeCustom" class="repeat-input repeat-custom-input" type="number" inputmode="numeric" min="1" max="1000" value="11" placeholder="11" hidden>
+     <select id="wholeRangeCount" class="repeat-select"><option value="1" selected>1×</option><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option><option value="5">5×</option><option value="custom" data-i18n="customValue">اپنی تعداد درج کریں</option></select>
+     <input id="wholeRangeCustom" class="repeat-input repeat-custom-input" type="number" inputmode="numeric" min="1" max="1000" value="" placeholder="" hidden>
     </label>
    </div>
    <label class="repeat-field"><span data-i18n="interval">وقفہ</span>
