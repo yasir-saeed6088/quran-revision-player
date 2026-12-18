@@ -87,6 +87,25 @@
 .repeat-help{margin:9px 0 0;color:#7b837d;font-size:9px;line-height:1.7}
 .repeat-actions{display:flex;gap:8px;margin-top:11px}.repeat-actions button{flex:1;min-height:38px;border:1px solid #1b604b;border-radius:10px;background:linear-gradient(145deg,#1c684f,#103e32);color:white;font:700 11px inherit;padding:7px}.repeat-actions .repeat-stop{background:#fff;color:#8b493d;border-color:#d8b8ae}
 .repeat-status{min-height:14px;margin:7px 0 0;color:#806b42;font-size:10px;text-align:center}
+
+/* مصحف کے صفحات: دائیں سے بائیں ترتیب، اگلا صفحہ دائیں طرف کھینچنے سے آئے */
+#pagesViewport{position:relative;overflow:hidden;touch-action:pan-y;direction:ltr;user-select:none;-webkit-user-select:none}
+#pagesTrack{display:flex;flex-direction:row-reverse;gap:0;transition:transform .48s cubic-bezier(.22,.72,.22,1);will-change:transform}
+#pagesTrack .mushaf-page{min-width:0}
+.page-navigation{min-height:42px;gap:12px;padding:9px 8px 0;direction:ltr}
+.page-navigation button{width:35px;height:35px;flex:0 0 35px;border:1px solid #c5a15b;border-radius:50%;background:linear-gradient(145deg,#fffefa,#f0ead9);color:#185b48;font-size:20px;font-weight:700;box-shadow:0 3px 10px #173b2918;cursor:pointer}
+.page-navigation button:disabled{opacity:.3;cursor:default;box-shadow:none}
+.page-navigation span{font:600 10px/1.6 "Amiri",serif;color:#6f796f;text-align:center}
+.mushaf.title-page{padding:15px 13px 17px;background:radial-gradient(ellipse at center,#fffdf6 0%,#f3ecd9 100%);border:2px solid #b99a5c}
+.title-page-frame{position:relative;isolation:isolate;overflow:hidden;flex:1;margin:1px;padding:20px 10px;border:0;outline:0;justify-content:space-between}
+.cover-ornament{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.title-page-top{color:#72552b;font-size:15px;text-shadow:0 1px #fff8}
+.title-page-center{position:relative;z-index:1;gap:9px;margin-top:5px}
+.title-page-emblem{font-size:35px;color:#a7823e;text-shadow:0 1px #fff}
+.title-page-center h1{font-size:clamp(23px,6vw,34px);color:#164b37;text-shadow:0 1px 0 #fff}
+.title-page-rule{width:54%;background:linear-gradient(90deg,transparent,#b99a5c,transparent)}
+.title-page-center p{color:#806137;font-size:17px}
+.title-page-bottom{position:relative;z-index:1;color:#6b603e;font-size:12px}
 </style>
 </head>
 <body>
@@ -109,6 +128,25 @@
    <div class="mushaf-page">
     <article class="mushaf title-page" aria-label="قرآن کریم کا ٹائٹل صفحہ">
      <div class="title-page-frame">
+      <svg class="cover-ornament" viewBox="0 0 600 760" role="img" aria-label="قرآنی سرورق کے روایتی نقش و نگار" xmlns="http://www.w3.org/2000/svg">
+       <defs>
+        <g id="cover-leaf"><path d="M0 0 C-34 -25 -32 -65 0 -88 C32 -65 34 -25 0 0Z" fill="#245b43" stroke="#b99a5c" stroke-width="3"/><path d="M0 -5 Q0 -43 0 -78" fill="none" stroke="#e6d5a8" stroke-width="2"/><path d="M0 -27 Q-13 -40 -23 -43 M0 -45 Q14 -57 23 -61" fill="none" stroke="#b9d0a8" stroke-width="2"/></g>
+        <g id="cover-rosette"><circle r="34" fill="#f5efdc" stroke="#b99a5c" stroke-width="4"/><g fill="#2c684c" stroke="#b99a5c" stroke-width="2"><ellipse cy="-19" rx="9" ry="18"/><ellipse cy="-19" rx="9" ry="18" transform="rotate(45)"/><ellipse cy="-19" rx="9" ry="18" transform="rotate(90)"/><ellipse cy="-19" rx="9" ry="18" transform="rotate(135)"/><ellipse cy="-19" rx="9" ry="18" transform="rotate(180)"/><ellipse cy="-19" rx="9" ry="18" transform="rotate(225)"/><ellipse cy="-19" rx="9" ry="18" transform="rotate(270)"/><ellipse cy="-19" rx="9" ry="18" transform="rotate(315)"/></g><circle r="8" fill="#c5a15b"/></g>
+        <g id="cover-petal"><path d="M300 188 C270 151 278 113 300 87 C322 113 330 151 300 188Z" fill="#2b684b" stroke="#b99a5c" stroke-width="3"/><path d="M300 183 Q300 139 300 101" stroke="#e7d8b1" stroke-width="2" fill="none"/></g>
+       </defs>
+       <rect x="12" y="12" width="576" height="736" rx="18" fill="none" stroke="#1d573f" stroke-width="8"/>
+       <rect x="25" y="25" width="550" height="710" rx="13" fill="none" stroke="#c5a15b" stroke-width="3"/>
+       <rect x="36" y="36" width="528" height="688" rx="9" fill="none" stroke="#6d966d" stroke-width="2" stroke-dasharray="3 7"/>
+       <g><use href="#cover-rosette" x="63" y="63"/><use href="#cover-rosette" x="537" y="63"/><use href="#cover-rosette" x="63" y="697"/><use href="#cover-rosette" x="537" y="697"/></g>
+       <g opacity=".98"><use href="#cover-leaf" transform="translate(95 130) rotate(-42)"/><use href="#cover-leaf" transform="translate(505 130) rotate(42)"/><use href="#cover-leaf" transform="translate(95 630) rotate(-138)"/><use href="#cover-leaf" transform="translate(505 630) rotate(138)"/></g>
+       <circle cx="300" cy="380" r="204" fill="#f7f2e4" stroke="#1e5a42" stroke-width="9"/>
+       <circle cx="300" cy="380" r="190" fill="none" stroke="#c5a15b" stroke-width="5"/>
+       <circle cx="300" cy="380" r="177" fill="none" stroke="#72936c" stroke-width="2" stroke-dasharray="4 6"/>
+       <g><use href="#cover-petal" transform="rotate(0 300 380)"/><use href="#cover-petal" transform="rotate(15 300 380)"/><use href="#cover-petal" transform="rotate(30 300 380)"/><use href="#cover-petal" transform="rotate(45 300 380)"/><use href="#cover-petal" transform="rotate(60 300 380)"/><use href="#cover-petal" transform="rotate(75 300 380)"/><use href="#cover-petal" transform="rotate(90 300 380)"/><use href="#cover-petal" transform="rotate(105 300 380)"/><use href="#cover-petal" transform="rotate(120 300 380)"/><use href="#cover-petal" transform="rotate(135 300 380)"/><use href="#cover-petal" transform="rotate(150 300 380)"/><use href="#cover-petal" transform="rotate(165 300 380)"/><use href="#cover-petal" transform="rotate(180 300 380)"/><use href="#cover-petal" transform="rotate(195 300 380)"/><use href="#cover-petal" transform="rotate(210 300 380)"/><use href="#cover-petal" transform="rotate(225 300 380)"/><use href="#cover-petal" transform="rotate(240 300 380)"/><use href="#cover-petal" transform="rotate(255 300 380)"/><use href="#cover-petal" transform="rotate(270 300 380)"/><use href="#cover-petal" transform="rotate(285 300 380)"/><use href="#cover-petal" transform="rotate(300 300 380)"/><use href="#cover-petal" transform="rotate(315 300 380)"/><use href="#cover-petal" transform="rotate(330 300 380)"/><use href="#cover-petal" transform="rotate(345 300 380)"/></g>
+       <circle cx="300" cy="380" r="148" fill="#fbf8ee" stroke="#b99a5c" stroke-width="3"/>
+       <circle cx="300" cy="380" r="137" fill="none" stroke="#d9c89d" stroke-width="2"/>
+       <g><use href="#cover-rosette" transform="translate(300 223) scale(.55)"/><use href="#cover-rosette" transform="translate(300 537) scale(.55)"/></g>
+      </svg>
       <div class="title-page-top">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
       <div class="title-page-center">
        <div class="title-page-emblem">۞</div>
@@ -137,6 +175,11 @@
    </div>
 
   </div>
+ </div>
+ <div class="page-navigation" aria-label="صفحہ تبدیل کرنے کے کنٹرول">
+  <button type="button" id="pageNext" aria-label="اگلا صفحہ" title="اگلا صفحہ">→</button>
+  <span id="pageHint">اگلا صفحہ دیکھنے کے لیے دائیں طرف کھینچیں</span>
+  <button type="button" id="pagePrev" aria-label="پچھلا صفحہ" title="پچھلا صفحہ">←</button>
  </div>
 </section>
 <div class="bottom-hint"><div class="hint-icon">✦</div><p><b data-i18n="stepLabel">مرحلہ ۱ — بنیادی ڈیزائن</b><br><span data-i18n="hint">یہ ابتدائی بصری خاکہ ہے۔ اگلے مراحل میں مزید سہولیات شامل کی جائیں گی۔</span></p></div>
@@ -269,6 +312,29 @@ function applyLanguage(nextLanguage){
 
 
 
+
+/* صفحاتِ مصحف کی سوائپ نیویگیشن */
+const pagesViewport=document.getElementById("pagesViewport");
+const pagesTrack=document.getElementById("pagesTrack");
+const pageItems=[...pagesTrack.querySelectorAll(":scope > .mushaf-page")];
+let currentPageIndex=0,pageSwipeStartX=null,pageSwipeStartY=null;
+function renderMushafPage(){
+ const total=pageItems.length;
+ pagesTrack.style.width=(total*100)+"%";
+ pageItems.forEach(item=>{item.style.flex="0 0 "+(100/total)+"%";item.style.width=(100/total)+"%"});
+ const offset=((total-currentPageIndex-1)/total)*100;
+ pagesTrack.style.transform="translateX(-"+offset+"%)";
+ document.getElementById("pagePrev").disabled=currentPageIndex===0;
+ document.getElementById("pageNext").disabled=currentPageIndex===total-1;
+ const hint=document.getElementById("pageHint");
+ hint.textContent=currentPageIndex===0?"اگلا صفحہ دیکھنے کے لیے دائیں طرف کھینچیں":currentPageIndex===total-1?"پچھلا صفحہ دیکھنے کے لیے بائیں طرف کھینچیں":"صفحہ "+(currentPageIndex+1)+" — دائیں یا بائیں کھینچیں";
+}
+function turnMushafPage(step){const next=Math.max(0,Math.min(pageItems.length-1,currentPageIndex+step));if(next===currentPageIndex)return;currentPageIndex=next;renderMushafPage()}
+document.getElementById("pageNext").addEventListener("click",()=>turnMushafPage(1));
+document.getElementById("pagePrev").addEventListener("click",()=>turnMushafPage(-1));
+pagesViewport.addEventListener("touchstart",event=>{if(event.touches.length!==1)return;pageSwipeStartX=event.touches[0].clientX;pageSwipeStartY=event.touches[0].clientY},{passive:true});
+pagesViewport.addEventListener("touchend",event=>{if(pageSwipeStartX===null)return;const dx=event.changedTouches[0].clientX-pageSwipeStartX;const dy=event.changedTouches[0].clientY-pageSwipeStartY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.2)turnMushafPage(dx>0?1:-1);pageSwipeStartX=null;pageSwipeStartY=null},{passive:true});
+renderMushafPage();
 const audio=document.getElementById("quranAudio"),playbackBar=document.getElementById("playbackBar");
 let playbackSpeed=1,stopAt=null,currentAyah=null,repeatState=null,repeatTimer=null;
 const ayahTimings={1:[8.201,13.565],2:[14.725,20.329],3:[21.369,25.112],4:[26.292,30.035],5:[31.036,36.940],6:[37.981,42.745],7:[43.985,58.296]};
