@@ -106,7 +106,7 @@
 .title-page-rule{width:54%;background:linear-gradient(90deg,transparent,#b99a5c,transparent)}
 .title-page-center p{color:#806137;font-size:17px}
 .title-page-bottom{position:relative;z-index:1;color:#6b603e;font-size:12px}
-\n/* Premium cover typography and clean page navigation */\n.title-page-center h1{font-family:"Amiri","KFGQPC Hafs V3","Amiri Quran",serif;font-size:clamp(25px,6.6vw,38px);font-weight:700;letter-spacing:.15px;white-space:nowrap;line-height:2.05;text-shadow:0 1px 0 #fff,0 2px 1px #b99a5b66;color:#123f30}\n.title-page-center{gap:11px}\n.title-page-frame{background:radial-gradient(ellipse at center,#fffdf7 0%,#f7f0df 72%,#eee3c9 100%)}\n.mushaf-meta .page-number{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;min-width:0!important;color:#756342!important;font-weight:400}\n.page-navigation{gap:14px;justify-content:center}\n.page-navigation button{width:38px;height:38px;flex:0 0 38px;border-radius:50%;display:grid;place-items:center;font-family:Arial,sans-serif;font-size:21px;line-height:1}\n</style>
+\n/* Premium cover typography and clean page navigation */\n.title-page-center h1{font-family:"Amiri","KFGQPC Hafs V3","Amiri Quran",serif;font-size:clamp(25px,6.6vw,38px);font-weight:700;letter-spacing:.15px;white-space:nowrap;line-height:2.05;text-shadow:0 1px 0 #fff,0 2px 1px #b99a5b66;color:#123f30}\n.title-page-center{gap:11px}\n.title-page-frame{background:radial-gradient(ellipse at center,#fffdf7 0%,#f7f0df 72%,#eee3c9 100%)}\n.mushaf-meta .page-number{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;min-width:0!important;color:#756342!important;font-weight:400}\n.page-navigation{gap:14px;justify-content:center}\n.page-navigation button{width:38px;height:38px;flex:0 0 38px;border-radius:50%;display:grid;place-items:center;font-family:Arial,sans-serif;font-size:21px;line-height:1}\n\n/* Page number at top centre; centre the complete Fatihah text block without changing type size */\n.mushaf.title-page{position:relative}\n.mushaf.title-page>.title-page-number{position:absolute;top:12px;left:50%;transform:translateX(-50%);margin:0;z-index:3;border:0;border-radius:0;padding:0;background:transparent;font-size:13px;color:#806b42}\n.mushaf[aria-label="Surah Al-Fatihah"]{display:flex;flex-direction:column}\n.mushaf[aria-label="Surah Al-Fatihah"] .basmala-line{margin-top:auto;margin-bottom:5px}\n.mushaf[aria-label="Surah Al-Fatihah"] .quran-lines{margin-top:0;margin-bottom:auto}\n</style>
 </head>
 <body>
 <main class="app">
@@ -127,6 +127,7 @@
   <div class="pages-track" id="pagesTrack">
    <div class="mushaf-page">
     <article class="mushaf title-page" aria-label="قرآن کریم کا ٹائٹل صفحہ">
+     <div class="title-page-number">۱</div>
      <div class="title-page-frame">
       <svg class="cover-ornament" viewBox="0 0 600 760" role="img" aria-label="قرآنی سرورق کے روایتی نقش و نگار" xmlns="http://www.w3.org/2000/svg">
        <defs>
@@ -159,7 +160,7 @@
       </div>
       <div class="title-page-bottom">اللہ کا آخری کلام، تمام انسانیت کے لیے ہدایت</div>
      </div>
-     <div class="title-page-number">۱</div>
+     
     </article>
    </div>
    <div class="mushaf-page">
