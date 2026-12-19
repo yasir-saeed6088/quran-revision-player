@@ -156,3 +156,9 @@ article.mushaf[aria-label="Surah Al-Baqarah"] .mushaf-meta > span.page-number::b
 article.mushaf[aria-label="Surah Al-Baqarah"] .mushaf-meta > span.page-number::after{content:none!important;display:none!important;}
 
 .mushaf[aria-label="Surah Al-Fatihah"] .qline.final-line{font-family:"KFGQPC Hafs V3","Amiri Quran","Amiri",serif}
+
+/* Baqarah page 3: centre its Madani surah title and Bismillah like Fatihah */
+.mushaf[aria-label="Surah Al-Baqarah"]{display:flex!important;flex-direction:column!important}
+.mushaf[aria-label="Surah Al-Baqarah"] .fatihah-content{position:absolute!important;inset:0!important;transform:none!important;width:auto!important;flex:none!important;min-height:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;padding:0!important;box-sizing:border-box!important;z-index:1!important}
+.mushaf[aria-label="Surah Al-Baqarah"] .fatihah-content .fatihah-title{flex:0 0 auto!important}
+.mushaf[aria-label="Surah Al-Baqarah"] .fatihah-content .basmala-line{flex:0 0 auto!important;margin-top:0!important;margin-bottom:5px!important}
