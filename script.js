@@ -316,7 +316,7 @@ document.getElementById("reciterSelect").addEventListener("change",e=>{
 });
 updateAudioLanguage();
 const settingsPanel=document.getElementById("settingsPanel");
-function setQuranFontSize(size,save=true){const value=Math.max(15,Math.min(34,Number(size)||19));document.documentElement.style.setProperty("--quran-font-size",value+"px");document.getElementById("fontSizeValue").textContent=value+"px";if(save){try{localStorage.setItem("fingerQuranFontSize",String(value))}catch(error){}}}
+function setQuranFontSize(size,save=true){const value=Math.max(15,Math.min(24,Number(size)||19));document.documentElement.style.setProperty("--quran-font-size",value+"px");document.getElementById("fontSizeValue").textContent=value+"px";if(save){try{localStorage.setItem("fingerQuranFontSize",String(value))}catch(error){}}}
 document.getElementById("settingsToggle").addEventListener("click",()=>{settingsPanel.hidden=!settingsPanel.hidden});
 document.getElementById("settingsClose").addEventListener("click",()=>settingsPanel.hidden=true);
 document.getElementById("fontDecrease").addEventListener("click",()=>setQuranFontSize(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--quran-font-size"))-1));
