@@ -145,24 +145,4 @@ article.mushaf[aria-label="Surah Al-Fatihah"] .mushaf-meta > span.page-number::a
   display:none!important;
 }
 
-/* Al-Baqarah mushaf pages */
-.baqarah-content{position:absolute;inset:38px 8px 12px;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:0;box-sizing:border-box}
-.baqarah-content .fatihah-title{flex:0 0 auto;margin:2px auto 5px;font-size:calc(var(--quran-font-size,19px)*.82);line-height:1.35}
-.baqarah-content .basmala-line{flex:0 0 auto;margin:2px auto 5px;padding:1px 8px;font-family:"KFGQPC Hafs V3","Amiri Quran","Amiri",serif;font-size:calc(var(--quran-font-size,19px)*.94);line-height:1.45;color:#273b30;text-align:center;white-space:nowrap}
-.baqarah-content .quran-lines{width:100%;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly;margin:0}
-.baqarah-content .qline{flex:1;display:flex;align-items:center;justify-content:space-around;text-align:justify;text-align-last:justify;padding:0 1px;border-bottom:1px solid #c9b78355;font-size:calc(var(--quran-font-size,19px)*.86);line-height:1.35;white-space:normal}
-.baqarah-content .qline:last-child{border-bottom:0}
-.baqarah-page-three{inset:38px 8px 10px}
-.baqarah-page-three .quran-lines{justify-content:space-between}
-.baqarah-page-three .qline{flex:1;min-height:0;font-size:calc(var(--quran-font-size,19px)*.78);line-height:1.25}
-.baqarah-content .ayah-tap{padding:0 1px}
-
-/* Page 2 follows the fixed 15-line mushaf grid: content occupies only lines 1-8 */
-.baqarah-page-two{display:grid!important;grid-template-columns:1fr!important;grid-template-rows:repeat(15,minmax(0,1fr))!important;align-items:stretch!important;justify-items:stretch!important;justify-content:initial!important;inset:38px 8px 12px!important;padding:0!important}
-.baqarah-page-two>.fatihah-title{grid-row:1!important;align-self:center!important;justify-self:stretch!important;margin:0!important;display:flex;align-items:center;justify-content:center;line-height:1.2!important}
-.baqarah-page-two>.basmala-line{grid-row:2!important;align-self:center!important;justify-self:stretch!important;margin:0!important;padding:0!important;display:flex;align-items:center;justify-content:center;line-height:1.2!important}
-.baqarah-page-two>.quran-lines{grid-row:3/span 6!important;align-self:stretch!important;display:grid!important;grid-template-rows:repeat(6,minmax(0,1fr))!important;grid-template-columns:1fr!important;gap:0!important;min-height:0!important;width:100%!important;height:100%!important;flex:none!important;justify-content:initial!important}
-.baqarah-page-two .qline{display:flex!important;align-items:center!important;justify-content:space-around!important;min-height:0!important;height:auto!important;padding:0 2px!important;margin:0!important;line-height:1.25!important;overflow:visible}
-.baqarah-page-two .basmala-tap{display:inline-flex;align-items:center;justify-content:center;gap:7px}
-.baqarah-page-two .basmala-ayah-mark{width:21px;height:21px;flex:0 0 21px;font-size:12px}
 .mushaf[aria-label="Surah Al-Fatihah"] .qline.final-line{font-family:"KFGQPC Hafs V3","Amiri Quran","Amiri",serif}
