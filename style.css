@@ -197,3 +197,23 @@ html{--quran-font-size:19px}.mushaf .quran-lines{font-size:var(--quran-font-size
 .brightness-control button{flex:1;justify-content:center;font-size:17px!important}
 
 
+
+
+/* Restore normal, full-contrast header and Quran controls appearance */
+.topbar{opacity:1!important;filter:none!important;color:#fff!important;background:linear-gradient(115deg,#0d382e 0%,#155441 55%,#103e32 100%)!important}
+.topbar .brand,.topbar .brand-name,.topbar .brand-sub,.topbar .top-actions,.topbar .lang,.topbar .settings-icon-btn{opacity:1!important;filter:none!important}
+.topbar .brand-name{color:#fff!important;font-weight:700!important;text-shadow:none!important}
+.topbar .brand-sub{color:#f1f5f2!important;font-weight:600!important;text-shadow:none!important}
+.topbar:before{opacity:.055!important}
+.quran-controls-dock{opacity:1!important;filter:none!important}
+.quran-controls-toggle{opacity:1!important;filter:none!important;background:linear-gradient(120deg,#103e32,#185b48)!important;color:#fff!important;border:1px solid #c9b783!important;font-family:inherit!important;font-size:13px!important;font-weight:700!important;text-shadow:none!important;box-shadow:0 7px 18px #103e3233!important}
+.quran-controls-toggle [data-i18n="controls"]{color:#fff!important;opacity:1!important;font-weight:700!important}
+.controls-toggle-icon,.controls-chevron{color:#f3dfad!important;opacity:1!important}
+.quick-play-button{opacity:1!important;filter:none!important;background:linear-gradient(145deg,#185b48,#103e32)!important;color:#fff!important;border:1px solid #c9b783!important;box-shadow:0 5px 14px #103e3233!important}
+.quick-play-button svg{opacity:1!important;fill:currentColor}
+.quran-controls-panel{opacity:1!important;filter:none!important;background:#fffefa!important;color:#31483b!important;border:1px solid #c9b783!important;box-shadow:0 12px 30px #183b2826!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.controls-panel-head,.controls-panel-head strong{color:#164a3b!important;opacity:1!important;font-weight:700!important}
+.controls-panel-head button{color:#725b32!important;opacity:1!important}
+.quran-controls-panel .feature{opacity:1!important;filter:none!important;background:#fff!important;color:#31483b!important;border-color:#dce5dc!important}
+.quran-controls-panel .feature b{color:#185b48!important;opacity:1!important}
+.quran-controls-panel .feature small{color:#65766b!important;opacity:1!important}
