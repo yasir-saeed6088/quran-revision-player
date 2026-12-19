@@ -120,7 +120,7 @@ async function loadSurahAudio(surah){
   audio.pause();audio.setAttribute("src",config.src);audio.load();
   if(audio.readyState===0)await new Promise((resolve,reject)=>{audio.addEventListener("loadedmetadata",resolve,{once:true});audio.addEventListener("error",()=>reject(new Error("آڈیو فائل لوڈ نہیں ہو سکی۔")),{once:true})});
  }
- activeAudioSurah=surah;ayahTimings=config.timings;ayahOrder=Object.keys(ayahTimings).map(Number).filter(number=>number>0).sort((a,b)=>a-b);
+ activeAudioSurah=surah;ayahTimings=config.timings;ayahOrder=Object.keys(ayahTimings).map(Number).filter(number=>number>=0).sort((a,b)=>a-b);
 }
 
 function cancelRepeat(updateStatus=true){if(repeatTimer!==null){clearTimeout(repeatTimer);repeatTimer=null}repeatState=null;if(updateStatus)document.getElementById("repeatStatus").textContent=""}
