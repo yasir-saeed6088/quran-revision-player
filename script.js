@@ -319,7 +319,7 @@ const settingsPanel=document.getElementById("settingsPanel");
 function setQuranFontSize(size,save=true){const value=Math.max(15,Math.min(34,Number(size)||19));document.documentElement.style.setProperty("--quran-font-size",value+"px");document.getElementById("fontSizeValue").textContent=value+"px";if(save){try{localStorage.setItem("fingerQuranFontSize",String(value))}catch(error){}}}
 let screenBrightness=100;
 function setScreenBrightness(level,save=true){
- screenBrightness=Math.max(0,Math.min(100,Math.round(Number(level)/10)*10));
+ screenBrightness=Math.max(0,Math.min(100,Math.round(Number(level)/5)*5));
  const dim=100-screenBrightness;
  document.documentElement.style.setProperty("--brightness-dim",dim+"%");
  document.documentElement.style.setProperty("--brightness-text-dim",dim+"%");
@@ -330,8 +330,8 @@ document.getElementById("settingsToggle").addEventListener("click",()=>{settings
 document.getElementById("settingsClose").addEventListener("click",()=>settingsPanel.hidden=true);
 document.getElementById("fontDecrease").addEventListener("click",()=>setQuranFontSize(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--quran-font-size"))-1));
 document.getElementById("fontIncrease").addEventListener("click",()=>setQuranFontSize(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--quran-font-size"))+1));
-document.getElementById("brightnessDecrease").addEventListener("click",()=>setScreenBrightness(screenBrightness-10));
-document.getElementById("brightnessIncrease").addEventListener("click",()=>setScreenBrightness(screenBrightness+10));
+document.getElementById("brightnessDecrease").addEventListener("click",()=>setScreenBrightness(screenBrightness-5));
+document.getElementById("brightnessIncrease").addEventListener("click",()=>setScreenBrightness(screenBrightness+5));
 document.getElementById("brightnessNormal").addEventListener("click",()=>setScreenBrightness(100));
 document.addEventListener("pointerdown",event=>{
  if(!settingsPanel.hidden&&!settingsPanel.contains(event.target)&&!document.getElementById("settingsToggle").contains(event.target))settingsPanel.hidden=true;
