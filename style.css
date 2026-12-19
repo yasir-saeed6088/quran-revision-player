@@ -172,16 +172,13 @@ article.mushaf[aria-label="Surah Al-Baqarah"] .mushaf-meta > span.page-number::a
 .mushaf[aria-label="Surah Al-Baqarah"] .qline .ayah-tap{display:inline;}
 .mushaf[aria-label="Surah Al-Baqarah"] .qline .ayah-mark{display:inline-flex;}
 
-/* User settings: Quran font size and light/dark appearance */
 .settings-panel{position:absolute;z-index:80;top:74px;left:12px;right:12px;max-width:430px;margin:auto;padding:14px;border:1px solid var(--gold);border-radius:16px;background:var(--surface);color:var(--ink);box-shadow:0 14px 38px #102d2440;direction:rtl}
 .settings-panel[hidden]{display:none}.settings-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--line);color:var(--green);font:700 15px "Amiri",serif}.settings-head button{border:0;background:transparent;color:var(--muted);font-size:25px;line-height:1}
 .setting-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}.setting-row:last-child{border-bottom:0;padding-bottom:2px}.setting-row b{display:block;color:var(--ink);font:700 12px "Amiri",serif}.setting-row small{display:block;margin-top:3px;color:var(--muted);font:10px/1.5 "Amiri",serif}
-.font-size-control,.theme-control{display:flex;align-items:center;gap:6px;direction:ltr}.font-size-control button,.theme-control button{min-width:34px;height:32px;border:1px solid var(--line);border-radius:9px;background:var(--green3);color:var(--green);font:700 12px "DM Sans",sans-serif}.font-size-control output{min-width:38px;text-align:center;color:var(--muted);font:600 10px "DM Sans",sans-serif}.theme-control button{display:flex;align-items:center;justify-content:center;gap:4px;padding:0 8px;font:600 10px "Amiri",serif}.theme-control svg{width:15px;height:15px}
+.font-size-control,.brightness-control{display:flex;align-items:center;gap:6px;direction:ltr}.font-size-control button,.brightness-control button{min-width:34px;height:32px;border:1px solid var(--line);border-radius:9px;background:var(--green3);color:var(--green);font:700 12px "DM Sans",sans-serif}.font-size-control output{min-width:38px;text-align:center;color:var(--muted);font:600 10px "DM Sans",sans-serif}.brightness-control button{display:flex;align-items:center;justify-content:center;gap:4px;padding:0 8px;font:700 17px "DM Sans",sans-serif}.brightness-control output{min-width:42px;text-align:center;color:var(--muted);font:600 11px "DM Sans",sans-serif}
 .quran-controls-dock:has(.quran-controls-panel:not([hidden])) .dock-actions{display:none}
-html[data-theme="dark"]{color-scheme:dark}html[data-theme="dark"] body{background:#101714;color:#e6ece7}html[data-theme="dark"] .app{background:#151e19;color:#e6ece7}html[data-theme="dark"]{--ink:#e6ece7;--muted:#a3afa7;--paper:#18221c;--surface:#202c25;--line:#39483f;--green3:#263b30;--shadow:0 14px 40px rgba(0,0,0,.25)}html[data-theme="dark"] .mushaf{background:#202820!important;color:#eee9d9!important;border-color:#59634e!important}html[data-theme="dark"] .mushaf-meta,html[data-theme="dark"] .fatihah-title{color:#d4c49a!important}html[data-theme="dark"] .ayah-tap.is-playing{background:#355746;color:#fff;box-shadow:inset 0 0 0 1px #71977e}html[data-theme="dark"] .ayah-tap.is-selected{background:#55482d;color:#fff}html[data-theme="dark"] .select-card,html[data-theme="dark"] .settings-panel,html[data-theme="dark"] .quran-controls-panel{background:#202c25;color:#e6ece7;border-color:#526257}html[data-theme="dark"] .settings-head,html[data-theme="dark"] .controls-panel-head,html[data-theme="dark"] .controls-audio-head{color:#d8e5dc}html[data-theme="dark"] .playback-bar{background:linear-gradient(135deg,#202c25,#17231c);border-color:#7d704d}html[data-theme="dark"] .playback-bar button{background:#29392f;color:#e7eee8;border-color:#566b5c}html[data-theme="dark"] .bar-speed,html[data-theme="dark"] .bar-volume{background:#26352c;border-color:#526257}html[data-theme="dark"] .bar-speed span{color:#e1d2a9}
 html{--quran-font-size:19px}.mushaf .quran-lines{font-size:var(--quran-font-size,19px)!important}.mushaf .basmala-line{font-size:calc(var(--quran-font-size,19px)*.92)!important}
 
-.theme-control button.is-active{background:var(--green);color:#fff;border-color:var(--green)}
 
 /* Settings drawer: slide in from the left */
 .settings-icon-btn{width:38px!important;height:36px!important;min-width:38px;display:inline-flex;align-items:center;justify-content:center;gap:0;padding:0!important;border:1px solid #e8d7ad88!important;border-radius:11px!important;background:linear-gradient(145deg,#ffffff20,#ffffff08)!important;box-shadow:inset 0 1px 0 #ffffff24,0 2px 7px #061c1425;transition:background .2s,border-color .2s,transform .2s}
@@ -194,48 +191,22 @@ html{--quran-font-size:19px}.mushaf .quran-lines{font-size:var(--quran-font-size
 .settings-head{position:sticky;top:0;background:var(--surface);z-index:1;padding:7px 0 13px!important;font-size:17px!important}
 .settings-head button{width:30px;height:30px;border-radius:9px;background:var(--green3);font-size:22px!important}
 .setting-row{align-items:flex-start!important;flex-direction:column;gap:10px!important;padding:16px 0!important}
-.font-size-control,.theme-control{align-self:stretch;justify-content:flex-start}
-.font-size-control button,.theme-control button{min-width:42px;height:36px}
+.font-size-control,.brightness-control{align-self:stretch;justify-content:flex-start}
+.font-size-control button,.brightness-control button{min-width:42px;height:36px}
 .font-size-control output{min-width:48px;font-size:12px}
-.theme-control button{flex:1;justify-content:center;font-size:12px!important}
-html[data-theme="dark"] .mushaf .qline{color:#f0eadb!important}
-html[data-theme="dark"] .mushaf .ayah-tap{color:inherit!important}
-html[data-theme="dark"] .mushaf .ayah-mark{color:#e6d19b!important;border-color:#c6a969!important;outline-color:#756542!important;background:#29362c!important}
-html[data-theme="dark"] .mushaf .page-number,html[data-theme="dark"] .mushaf .juz-number,html[data-theme="dark"] .mushaf .surah-name,html[data-theme="dark"] .mushaf .page-foot span{color:#d7c69d!important}
-html[data-theme="dark"] .mushaf .basmala-line,html[data-theme="dark"] .mushaf .fatihah-title{color:#f0eadb!important}
-html[data-theme="dark"] .mushaf .ayah-tap.is-playing{color:#fff!important;background:#355746!important}
-html[data-theme="dark"] .mushaf .ayah-tap.is-selected{color:#fff!important;background:#55482d!important}
-html[data-theme="dark"] .mushaf .qline{border-bottom-color:#59634e!important}
-html[data-theme="dark"] .mushaf .page-foot span{border-color:#756542!important}
+.brightness-control button{flex:1;justify-content:center;font-size:17px!important}
 
-/* Refined settings drawer: language-aware direction and clean UI typography */
-.settings-panel{font-family:"DM Sans",system-ui,sans-serif!important}
-.settings-head{font-family:"DM Sans",system-ui,sans-serif!important}
-.setting-row b,.setting-row small,.theme-control button{font-family:"DM Sans",system-ui,sans-serif!important}
-html[lang="ur"] .settings-panel{left:0!important;right:auto!important;direction:rtl!important;border-radius:0 18px 18px 0!important;border-left:0!important;border-right:1px solid var(--gold)!important;transform:translateX(-105%)}
-html[lang="ur"] .settings-panel:not([hidden]){transform:translateX(0)}
-html[lang="en"] .settings-panel{left:auto!important;right:0!important;direction:ltr!important;border-radius:18px 0 0 18px!important;border-right:0!important;border-left:1px solid var(--gold)!important;transform:translateX(105%)}
-html[lang="en"] .settings-panel:not([hidden]){transform:translateX(0)}
-html[lang="en"] .settings-head,html[lang="en"] .setting-row{text-align:left}
-html[lang="en"] .setting-row{align-items:flex-start}
-html[lang="en"] .settings-head{font-family:"DM Sans",system-ui,sans-serif!important}
-html[data-theme="dark"]{--ink:#26372e;--muted:#68796f;--paper:#edf0e9;--surface:#e4eae3;--line:#c8d3c9;--green3:#d5e2d7;--shadow:0 12px 34px rgba(38,55,46,.12);color-scheme:light}
-html[data-theme="dark"] body{background:#dce4dd!important;color:#26372e!important}
-html[data-theme="dark"] .app{background:#e7ece6!important;color:#26372e!important}
-html[data-theme="dark"] .section-title,html[data-theme="dark"] .select-value,html[data-theme="dark"] .settings-head,html[data-theme="dark"] .controls-panel-head,html[data-theme="dark"] .controls-audio-head{color:#315c48!important}
-html[data-theme="dark"] .select-card,html[data-theme="dark"] .settings-panel,html[data-theme="dark"] .quran-controls-panel,html[data-theme="dark"] .popup,html[data-theme="dark"] .modal,html[data-theme="dark"] [role="dialog"]{background:#e4ebe4!important;color:#26372e!important;border-color:#b8c9bc!important}
-html[data-theme="dark"] .select-label,html[data-theme="dark"] .setting-row small,html[data-theme="dark"] .section-note,html[data-theme="dark"] .controls-audio-sub{color:#63766a!important}
-html[data-theme="dark"] .setting-row b,html[data-theme="dark"] .settings-head strong,html[data-theme="dark"] .quran-controls-panel button,html[data-theme="dark"] .settings-panel button{color:#315c48}
-html[data-theme="dark"] .mushaf{background:#edf0e9!important;color:#293c31!important;border-color:#b6c8b8!important}
-html[data-theme="dark"] .mushaf .qline{color:#293c31!important;border-bottom-color:#c8d5c8!important}
-html[data-theme="dark"] .mushaf .ayah-tap{color:inherit!important}
-html[data-theme="dark"] .mushaf .ayah-mark,html[data-theme="dark"] .mushaf .page-number,html[data-theme="dark"] .mushaf .juz-number,html[data-theme="dark"] .mushaf .surah-name,html[data-theme="dark"] .mushaf .page-foot span{color:#806333!important;border-color:#b99a5c!important}
-html[data-theme="dark"] .mushaf .basmala-line,html[data-theme="dark"] .mushaf .fatihah-title{color:#315c48!important}
-html[data-theme="dark"] .mushaf .ayah-tap.is-playing{color:#173d2b!important;background:#c8dfce!important}
-html[data-theme="dark"] .mushaf .ayah-tap.is-selected{color:#624b22!important;background:#f0e4c7!important}
-html[data-theme="dark"] .mushaf-meta,html[data-theme="dark"] .mushaf-meta .meta-side,html[data-theme="dark"] .mushaf-meta .juz-number{color:#806b42!important}
-html[data-theme="dark"] .page-navigation button,html[data-theme="dark"] .page-controls button{background:#e4ebe4!important;color:#315c48!important;border-color:#b8c9bc!important}
-html[data-theme="dark"] .quran-controls-panel input,html[data-theme="dark"] .playback-bar input{accent-color:#397858}
-html[data-theme="dark"] .playback-bar{background:linear-gradient(135deg,#e4ebe4,#d8e2d9)!important;color:#26372e!important;border-color:#b8c9bc!important}
-html[data-theme="dark"] .playback-bar button,html[data-theme="dark"] .bar-speed,html[data-theme="dark"] .bar-volume{background:#d3e0d5!important;color:#315c48!important;border-color:#b8c9bc!important}
-html[data-theme="dark"] .bar-speed span{color:#526b59!important}
+
+/* Adjustable screen brightness: dim surfaces while keeping all text and icons readable */
+html{--brightness-dim:0%;--brightness-text-dim:0%}
+body{background-color:color-mix(in srgb,#f4f7f3 calc(100% - var(--brightness-dim)),#000 var(--brightness-dim))!important}
+.app{background-color:color-mix(in srgb,#fff calc(100% - var(--brightness-dim)),#000 var(--brightness-dim))!important}
+.select-card,.settings-panel,.quran-controls-panel,.popup,.modal,[role="dialog"]{background-color:color-mix(in srgb,#fff calc(100% - var(--brightness-dim)),#000 var(--brightness-dim))!important}
+.mushaf{background-color:color-mix(in srgb,#f8f6ed calc(100% - var(--brightness-dim)),#000 var(--brightness-dim))!important}
+.playback-bar{background-image:none!important;background-color:color-mix(in srgb,#e8eee8 calc(100% - var(--brightness-dim)),#000 var(--brightness-dim))!important}
+.page-navigation button,.page-controls button,.font-size-control button,.brightness-control button,.quran-controls-panel button,.playback-bar button{background-color:color-mix(in srgb,#e4ebe4 calc(100% - var(--brightness-dim)),#000 var(--brightness-dim))!important}
+.app,.app *{color:color-mix(in srgb,currentColor calc(100% - var(--brightness-text-dim)),#fff var(--brightness-text-dim))}
+html{color-scheme:light}
+.brightness-control{display:flex;align-items:center;gap:6px;direction:ltr}
+.brightness-control button{min-width:38px;height:36px;border:1px solid var(--line);border-radius:9px;color:var(--green);font:700 18px "DM Sans",sans-serif}
+.brightness-control output{min-width:42px;text-align:center;font:600 11px "DM Sans",sans-serif}
