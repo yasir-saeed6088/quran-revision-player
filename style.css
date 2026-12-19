@@ -182,3 +182,28 @@ html[data-theme="dark"]{color-scheme:dark}html[data-theme="dark"] body{backgroun
 html{--quran-font-size:19px}.mushaf .quran-lines{font-size:var(--quran-font-size,19px)!important}.mushaf .basmala-line{font-size:calc(var(--quran-font-size,19px)*.92)!important}
 
 .theme-control button.is-active{background:var(--green);color:#fff;border-color:var(--green)}
+
+/* Settings drawer: slide in from the left */
+.settings-icon-btn{width:38px!important;height:36px!important;min-width:38px;display:inline-flex;align-items:center;justify-content:center;gap:0;padding:0!important;border:1px solid #e8d7ad88!important;border-radius:11px!important;background:linear-gradient(145deg,#ffffff20,#ffffff08)!important;box-shadow:inset 0 1px 0 #ffffff24,0 2px 7px #061c1425;transition:background .2s,border-color .2s,transform .2s}
+.settings-icon-btn svg{width:20px;height:20px;display:block;flex:0 0 20px;stroke-linecap:round}
+.settings-icon-label{display:none}
+.settings-icon-btn:active{transform:scale(.96);background:#ffffff25!important}
+.settings-panel{position:fixed!important;top:0!important;bottom:0!important;left:0!important;right:auto!important;width:30vw!important;min-width:250px;max-width:340px;height:100dvh;max-height:100dvh;margin:0!important;padding:calc(18px + env(safe-area-inset-top)) 15px calc(18px + env(safe-area-inset-bottom))!important;border-radius:0 18px 18px 0!important;border:1px solid var(--gold)!important;border-left:0!important;overflow-y:auto;box-shadow:12px 0 36px #071b1440!important;transform:translateX(-105%);transition:transform .28s cubic-bezier(.2,.75,.25,1),visibility .28s;visibility:hidden}
+.settings-panel:not([hidden]){transform:translateX(0);visibility:visible}
+.settings-panel[hidden]{display:block!important;pointer-events:none;visibility:hidden}
+.settings-head{position:sticky;top:0;background:var(--surface);z-index:1;padding:7px 0 13px!important;font-size:17px!important}
+.settings-head button{width:30px;height:30px;border-radius:9px;background:var(--green3);font-size:22px!important}
+.setting-row{align-items:flex-start!important;flex-direction:column;gap:10px!important;padding:16px 0!important}
+.font-size-control,.theme-control{align-self:stretch;justify-content:flex-start}
+.font-size-control button,.theme-control button{min-width:42px;height:36px}
+.font-size-control output{min-width:48px;font-size:12px}
+.theme-control button{flex:1;justify-content:center;font-size:12px!important}
+html[data-theme="dark"] .mushaf .qline{color:#f0eadb!important}
+html[data-theme="dark"] .mushaf .ayah-tap{color:inherit!important}
+html[data-theme="dark"] .mushaf .ayah-mark{color:#e6d19b!important;border-color:#c6a969!important;outline-color:#756542!important;background:#29362c!important}
+html[data-theme="dark"] .mushaf .page-number,html[data-theme="dark"] .mushaf .juz-number,html[data-theme="dark"] .mushaf .surah-name,html[data-theme="dark"] .mushaf .page-foot span{color:#d7c69d!important}
+html[data-theme="dark"] .mushaf .basmala-line,html[data-theme="dark"] .mushaf .fatihah-title{color:#f0eadb!important}
+html[data-theme="dark"] .mushaf .ayah-tap.is-playing{color:#fff!important;background:#355746!important}
+html[data-theme="dark"] .mushaf .ayah-tap.is-selected{color:#fff!important;background:#55482d!important}
+html[data-theme="dark"] .mushaf .qline{border-bottom-color:#59634e!important}
+html[data-theme="dark"] .mushaf .page-foot span{border-color:#756542!important}
