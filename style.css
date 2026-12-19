@@ -217,3 +217,12 @@ html{--quran-font-size:19px}.mushaf .quran-lines{font-size:var(--quran-font-size
 .quran-controls-panel .feature{opacity:1!important;filter:none!important;background:#fff!important;color:#31483b!important;border-color:#dce5dc!important}
 .quran-controls-panel .feature b{color:#185b48!important;opacity:1!important}
 .quran-controls-panel .feature small{color:#65766b!important;opacity:1!important}
+
+
+/* Keep the Mushaf's 15-line rhythm fixed; only Quran glyphs may scale */
+html{--quran-font-size:19px;--quran-line-height:31.35px}
+.mushaf .quran-lines{font-size:var(--quran-font-size)!important;line-height:var(--quran-line-height)!important}
+.mushaf .qline{font-size:var(--quran-font-size)!important;line-height:var(--quran-line-height)!important;padding-top:3px!important;padding-bottom:3px!important}
+.mushaf .basmala-line{font-size:var(--quran-font-size)!important;line-height:var(--quran-line-height)!important}
+.mushaf .fatihah-title{font-size:19px!important;line-height:31.35px!important}
+.mushaf-meta .meta-side,.mushaf-meta .surah-name,.mushaf-meta .page-number,.mushaf-meta .juz-number{font-size:12px!important}
