@@ -80,7 +80,7 @@ function renderMushafPage(){
  document.getElementById("pageNext").disabled=currentPageIndex===total-1;
 }
 function showSurahPage(surahNumber){
- const targetIndex=surahNumber===1?1:-1;
+ const targetIndex=surahNumber===1?1:surahNumber===2?2:-1;
  if(targetIndex<0)return;
  if(currentPageIndex!==targetIndex){
   currentPageIndex=targetIndex;
@@ -173,8 +173,11 @@ controlsPanel.addEventListener("touchend",e=>{if(panelSwipeStartY===null)return;
 const surahSelect=document.getElementById("surahSelect"),juzSelect=document.getElementById("juzSelect"),selectionNotice=document.getElementById("selectionNotice");
 function showSelectionNotice(message){selectionNotice.textContent=message;selectionNotice.hidden=false}
 surahSelect.addEventListener("change",()=>{
- if(Number(surahSelect.value)!==1){surahSelect.value="1";showSelectionNotice("فی الحال صرف سورۃ الفاتحہ کا صفحہ اور آڈیو دستیاب ہے۔");return}
- showSurahPage(1);selectionNotice.hidden=true;
+ const selectedSurah=Number(surahSelect.value);
+ if(selectedSurah!==1&&selectedSurah!==2){surahSelect.value="1";showSelectionNotice("فی الحال سورۃ الفاتحہ اور سورۃ البقرہ کا صفحہ دستیاب ہے۔");return}
+ showSurahPage(selectedSurah);
+ selectionNotice.hidden=true;
+ if(selectedSurah===2)document.getElementById("audioNote").textContent="سورۃ البقرہ کا متن اور آڈیو ابھی شامل نہیں کیے گئے۔";
 });
 juzSelect.addEventListener("change",()=>{if(juzSelect.value==="1"){selectionNotice.hidden=true;return}showSelectionNotice("پارہ منتخب ہوگیا؛ اس نمونے میں فی الحال صرف پارہ ۱ کا صفحہ موجود ہے۔ باقی پاروں کے صفحات ابھی شامل نہیں۔")});
 document.getElementById("reciterSelect").addEventListener("change",e=>{
