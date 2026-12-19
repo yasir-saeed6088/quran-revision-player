@@ -226,3 +226,12 @@ html{--quran-font-size:19px;--quran-line-height:31.35px}
 .mushaf .basmala-line{font-size:var(--quran-font-size)!important;line-height:var(--quran-line-height)!important}
 .mushaf .fatihah-title{font-size:19px!important;line-height:31.35px!important}
 .mushaf-meta .meta-side,.mushaf-meta .surah-name,.mushaf-meta .page-number,.mushaf-meta .juz-number{font-size:12px!important}
+
+/* Page 4: match the established Mushaf line rhythm; plain ayah numerals and page number */
+article.mushaf[aria-label="Surah Al-Baqarah page 2"] .baqarah-content{display:block!important;width:100%!important;margin:0!important;padding:0!important;direction:rtl!important;text-align:right!important}
+article.mushaf[aria-label="Surah Al-Baqarah page 2"] .baqarah-content .quran-lines{width:100%!important;margin:0!important;direction:rtl!important}
+article.mushaf[aria-label="Surah Al-Baqarah page 2"] .baqarah-content .qline{display:block!important;min-height:0!important;width:100%!important;padding:3px 2px!important;border-bottom:1px solid #c9b78375!important;color:#273b30!important;font-family:"KFGQPC Hafs V3","Amiri Quran","Amiri",serif!important;font-size:var(--quran-font-size,19px)!important;line-height:31.35px!important;text-align:justify!important;text-align-last:justify!important;direction:rtl!important;unicode-bidi:plaintext!important;white-space:normal!important}
+article.mushaf[aria-label="Surah Al-Baqarah page 2"] .baqarah-content .qline:last-child{border-bottom:0!important}
+article.mushaf[aria-label="Surah Al-Baqarah page 2"] .ayah-number-plain{display:inline!important;margin:0 2px!important;border:0!important;outline:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#806b49!important;font:13px "Amiri",serif!important;vertical-align:baseline!important}
+article.mushaf[aria-label="Surah Al-Baqarah page 2"] .mushaf-meta>span.page-number{all:unset!important;display:block!important;text-align:center!important;direction:rtl!important;unicode-bidi:isolate!important;color:#806b49!important;font:12px "Amiri",serif!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;min-width:0!important}
+article.mushaf[aria-label="Surah Al-Baqarah page 2"] .mushaf-meta>span.page-number:before,article.mushaf[aria-label="Surah Al-Baqarah page 2"] .mushaf-meta>span.page-number:after{content:none!important;display:none!important}
