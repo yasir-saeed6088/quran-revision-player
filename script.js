@@ -97,9 +97,31 @@ renderMushafPage();
 const audio=document.getElementById("quranAudio"),playbackBar=document.getElementById("playbackBar");
 let playbackSpeed=1,stopAt=null,currentAyah=null,repeatState=null,repeatTimer=null;
 const fatihaAyahTimings={1:[8.201,13.565],2:[14.725,20.329],3:[21.369,25.112],4:[26.292,30.035],5:[31.036,36.940],6:[37.981,42.745],7:[43.985,58.296]};
+const surahAudioConfig={
+ 1:{src:"audio/fatiha-ayub.mp3",timings:fatihaAyahTimings},
+ 2:{src:"https://github.com/yasir-saeed6088/quran-revision-player/releases/download/audio-v1/2.baqarah-ayub.mp3",data:"https://raw.githubusercontent.com/yasir-saeed6088/quran-revision-player/main/data/2.%20baqarah-ayub.json"}
+};
 let ayahTimings=fatihaAyahTimings;
 let ayahOrder=Object.keys(fatihaAyahTimings).map(Number);
 let activeAudioSurah=1;
+const loadedSurahAudio=new Set([1]);
+async function loadSurahAudio(surah){
+ const config=surahAudioConfig[surah];
+ if(!config)throw new Error("اس سورت کی آڈیو ابھی دستیاب نہیں۔");
+ if(!loadedSurahAudio.has(surah)){
+  const response=await fetch(config.data);
+  if(!response.ok)throw new Error("آڈیو ٹائمنگ فائل لوڈ نہیں ہو سکی۔");
+  const data=await response.json(),timings={};
+  data.segments.forEach(segment=>{if(segment.surah===surah&&segment.ayah>0&&Number.isFinite(segment.start)&&Number.isFinite(segment.end))timings[segment.ayah]=[segment.start,segment.end]});
+  if(!Object.keys(timings).length)throw new Error("اس سورت کے آیت وار اوقات دستیاب نہیں۔");
+  config.timings=timings;loadedSurahAudio.add(surah);
+ }
+ if(activeAudioSurah!==surah||audio.getAttribute("src")!==config.src){
+  audio.pause();audio.setAttribute("src",config.src);audio.load();
+  if(audio.readyState===0)await new Promise((resolve,reject)=>{audio.addEventListener("loadedmetadata",resolve,{once:true});audio.addEventListener("error",()=>reject(new Error("آڈیو فائل لوڈ نہیں ہو سکی۔")),{once:true})});
+ }
+ activeAudioSurah=surah;ayahTimings=config.timings;ayahOrder=Object.keys(ayahTimings).map(Number).sort((a,b)=>a-b);
+}
 
 function cancelRepeat(updateStatus=true){if(repeatTimer!==null){clearTimeout(repeatTimer);repeatTimer=null}repeatState=null;if(updateStatus)document.getElementById("repeatStatus").textContent=""}
 function finishRepeat(){if(repeatTimer!==null){clearTimeout(repeatTimer);repeatTimer=null}repeatState=null;stopAt=null;audio.pause();document.querySelectorAll(".ayah-tap").forEach(x=>x.classList.remove("is-playing"));document.getElementById("repeatStatus").textContent=translations[language].repeatDone;document.getElementById("audioNote").textContent=translations[language].repeatDone}
@@ -113,9 +135,10 @@ async function startRepeat(){
  const cycleCount=selectedRepeatCount("wholeRangeCount","wholeRangeCustom");
  const intervalMode=document.getElementById("repeatInterval").value;
  if(!Number.isInteger(start)||!Number.isInteger(end)||startSurah<1||endSurah<1||start<1||end<1||start>surahAyahCounts[startSurah-1]||end>surahAyahCounts[endSurah-1]||(endSurah<startSurah)||(endSurah===startSurah&&end<start)){document.getElementById("repeatStatus").textContent=translations[language].repeatInvalid;return}
- if(startSurah!==1||endSurah!==1){document.getElementById("repeatStatus").textContent=translations[language].repeatAudioUnavailable;return}
+ if(startSurah!==endSurah){document.getElementById("repeatStatus").textContent="فی الحال ایک ہی سورت کے اندر آیات کی تکرار منتخب کریں۔";return}
  if(document.getElementById("eachAyahCount").value==="custom"&&(!document.getElementById("eachAyahCustom").value.trim()||!Number.isInteger(Number(document.getElementById("eachAyahCustom").value))||eachCount<1)||document.getElementById("wholeRangeCount").value==="custom"&&(!document.getElementById("wholeRangeCustom").value.trim()||!Number.isInteger(Number(document.getElementById("wholeRangeCustom").value))||cycleCount<1)){document.getElementById("repeatStatus").textContent=translations[language].repeatInvalid;return}
- surahSelect.value="1";
+ try{await loadSurahAudio(startSurah)}catch(error){document.getElementById("repeatStatus").textContent=error.message;return}
+ surahSelect.value=String(startSurah);
  showSurahPage(startSurah);
  repeatState={start,end,eachCount,cycleCount,intervalMode,ayah:start,ayahCount:0,cycles:0};
  document.getElementById("repeatStatus").textContent=translations[language].repeatRunning;
@@ -172,12 +195,11 @@ controlsPanel.addEventListener("touchstart",e=>{if(e.touches.length===1)panelSwi
 controlsPanel.addEventListener("touchend",e=>{if(panelSwipeStartY===null)return;const delta=e.changedTouches[0].clientY-panelSwipeStartY;if(delta>45)toggleControls(false);panelSwipeStartY=null},{passive:true});
 const surahSelect=document.getElementById("surahSelect"),juzSelect=document.getElementById("juzSelect"),selectionNotice=document.getElementById("selectionNotice");
 function showSelectionNotice(message){selectionNotice.textContent=message;selectionNotice.hidden=false}
-surahSelect.addEventListener("change",()=>{
+surahSelect.addEventListener("change",async()=>{
  const selectedSurah=Number(surahSelect.value);
- if(selectedSurah!==1&&selectedSurah!==2){surahSelect.value="1";showSelectionNotice("فی الحال سورۃ الفاتحہ اور سورۃ البقرہ کا صفحہ دستیاب ہے۔");return}
- showSurahPage(selectedSurah);
- selectionNotice.hidden=true;
- if(selectedSurah===2)document.getElementById("audioNote").textContent="سورۃ البقرہ کا متن اور آڈیو ابھی شامل نہیں کیے گئے۔";
+ if(selectedSurah!==1&&selectedSurah!==2){surahSelect.value=String(activeAudioSurah);showSelectionNotice("فی الحال سورۃ الفاتحہ اور سورۃ البقرہ کا صفحہ دستیاب ہے۔");return}
+ try{await loadSurahAudio(selectedSurah);showSurahPage(selectedSurah);selectionNotice.hidden=true;document.getElementById("audioNote").textContent=selectedSurah===2?"سورۃ البقرہ کی تلاوت تیار ہے۔":translations[language].audioNote}
+ catch(error){surahSelect.value=String(activeAudioSurah);showSelectionNotice(error.message)}
 });
 juzSelect.addEventListener("change",()=>{if(juzSelect.value==="1"){selectionNotice.hidden=true;return}showSelectionNotice("پارہ منتخب ہوگیا؛ اس نمونے میں فی الحال صرف پارہ ۱ کا صفحہ موجود ہے۔ باقی پاروں کے صفحات ابھی شامل نہیں۔")});
 document.getElementById("reciterSelect").addEventListener("change",e=>{
