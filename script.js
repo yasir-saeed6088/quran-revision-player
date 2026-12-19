@@ -80,7 +80,7 @@ function renderMushafPage(){
  document.getElementById("pageNext").disabled=currentPageIndex===total-1;
 }
 function showSurahPage(surahNumber){
- const targetIndex=surahNumber===1?1:-1;
+ const targetIndex=surahNumber===1?1:surahNumber===2?2:-1;
  if(targetIndex<0)return;
  if(currentPageIndex!==targetIndex){
   currentPageIndex=targetIndex;
@@ -102,32 +102,42 @@ let ayahOrder=Object.keys(fatihaAyahTimings).map(Number);
 let activeAudioSurah=1;
 const surahAudioConfig={
  1:{audio:"audio/fatiha-ayub.mp3"},
+ 2:{audio:"https://github.com/yasir-saeed6088/quran-revision-player/releases/download/audio-v1/2.baqarah-ayub.mp3",data:"data/2.%20baqarah-ayub.json"}
 };
+function normalizeSegmentTimings(payload){
+ const timings={},seen=new Set();let previousAyah=null;
+ for(const segment of payload.segments||[]){
+  const number=Number(segment.ayah);
+  if(!Number.isInteger(number)||number<1)continue;
+  if(!seen.has(number)){timings[number]=[Number(segment.start),Number(segment.end)];seen.add(number)}
+  else if(previousAyah===number){timings[number][1]=Number(segment.end)}
+  previousAyah=number;
+ }
+ return timings;
+}
 async function loadSurahAudio(surahNumber){
  const config=surahAudioConfig[surahNumber];
  if(!config)throw new Error("اس سورت کی آڈیو ابھی دستیاب نہیں۔");
  if(activeAudioSurah===surahNumber)return;
  let nextTimings=fatihaAyahTimings;
+ if(config.data){
+  const response=await fetch(config.data);
+  if(!response.ok)throw new Error("آڈیو ٹائمنگ فائل لوڈ نہیں ہو سکی۔");
+  nextTimings=normalizeSegmentTimings(await response.json());
+  if(!Object.keys(nextTimings).length)throw new Error("اس سورت کی آیتوں کی ٹائمنگ دستیاب نہیں۔");
+ }
  const previousSource=audio.currentSrc||audio.src;
- audio.src=config.audio;
- audio.load();
+ audio.pause();audio.src=config.audio;audio.load();
  try{
   await new Promise((resolve,reject)=>{
    if(audio.readyState>=1){resolve();return}
    const done=()=>{cleanup();resolve()},fail=()=>{cleanup();reject(new Error("آڈیو فائل لوڈ نہیں ہو سکی۔"))};
    const timeout=setTimeout(()=>{cleanup();reject(new Error("آڈیو لوڈ ہونے میں وقت لگ رہا ہے۔ دوبارہ کوشش کریں۔"))},20000);
    function cleanup(){clearTimeout(timeout);audio.removeEventListener("loadedmetadata",done);audio.removeEventListener("error",fail)}
-   audio.addEventListener("loadedmetadata",done,{once:true});
-   audio.addEventListener("error",fail,{once:true});
+   audio.addEventListener("loadedmetadata",done,{once:true});audio.addEventListener("error",fail,{once:true});
   });
- }catch(error){
-  audio.src=previousSource;
-  audio.load();
-  throw error;
- }
- ayahTimings=nextTimings;
- ayahOrder=Object.keys(nextTimings).map(Number).sort((a,b)=>a-b);
- activeAudioSurah=surahNumber;
+ }catch(error){audio.src=previousSource;audio.load();throw error}
+ ayahTimings=nextTimings;ayahOrder=Object.keys(nextTimings).map(Number).sort((a,b)=>a-b);activeAudioSurah=surahNumber;
  currentAyah=null;stopAt=null;cancelRepeat(false);clearAyahMarks();
 }
 
@@ -207,17 +217,13 @@ surahSelect.addEventListener("change",async()=>{
  const requested=Number(surahSelect.value);
  if(!surahAudioConfig[requested]){
   surahSelect.value=String(activeAudioSurah);
-  showSelectionNotice("اس سورت کی آڈیو ابھی شامل نہیں؛ فی الحال صرف سورۃ الفاتحہ کی آڈیو دستیاب ہے۔");
+  showSelectionNotice("اس سورت کی آڈیو ابھی شامل نہیں؛ فی الحال سورۃ الفاتحہ اور سورۃ البقرہ دستیاب ہیں۔");
   return;
  }
  try{
   if(requested!==activeAudioSurah)await loadSurahAudio(requested);
-  showSurahPage(requested);
-  selectionNotice.hidden=true;
- }catch(error){
-  surahSelect.value=String(activeAudioSurah);
-  showSelectionNotice(error.message);
- }
+  showSurahPage(requested);selectionNotice.hidden=true;
+ }catch(error){surahSelect.value=String(activeAudioSurah);showSelectionNotice(error.message)}
 });
 juzSelect.addEventListener("change",()=>{if(juzSelect.value==="1"){selectionNotice.hidden=true;return}showSelectionNotice("پارہ منتخب ہوگیا؛ اس نمونے میں فی الحال صرف پارہ ۱ کا صفحہ موجود ہے۔ باقی پاروں کے صفحات ابھی شامل نہیں۔")});
 document.getElementById("reciterSelect").addEventListener("change",e=>{
