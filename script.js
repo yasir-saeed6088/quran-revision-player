@@ -80,7 +80,7 @@ function renderMushafPage(){
  document.getElementById("pageNext").disabled=currentPageIndex===total-1;
 }
 function showSurahPage(surahNumber){
- const targetIndex=surahNumber===1?1:surahNumber===2?2:-1;
+ const targetIndex=surahNumber===1?1:-1;
  if(targetIndex<0)return;
  if(currentPageIndex!==targetIndex){
   currentPageIndex=targetIndex;
@@ -98,51 +98,8 @@ const audio=document.getElementById("quranAudio"),playbackBar=document.getElemen
 let playbackSpeed=1,stopAt=null,currentAyah=null,repeatState=null,repeatTimer=null;
 const fatihaAyahTimings={1:[8.201,13.565],2:[14.725,20.329],3:[21.369,25.112],4:[26.292,30.035],5:[31.036,36.940],6:[37.981,42.745],7:[43.985,58.296]};
 let ayahTimings=fatihaAyahTimings;
-let basmalaTiming=null;
 let ayahOrder=Object.keys(fatihaAyahTimings).map(Number);
 let activeAudioSurah=1;
-const surahAudioConfig={
- 1:{audio:"audio/fatiha-ayub.mp3"},
- 2:{audio:"https://github.com/yasir-saeed6088/quran-revision-player/releases/download/audio-v1/2.baqarah-ayub.mp3",data:"data/2.%20baqarah-ayub.json"}
-};
-function normalizeSegmentTimings(payload){
- const timings={},seen=new Set();let previousAyah=null,bismillah=null;
- for(const segment of payload.segments||[]){
-  const number=Number(segment.ayah);
-  if(number===0){if(!bismillah)bismillah=[Number(segment.start),Number(segment.end)];continue}
-  if(!Number.isInteger(number)||number<1)continue;
-  if(!seen.has(number)){timings[number]=[Number(segment.start),Number(segment.end)];seen.add(number)}
-  else if(previousAyah===number){timings[number][1]=Number(segment.end)}
-  previousAyah=number;
- }
- return {ayahs:timings,bismillah};
-}
-async function loadSurahAudio(surahNumber){
- const config=surahAudioConfig[surahNumber];
- if(!config)throw new Error("اس سورت کی آڈیو ابھی دستیاب نہیں۔");
- if(activeAudioSurah===surahNumber)return;
- let nextTimings=fatihaAyahTimings,nextBasmalaTiming=null;
- if(config.data){
-  const response=await fetch(config.data);
-  if(!response.ok)throw new Error("آڈیو ٹائمنگ فائل لوڈ نہیں ہو سکی۔");
-  const normalized=normalizeSegmentTimings(await response.json());
-  nextTimings=normalized.ayahs;nextBasmalaTiming=normalized.bismillah;
-  if(!Object.keys(nextTimings).length)throw new Error("اس سورت کی آیتوں کی ٹائمنگ دستیاب نہیں۔");
- }
- const previousSource=audio.currentSrc||audio.src;
- audio.pause();audio.src=config.audio;audio.load();
- try{
-  await new Promise((resolve,reject)=>{
-   if(audio.readyState>=1){resolve();return}
-   const done=()=>{cleanup();resolve()},fail=()=>{cleanup();reject(new Error("آڈیو فائل لوڈ نہیں ہو سکی۔"))};
-   const timeout=setTimeout(()=>{cleanup();reject(new Error("آڈیو لوڈ ہونے میں وقت لگ رہا ہے۔ دوبارہ کوشش کریں۔"))},20000);
-   function cleanup(){clearTimeout(timeout);audio.removeEventListener("loadedmetadata",done);audio.removeEventListener("error",fail)}
-   audio.addEventListener("loadedmetadata",done,{once:true});audio.addEventListener("error",fail,{once:true});
-  });
- }catch(error){audio.src=previousSource;audio.load();throw error}
- ayahTimings=nextTimings;basmalaTiming=nextBasmalaTiming;ayahOrder=Object.keys(nextTimings).map(Number).sort((a,b)=>a-b);activeAudioSurah=surahNumber;
- currentAyah=null;stopAt=null;cancelRepeat(false);clearAyahMarks();["repeatStartSurah","repeatEndSurah"].forEach(id=>{const field=document.getElementById(id);if(field)field.value=String(surahNumber)});if(typeof updateRepeatAyahLimits==="function")updateRepeatAyahLimits();
-}
 
 function cancelRepeat(updateStatus=true){if(repeatTimer!==null){clearTimeout(repeatTimer);repeatTimer=null}repeatState=null;if(updateStatus)document.getElementById("repeatStatus").textContent=""}
 function finishRepeat(){if(repeatTimer!==null){clearTimeout(repeatTimer);repeatTimer=null}repeatState=null;stopAt=null;audio.pause();document.querySelectorAll(".ayah-tap").forEach(x=>x.classList.remove("is-playing"));document.getElementById("repeatStatus").textContent=translations[language].repeatDone;document.getElementById("audioNote").textContent=translations[language].repeatDone}
@@ -156,10 +113,9 @@ async function startRepeat(){
  const cycleCount=selectedRepeatCount("wholeRangeCount","wholeRangeCustom");
  const intervalMode=document.getElementById("repeatInterval").value;
  if(!Number.isInteger(start)||!Number.isInteger(end)||startSurah<1||endSurah<1||start<1||end<1||start>surahAyahCounts[startSurah-1]||end>surahAyahCounts[endSurah-1]||(endSurah<startSurah)||(endSurah===startSurah&&end<start)){document.getElementById("repeatStatus").textContent=translations[language].repeatInvalid;return}
- if(startSurah!==endSurah||!surahAudioConfig[startSurah]){document.getElementById("repeatStatus").textContent=translations[language].repeatAudioUnavailable;return}
+ if(startSurah!==1||endSurah!==1){document.getElementById("repeatStatus").textContent=translations[language].repeatAudioUnavailable;return}
  if(document.getElementById("eachAyahCount").value==="custom"&&(!document.getElementById("eachAyahCustom").value.trim()||!Number.isInteger(Number(document.getElementById("eachAyahCustom").value))||eachCount<1)||document.getElementById("wholeRangeCount").value==="custom"&&(!document.getElementById("wholeRangeCustom").value.trim()||!Number.isInteger(Number(document.getElementById("wholeRangeCustom").value))||cycleCount<1)){document.getElementById("repeatStatus").textContent=translations[language].repeatInvalid;return}
- try{if(startSurah!==activeAudioSurah)await loadSurahAudio(startSurah)}catch(error){document.getElementById("repeatStatus").textContent=error.message;document.getElementById("audioNote").textContent=error.message;return}
- surahSelect.value=String(startSurah);
+ surahSelect.value="1";
  showSurahPage(startSurah);
  repeatState={start,end,eachCount,cycleCount,intervalMode,ayah:start,ayahCount:0,cycles:0};
  document.getElementById("repeatStatus").textContent=translations[language].repeatRunning;
@@ -191,7 +147,7 @@ function clearAyahMarks(){document.querySelectorAll(".ayah-tap").forEach(x=>x.cl
 function playAyah(number,fromRepeat=false){const timing=number===0?basmalaTiming:ayahTimings[number];if(!timing)return;if(!fromRepeat)cancelRepeat(false);currentAyah=number;stopAt=timing[1];audio.currentTime=timing[0];markAyah(number);showPlaybackBar(true);audio.play().catch(()=>{stopAt=null;document.getElementById("audioNote").textContent=translations[language].audioFailed});toggleControls(false)}
 function stopRecitation(){cancelRepeat(false);audio.pause();audio.currentTime=0;stopAt=null;currentAyah=null;clearAyahMarks();showPlaybackBar(false)}
 function moveAyah(step){if(currentAyah===null)return;const i=ayahOrder.indexOf(currentAyah),next=ayahOrder[Math.max(0,Math.min(ayahOrder.length-1,i+step))];if(next!==currentAyah)playAyah(next)}
-document.querySelectorAll(".ayah-tap").forEach(el=>el.addEventListener("click",async()=>{const surah=Number(el.dataset.surah||1);if(surah!==activeAudioSurah){try{await loadSurahAudio(surah)}catch(error){document.getElementById("audioNote").textContent=error.message;return}}playAyah(Number(el.dataset.ayah))}));
+document.querySelectorAll(".ayah-tap").forEach(el=>el.addEventListener("click",()=>playAyah(Number(el.dataset.ayah))));
 document.getElementById("quickPlay").addEventListener("click",()=>{if(audio.paused){if(currentAyah===null){audio.currentTime=0;stopAt=null}showPlaybackBar(true);toggleControls(false);audio.play().catch(()=>document.getElementById("audioNote").textContent=translations[language].audioFailed)}else audio.pause()});
 document.getElementById("barPlay").addEventListener("click",()=>{if(audio.paused){if(currentAyah!==null&&stopAt===null&&audio.currentTime>=(currentAyah===0?basmalaTiming:ayahTimings[currentAyah])[1]){playAyah(currentAyah);return}showPlaybackBar(true);audio.play().catch(()=>document.getElementById("audioNote").textContent=translations[language].audioFailed)}else audio.pause()});
 document.getElementById("barStop").addEventListener("click",stopRecitation);
@@ -216,18 +172,9 @@ controlsPanel.addEventListener("touchstart",e=>{if(e.touches.length===1)panelSwi
 controlsPanel.addEventListener("touchend",e=>{if(panelSwipeStartY===null)return;const delta=e.changedTouches[0].clientY-panelSwipeStartY;if(delta>45)toggleControls(false);panelSwipeStartY=null},{passive:true});
 const surahSelect=document.getElementById("surahSelect"),juzSelect=document.getElementById("juzSelect"),selectionNotice=document.getElementById("selectionNotice");
 function showSelectionNotice(message){selectionNotice.textContent=message;selectionNotice.hidden=false}
-surahSelect.addEventListener("change",async()=>{
- const requested=Number(surahSelect.value);
- if(!surahAudioConfig[requested]){
-  surahSelect.value=String(activeAudioSurah);
-  showSelectionNotice("اس سورت کی آڈیو ابھی شامل نہیں؛ فی الحال سورۃ الفاتحہ اور سورۃ البقرہ دستیاب ہیں۔");
-  return;
- }
- showSurahPage(requested);
- try{
-  if(requested!==activeAudioSurah)await loadSurahAudio(requested);
-  selectionNotice.hidden=true;
- }catch(error){surahSelect.value=String(activeAudioSurah);showSurahPage(activeAudioSurah);showSelectionNotice(error.message)}
+surahSelect.addEventListener("change",()=>{
+ if(Number(surahSelect.value)!==1){surahSelect.value="1";showSelectionNotice("فی الحال صرف سورۃ الفاتحہ کا صفحہ اور آڈیو دستیاب ہے۔");return}
+ showSurahPage(1);selectionNotice.hidden=true;
 });
 juzSelect.addEventListener("change",()=>{if(juzSelect.value==="1"){selectionNotice.hidden=true;return}showSelectionNotice("پارہ منتخب ہوگیا؛ اس نمونے میں فی الحال صرف پارہ ۱ کا صفحہ موجود ہے۔ باقی پاروں کے صفحات ابھی شامل نہیں۔")});
 document.getElementById("reciterSelect").addEventListener("change",e=>{
