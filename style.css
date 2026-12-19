@@ -167,3 +167,7 @@ article.mushaf[aria-label="Surah Al-Baqarah"] .mushaf-meta > span.page-number::a
 .mushaf[aria-label="Surah Al-Baqarah"] .baqarah-content .quran-lines{width:100%!important;margin:3px 0 0!important;direction:rtl!important;text-align:right!important}
 .mushaf[aria-label="Surah Al-Baqarah"] .baqarah-content .qline{direction:rtl!important;text-align:justify!important;text-align-last:justify!important;unicode-bidi:plaintext!important;white-space:normal!important}
 .mushaf[aria-label="Surah Al-Baqarah"] .baqarah-content .qline:last-child{border-bottom:0!important}
+
+/* Baqarah: same clickable ayah styling and numbered ornaments as Al-Fatihah */
+.mushaf[aria-label="Surah Al-Baqarah"] .qline .ayah-tap{display:inline;}
+.mushaf[aria-label="Surah Al-Baqarah"] .qline .ayah-mark{display:inline-flex;}
