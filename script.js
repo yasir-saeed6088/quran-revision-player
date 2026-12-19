@@ -111,7 +111,7 @@ pagesViewport.addEventListener("touchstart",event=>{if(event.touches.length!==1)
 pagesViewport.addEventListener("touchend",event=>{if(pageSwipeStartX===null)return;const dx=event.changedTouches[0].clientX-pageSwipeStartX;const dy=event.changedTouches[0].clientY-pageSwipeStartY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.2)turnMushafPage(dx>0?1:-1);pageSwipeStartX=null;pageSwipeStartY=null},{passive:true});
 renderMushafPage();
 const audio=document.getElementById("quranAudio"),playbackBar=document.getElementById("playbackBar");
-let playbackSpeed=1,stopAt=null,currentAyah=null,repeatState=null,repeatTimer=null;
+let playbackSpeed=1,stopAt=null,currentAyah=null,repeatState=null,repeatTimer=null,continuousPlayback=null;
 const fatihaAyahTimings={1:[8.201,13.565],2:[14.725,20.329],3:[21.369,25.112],4:[26.292,30.035],5:[31.036,36.940],6:[37.981,42.745],7:[43.985,58.296]};
 const surahAudioConfig={
  1:{src:"audio/fatiha-ayub.mp3",timings:fatihaAyahTimings},
@@ -170,7 +170,7 @@ async function playRepeatStep(){
  }
 }
 async function startRepeat(){
- cancelRepeat(false);
+ continuousPlayback=null;cancelRepeat(false);
  const start=Number(document.getElementById("repeatStart").value),end=Number(document.getElementById("repeatEnd").value);
  const startSurah=Number(document.getElementById("repeatStartSurah").value),endSurah=Number(document.getElementById("repeatEndSurah").value);
  const eachCount=selectedRepeatCount("eachAyahCount","eachAyahCustom");
@@ -224,12 +224,63 @@ function showPlaybackBar(show){playbackBar.hidden=!show;document.body.classList.
 function updateSpeed(){audio.playbackRate=playbackSpeed;document.getElementById("barSpeedValue").textContent=playbackSpeed.toFixed(2)+"×"}
 function markAyah(number){document.querySelectorAll(".ayah-tap").forEach(x=>{const match=Number(x.dataset.ayah)===number&&Number(x.dataset.surah||1)===activeAudioSurah;x.classList.toggle("is-selected",match);x.classList.toggle("is-playing",match)})}
 function clearAyahMarks(){document.querySelectorAll(".ayah-tap").forEach(x=>x.classList.remove("is-playing","is-selected"))}
-function playAyah(number,fromRepeat=false){const timing=ayahTimings[number];if(!timing)return;if(!fromRepeat)cancelRepeat(false);currentAyah=number;stopAt=timing[1];audio.currentTime=timing[0];markAyah(number);showPlaybackBar(true);audio.play().catch(()=>{stopAt=null;document.getElementById("audioNote").textContent=translations[language].audioFailed});toggleControls(false)}
-function stopRecitation(){cancelRepeat(false);audio.pause();audio.currentTime=0;stopAt=null;currentAyah=null;clearAyahMarks();showPlaybackBar(false)}
+function playAyah(number,fromRepeat=false){const timing=ayahTimings[number];if(!timing)return;if(!fromRepeat){cancelRepeat(false);continuousPlayback=null}currentAyah=number;stopAt=timing[1];audio.currentTime=timing[0];markAyah(number);showPlaybackBar(true);audio.play().catch(()=>{stopAt=null;document.getElementById("audioNote").textContent=translations[language].audioFailed});toggleControls(false)}
+function stopRecitation(){cancelRepeat(false);continuousPlayback=null;audio.pause();audio.currentTime=0;stopAt=null;currentAyah=null;clearAyahMarks();showPlaybackBar(false)}
 function moveAyah(step){if(currentAyah===null)return;const i=ayahOrder.indexOf(currentAyah),next=ayahOrder[Math.max(0,Math.min(ayahOrder.length-1,i+step))];if(next!==currentAyah)playAyah(next)}
 document.querySelectorAll(".ayah-tap").forEach(el=>el.addEventListener("click",async()=>{const surah=Number(el.dataset.surah||1);try{await loadSurahAudio(surah);surahSelect.value=String(surah);playAyah(Number(el.dataset.ayah))}catch(error){document.getElementById("audioNote").textContent=error.message}}));
-document.getElementById("quickPlay").addEventListener("click",()=>{if(audio.paused){if(currentAyah===null){audio.currentTime=0;stopAt=null}showPlaybackBar(true);toggleControls(false);audio.play().catch(()=>document.getElementById("audioNote").textContent=translations[language].audioFailed)}else audio.pause()});
-document.getElementById("barPlay").addEventListener("click",()=>{if(audio.paused){if(currentAyah!==null&&stopAt===null&&audio.currentTime>=ayahTimings[currentAyah][1]){playAyah(currentAyah);return}showPlaybackBar(true);audio.play().catch(()=>document.getElementById("audioNote").textContent=translations[language].audioFailed)}else audio.pause()});
+async function buildContinuousSequence(){
+ const sequence=[],seen=new Set();
+ for(let pageIndex=currentPageIndex;pageIndex<pageItems.length;pageIndex++){
+  const page=pageItems[pageIndex];
+  const elements=[...page.querySelectorAll(".ayah-tap")];
+  for(const element of elements){
+   const surah=Number(element.dataset.surah||getPageSurah(page,pageIndex)||1);
+   const ayah=Number(element.dataset.ayah);
+   const key=surah+":"+ayah;
+   if(seen.has(key)||!surahAudioConfig[surah])continue;
+   await loadSurahAudio(surah);
+   if(!surahAudioConfig[surah].timings?.[ayah])continue;
+   seen.add(key);sequence.push({surah,ayah});
+  }
+ }
+ return sequence;
+}
+async function playContinuousStep(){
+ if(!continuousPlayback)return;
+ const item=continuousPlayback.sequence[continuousPlayback.index];
+ if(!item){finishContinuousPlayback();return}
+ try{
+  await loadSurahAudio(item.surah);
+  if(!continuousPlayback)return;
+  surahSelect.value=String(item.surah);
+  showSurahPage(item.surah);
+  currentAyah=item.ayah;
+  const timing=ayahTimings[item.ayah];
+  if(!timing){continuousPlayback.index++;playContinuousStep();return}
+  stopAt=timing[1];audio.currentTime=timing[0];markAyah(item.ayah);showPlaybackBar(true);
+  await audio.play();
+ }catch(error){
+  continuousPlayback=null;stopAt=null;audio.pause();document.getElementById("audioNote").textContent=error.message||translations[language].audioFailed;
+ }
+}
+function finishContinuousPlayback(){
+ continuousPlayback=null;stopAt=null;audio.pause();document.querySelectorAll(".ayah-tap").forEach(x=>x.classList.remove("is-playing"));
+ document.getElementById("audioNote").textContent="دستیاب تلاوت مکمل ہوگئی۔";showPlaybackBar(false);
+}
+async function startContinuousPlayback(){
+ cancelRepeat(false);continuousPlayback=null;audio.pause();stopAt=null;currentAyah=null;clearAyahMarks();
+ try{
+  const sequence=await buildContinuousSequence();
+  if(!sequence.length){document.getElementById("audioNote").textContent="اس صفحے سے آگے چلانے کے لیے آڈیو دستیاب نہیں۔";return}
+  continuousPlayback={sequence,index:0};toggleControls(false);await playContinuousStep();
+ }catch(error){continuousPlayback=null;document.getElementById("audioNote").textContent=error.message||translations[language].audioFailed}
+}
+document.getElementById("quickPlay").addEventListener("click",async()=>{
+ if(!audio.paused){audio.pause();return}
+ if(continuousPlayback){showPlaybackBar(true);await audio.play().catch(()=>document.getElementById("audioNote").textContent=translations[language].audioFailed);return}
+ await startContinuousPlayback();
+});
+document.getElementById("barPlay").addEventListener("click",()=>{if(audio.paused){if(continuousPlayback){showPlaybackBar(true);audio.play().catch(()=>document.getElementById("audioNote").textContent=translations[language].audioFailed);return}if(currentAyah!==null&&stopAt===null&&audio.currentTime>=ayahTimings[currentAyah][1]){playAyah(currentAyah);return}showPlaybackBar(true);audio.play().catch(()=>document.getElementById("audioNote").textContent=translations[language].audioFailed)}else audio.pause()});
 document.getElementById("barStop").addEventListener("click",stopRecitation);
 document.getElementById("prevAyah").addEventListener("click",()=>moveAyah(-1));document.getElementById("nextAyah").addEventListener("click",()=>moveAyah(1));
 document.getElementById("barSpeedDown").addEventListener("click",()=>{playbackSpeed=Math.max(.5,Number((playbackSpeed-.25).toFixed(2)));updateSpeed()});
@@ -239,7 +290,7 @@ audio.addEventListener("error",()=>{document.getElementById("audioNote").textCon
 audio.volume=.8;updateSpeed();
 audio.addEventListener("play",()=>{updateQuickPlayIcon(true);document.getElementById("barPlay").innerHTML='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5.5h3v13H8zM14 5.5h3v13h-3z" fill="currentColor"/></svg>';document.getElementById("barPlay").setAttribute("aria-label",translations[language].pause);document.getElementById("barPlay").title=translations[language].pause;showPlaybackBar(true)});
 audio.addEventListener("pause",()=>{updateQuickPlayIcon(false);document.getElementById("barPlay").innerHTML='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5.8c0-.78.85-1.26 1.52-.86l9.1 5.42a1.9 1.9 0 0 1 0 3.28l-9.1 5.42A1 1 0 0 1 8 18.2V5.8Z" fill="currentColor"/></svg>';document.getElementById("barPlay").setAttribute("aria-label",translations[language].play);document.getElementById("barPlay").title=translations[language].play});
-audio.addEventListener("timeupdate",()=>{const now=audio.currentTime;if(stopAt!==null&&now>=stopAt){audio.pause();audio.currentTime=stopAt;if(repeatState){const state=repeatState,completedItem=state.sequence[state.index];stopAt=null;if(completedItem?.isBasmala){state.index++;scheduleRepeatStep(0);return}state.ayahCount++;if(state.ayahCount<state.eachCount){scheduleRepeatStep(repeatIntervalMs(completedItem));return}state.ayahCount=0;state.index++;if(state.index>=state.sequence.length){state.cycles++;if(state.cycles>=state.cycleCount){finishRepeat();return}state.index=0}const nextItem=state.sequence[state.index];scheduleRepeatStep(nextItem?.isBasmala?0:repeatIntervalMs(completedItem));return}stopAt=null;document.querySelectorAll(".ayah-tap").forEach(x=>x.classList.remove("is-playing"));document.getElementById("audioNote").textContent=translations[language].audioEnded;return}let active=null;const firstAyahTiming=ayahTimings[ayahOrder[0]];if(ayahTimings[0]&&now>=ayahTimings[0][0]&&now<firstAyahTiming[0])active=0;for(const number of ayahOrder){const timing=ayahTimings[number];if(now>=timing[0])active=number;else break}if(active!==null){if(currentAyah!==active||!document.querySelector(".ayah-tap.is-playing")){currentAyah=active;markAyah(active)}}else if(now<firstAyahTiming[0]){currentAyah=null;clearAyahMarks()}});
+audio.addEventListener("timeupdate",()=>{const now=audio.currentTime;if(stopAt!==null&&now>=stopAt){audio.pause();audio.currentTime=stopAt;if(continuousPlayback){stopAt=null;continuousPlayback.index++;playContinuousStep();return}if(repeatState){const state=repeatState,completedItem=state.sequence[state.index];stopAt=null;if(completedItem?.isBasmala){state.index++;scheduleRepeatStep(0);return}state.ayahCount++;if(state.ayahCount<state.eachCount){scheduleRepeatStep(repeatIntervalMs(completedItem));return}state.ayahCount=0;state.index++;if(state.index>=state.sequence.length){state.cycles++;if(state.cycles>=state.cycleCount){finishRepeat();return}state.index=0}const nextItem=state.sequence[state.index];scheduleRepeatStep(nextItem?.isBasmala?0:repeatIntervalMs(completedItem));return}stopAt=null;document.querySelectorAll(".ayah-tap").forEach(x=>x.classList.remove("is-playing"));document.getElementById("audioNote").textContent=translations[language].audioEnded;return}let active=null;const firstAyahTiming=ayahTimings[ayahOrder[0]];if(ayahTimings[0]&&now>=ayahTimings[0][0]&&now<firstAyahTiming[0])active=0;for(const number of ayahOrder){const timing=ayahTimings[number];if(now>=timing[0])active=number;else break}if(active!==null){if(currentAyah!==active||!document.querySelector(".ayah-tap.is-playing")){currentAyah=active;markAyah(active)}}else if(now<firstAyahTiming[0]){currentAyah=null;clearAyahMarks()}});
 audio.addEventListener("ended",stopRecitation);
 const controlsPanel=document.getElementById("controlsPanel"),controlsToggle=document.getElementById("controlsToggle");
 function toggleControls(open){controlsPanel.hidden=!open;controlsToggle.setAttribute("aria-expanded",String(open));document.getElementById("controlsChevron").textContent=open?"⌄":"⌃"}
