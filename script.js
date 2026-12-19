@@ -138,7 +138,7 @@ async function loadSurahAudio(surahNumber){
   });
  }catch(error){audio.src=previousSource;audio.load();throw error}
  ayahTimings=nextTimings;ayahOrder=Object.keys(nextTimings).map(Number).sort((a,b)=>a-b);activeAudioSurah=surahNumber;
- currentAyah=null;stopAt=null;cancelRepeat(false);clearAyahMarks();
+ currentAyah=null;stopAt=null;cancelRepeat(false);clearAyahMarks();["repeatStartSurah","repeatEndSurah"].forEach(id=>{const field=document.getElementById(id);if(field)field.value=String(surahNumber)});if(typeof updateRepeatAyahLimits==="function")updateRepeatAyahLimits();
 }
 
 function cancelRepeat(updateStatus=true){if(repeatTimer!==null){clearTimeout(repeatTimer);repeatTimer=null}repeatState=null;if(updateStatus)document.getElementById("repeatStatus").textContent=""}
@@ -220,10 +220,11 @@ surahSelect.addEventListener("change",async()=>{
   showSelectionNotice("اس سورت کی آڈیو ابھی شامل نہیں؛ فی الحال سورۃ الفاتحہ اور سورۃ البقرہ دستیاب ہیں۔");
   return;
  }
+ showSurahPage(requested);
  try{
   if(requested!==activeAudioSurah)await loadSurahAudio(requested);
-  showSurahPage(requested);selectionNotice.hidden=true;
- }catch(error){surahSelect.value=String(activeAudioSurah);showSelectionNotice(error.message)}
+  selectionNotice.hidden=true;
+ }catch(error){surahSelect.value=String(activeAudioSurah);showSurahPage(activeAudioSurah);showSelectionNotice(error.message)}
 });
 juzSelect.addEventListener("change",()=>{if(juzSelect.value==="1"){selectionNotice.hidden=true;return}showSelectionNotice("پارہ منتخب ہوگیا؛ اس نمونے میں فی الحال صرف پارہ ۱ کا صفحہ موجود ہے۔ باقی پاروں کے صفحات ابھی شامل نہیں۔")});
 document.getElementById("reciterSelect").addEventListener("change",e=>{
