@@ -144,13 +144,3 @@ article.mushaf[aria-label="Surah Al-Fatihah"] .mushaf-meta > span.page-number::a
   content:none!important;
   display:none!important;
 }
-
-/* Surah Al-Baqarah page 3: render the page number as plain text, not a green badge */
-article.mushaf[aria-label="Surah Al-Baqarah"] .mushaf-meta > span.page-number{
- all:unset!important;display:block!important;text-align:center!important;direction:rtl!important;unicode-bidi:isolate!important;
- color:#806b49!important;font-family:"Amiri",serif!important;font-size:calc(var(--quran-font-size,19px)*.63)!important;line-height:1.4!important;font-weight:400!important;
- border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;outline:0!important;padding:0!important;margin:0!important;
- min-width:0!important;min-height:0!important;width:auto!important;height:auto!important;appearance:none!important;-webkit-appearance:none!important;
-}
-article.mushaf[aria-label="Surah Al-Baqarah"] .mushaf-meta > span.page-number::before,
-article.mushaf[aria-label="Surah Al-Baqarah"] .mushaf-meta > span.page-number::after{content:none!important;display:none!important}
