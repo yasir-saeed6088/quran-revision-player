@@ -207,3 +207,35 @@ html[data-theme="dark"] .mushaf .ayah-tap.is-playing{color:#fff!important;backgr
 html[data-theme="dark"] .mushaf .ayah-tap.is-selected{color:#fff!important;background:#55482d!important}
 html[data-theme="dark"] .mushaf .qline{border-bottom-color:#59634e!important}
 html[data-theme="dark"] .mushaf .page-foot span{border-color:#756542!important}
+
+/* Refined settings drawer: language-aware direction and clean UI typography */
+.settings-panel{font-family:"DM Sans",system-ui,sans-serif!important}
+.settings-head{font-family:"DM Sans",system-ui,sans-serif!important}
+.setting-row b,.setting-row small,.theme-control button{font-family:"DM Sans",system-ui,sans-serif!important}
+html[lang="ur"] .settings-panel{left:0!important;right:auto!important;direction:rtl!important;border-radius:0 18px 18px 0!important;border-left:0!important;border-right:1px solid var(--gold)!important;transform:translateX(-105%)}
+html[lang="ur"] .settings-panel:not([hidden]){transform:translateX(0)}
+html[lang="en"] .settings-panel{left:auto!important;right:0!important;direction:ltr!important;border-radius:18px 0 0 18px!important;border-right:0!important;border-left:1px solid var(--gold)!important;transform:translateX(105%)}
+html[lang="en"] .settings-panel:not([hidden]){transform:translateX(0)}
+html[lang="en"] .settings-head,html[lang="en"] .setting-row{text-align:left}
+html[lang="en"] .setting-row{align-items:flex-start}
+html[lang="en"] .settings-head{font-family:"DM Sans",system-ui,sans-serif!important}
+html[data-theme="dark"]{--ink:#26372e;--muted:#68796f;--paper:#edf0e9;--surface:#e4eae3;--line:#c8d3c9;--green3:#d5e2d7;--shadow:0 12px 34px rgba(38,55,46,.12);color-scheme:light}
+html[data-theme="dark"] body{background:#dce4dd!important;color:#26372e!important}
+html[data-theme="dark"] .app{background:#e7ece6!important;color:#26372e!important}
+html[data-theme="dark"] .section-title,html[data-theme="dark"] .select-value,html[data-theme="dark"] .settings-head,html[data-theme="dark"] .controls-panel-head,html[data-theme="dark"] .controls-audio-head{color:#315c48!important}
+html[data-theme="dark"] .select-card,html[data-theme="dark"] .settings-panel,html[data-theme="dark"] .quran-controls-panel,html[data-theme="dark"] .popup,html[data-theme="dark"] .modal,html[data-theme="dark"] [role="dialog"]{background:#e4ebe4!important;color:#26372e!important;border-color:#b8c9bc!important}
+html[data-theme="dark"] .select-label,html[data-theme="dark"] .setting-row small,html[data-theme="dark"] .section-note,html[data-theme="dark"] .controls-audio-sub{color:#63766a!important}
+html[data-theme="dark"] .setting-row b,html[data-theme="dark"] .settings-head strong,html[data-theme="dark"] .quran-controls-panel button,html[data-theme="dark"] .settings-panel button{color:#315c48}
+html[data-theme="dark"] .mushaf{background:#edf0e9!important;color:#293c31!important;border-color:#b6c8b8!important}
+html[data-theme="dark"] .mushaf .qline{color:#293c31!important;border-bottom-color:#c8d5c8!important}
+html[data-theme="dark"] .mushaf .ayah-tap{color:inherit!important}
+html[data-theme="dark"] .mushaf .ayah-mark,html[data-theme="dark"] .mushaf .page-number,html[data-theme="dark"] .mushaf .juz-number,html[data-theme="dark"] .mushaf .surah-name,html[data-theme="dark"] .mushaf .page-foot span{color:#806333!important;border-color:#b99a5c!important}
+html[data-theme="dark"] .mushaf .basmala-line,html[data-theme="dark"] .mushaf .fatihah-title{color:#315c48!important}
+html[data-theme="dark"] .mushaf .ayah-tap.is-playing{color:#173d2b!important;background:#c8dfce!important}
+html[data-theme="dark"] .mushaf .ayah-tap.is-selected{color:#624b22!important;background:#f0e4c7!important}
+html[data-theme="dark"] .mushaf-meta,html[data-theme="dark"] .mushaf-meta .meta-side,html[data-theme="dark"] .mushaf-meta .juz-number{color:#806b42!important}
+html[data-theme="dark"] .page-navigation button,html[data-theme="dark"] .page-controls button{background:#e4ebe4!important;color:#315c48!important;border-color:#b8c9bc!important}
+html[data-theme="dark"] .quran-controls-panel input,html[data-theme="dark"] .playback-bar input{accent-color:#397858}
+html[data-theme="dark"] .playback-bar{background:linear-gradient(135deg,#e4ebe4,#d8e2d9)!important;color:#26372e!important;border-color:#b8c9bc!important}
+html[data-theme="dark"] .playback-bar button,html[data-theme="dark"] .bar-speed,html[data-theme="dark"] .bar-volume{background:#d3e0d5!important;color:#315c48!important;border-color:#b8c9bc!important}
+html[data-theme="dark"] .bar-speed span{color:#526b59!important}
