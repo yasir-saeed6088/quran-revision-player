@@ -136,7 +136,7 @@ async function loadSurahAudio(surah){
   audio.pause();audio.setAttribute("src",config.src);audio.load();
   if(audio.readyState===0)await new Promise((resolve,reject)=>{audio.addEventListener("loadedmetadata",resolve,{once:true});audio.addEventListener("error",()=>reject(new Error("آڈیو فائل لوڈ نہیں ہو سکی۔")),{once:true})});
  }
- activeAudioSurah=surah;ayahTimings=config.timings;ayahOrder=Object.keys(ayahTimings).map(Number).filter(number=>number>=0).sort((a,b)=>a-b);
+ activeAudioSurah=surah;ayahTimings=config.timings;ayahOrder=Object.keys(ayahTimings).map(Number).filter(number=>number>=0).sort((a,b)=>a-b);audio.playbackRate=playbackSpeed;
 }
 
 function cancelRepeat(updateStatus=true){if(repeatTimer!==null){clearTimeout(repeatTimer);repeatTimer=null}repeatState=null;if(updateStatus)document.getElementById("repeatStatus").textContent=""}
@@ -263,6 +263,16 @@ document.getElementById("reciterSelect").addEventListener("change",e=>{
  if(e.target.value!=="ayub"){e.target.value="ayub";document.getElementById("audioNote").textContent="اس قاری کی آڈیو ابھی شامل نہیں؛ فی الحال قاری ایوب برماوی دستیاب ہیں۔"}
 });
 updateAudioLanguage();
+const settingsPanel=document.getElementById("settingsPanel");
+function setQuranFontSize(size,save=true){const value=Math.max(15,Math.min(34,Number(size)||19));document.documentElement.style.setProperty("--quran-font-size",value+"px");document.getElementById("fontSizeValue").textContent=value+"px";if(save){try{localStorage.setItem("fingerQuranFontSize",String(value))}catch(error){}}}
+function setQuranTheme(theme,save=true){const value=theme==="dark"?"dark":"light";document.documentElement.dataset.theme=value;document.getElementById("lightTheme").classList.toggle("is-active",value==="light");document.getElementById("darkTheme").classList.toggle("is-active",value==="dark");if(save){try{localStorage.setItem("fingerQuranTheme",value)}catch(error){}}}
+document.getElementById("settingsToggle").addEventListener("click",()=>{settingsPanel.hidden=!settingsPanel.hidden});
+document.getElementById("settingsClose").addEventListener("click",()=>settingsPanel.hidden=true);
+document.getElementById("fontDecrease").addEventListener("click",()=>setQuranFontSize(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--quran-font-size"))-1));
+document.getElementById("fontIncrease").addEventListener("click",()=>setQuranFontSize(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--quran-font-size"))+1));
+document.getElementById("lightTheme").addEventListener("click",()=>setQuranTheme("light"));
+document.getElementById("darkTheme").addEventListener("click",()=>setQuranTheme("dark"));
+try{setQuranFontSize(localStorage.getItem("fingerQuranFontSize")||19,false);setQuranTheme(localStorage.getItem("fingerQuranTheme")||"light",false)}catch(error){setQuranFontSize(19,false);setQuranTheme("light",false)}
 document.getElementById("langToggle").addEventListener("click",()=>{
  const nextLanguage=language==="ur"?"en":"ur";
  try{localStorage.setItem("fingerQuranLanguage",nextLanguage)}catch(error){}
