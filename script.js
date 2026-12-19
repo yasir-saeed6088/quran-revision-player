@@ -80,7 +80,7 @@ function renderMushafPage(){
  document.getElementById("pageNext").disabled=currentPageIndex===total-1;
 }
 function showSurahPage(surahNumber){
- const targetIndex=surahNumber===1?1:surahNumber===2?2:-1;
+ const targetIndex=surahNumber===1?1:-1;
  if(targetIndex<0)return;
  if(currentPageIndex!==targetIndex){
   currentPageIndex=targetIndex;
@@ -102,34 +102,12 @@ let ayahOrder=Object.keys(fatihaAyahTimings).map(Number);
 let activeAudioSurah=1;
 const surahAudioConfig={
  1:{audio:"audio/fatiha-ayub.mp3"},
- 2:{audio:"https://github.com/yasir-saeed6088/quran-revision-player/releases/download/audio-v1/2.baqarah-ayub.mp3",data:"data/2.%20baqarah-ayub.json"}
 };
 async function loadSurahAudio(surahNumber){
  const config=surahAudioConfig[surahNumber];
  if(!config)throw new Error("اس سورت کی آڈیو ابھی دستیاب نہیں۔");
  if(activeAudioSurah===surahNumber)return;
  let nextTimings=fatihaAyahTimings;
- if(surahNumber===2){
-  const response=await fetch(config.data);
-  if(!response.ok)throw new Error("سورۃ البقرہ کا ٹائمنگ ڈیٹا لوڈ نہیں ہو سکا۔");
-  const data=await response.json();
-  const earliestWords=new Map();
-  for(const segment of data.segments||[]){
-   for(const word of segment.words||[]){
-    if(word.surah!==2||word.ayah<1||!Number.isFinite(word.position)||!Number.isFinite(word.start)||!Number.isFinite(word.end))continue;
-    const key=word.ayah+":"+word.position,previous=earliestWords.get(key);
-    if(!previous||word.start<previous.start)earliestWords.set(key,{ayah:word.ayah,start:word.start,end:word.end});
-   }
-  }
-  const grouped={};
-  for(const word of earliestWords.values()){
-   const current=grouped[word.ayah];
-   if(!current)grouped[word.ayah]={start:word.start,end:word.end};
-   else{current.start=Math.min(current.start,word.start);current.end=Math.max(current.end,word.end)}
-  }
-  if(Object.keys(grouped).length!==286||Array.from({length:286},(_,i)=>i+1).some(n=>!grouped[n]))throw new Error("سورۃ البقرہ کے تمام 286 آیات کے اوقات مکمل نہیں ملے۔");
-  nextTimings=grouped;
- }
  const previousSource=audio.currentSrc||audio.src;
  audio.src=config.audio;
  audio.load();
@@ -229,14 +207,13 @@ surahSelect.addEventListener("change",async()=>{
  const requested=Number(surahSelect.value);
  if(!surahAudioConfig[requested]){
   surahSelect.value=String(activeAudioSurah);
-  showSelectionNotice("اس سورت کی آڈیو ابھی شامل نہیں؛ فی الحال سورۃ الفاتحہ اور سورۃ البقرہ دستیاب ہیں۔");
+  showSelectionNotice("اس سورت کی آڈیو ابھی شامل نہیں؛ فی الحال صرف سورۃ الفاتحہ کی آڈیو دستیاب ہے۔");
   return;
  }
  try{
   if(requested!==activeAudioSurah)await loadSurahAudio(requested);
   showSurahPage(requested);
   selectionNotice.hidden=true;
-  if(requested===2)document.getElementById("audioNote").textContent="سورۃ البقرہ کی چار آیات پر تلاوت، ٹچ اور تکرار دستیاب ہے۔";
  }catch(error){
   surahSelect.value=String(activeAudioSurah);
   showSelectionNotice(error.message);
