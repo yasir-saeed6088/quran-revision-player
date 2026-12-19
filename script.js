@@ -69,6 +69,19 @@ function applyLanguage(nextLanguage){
 const pagesViewport=document.getElementById("pagesViewport");
 const pagesTrack=document.getElementById("pagesTrack");
 const pageItems=[...pagesTrack.querySelectorAll(":scope > .mushaf-page")];
+const surahSelect=document.getElementById("surahSelect");
+function getPageSurah(page,index){
+ const explicit=Number(page.dataset.surah||page.querySelector("[data-surah]")?.dataset.surah||0);
+ if(explicit>=1&&explicit<=114)return explicit;
+ const label=page.querySelector(".mushaf[aria-label]")?.getAttribute("aria-label")||"";
+ if(/Al-Fatihah/i.test(label))return 1;
+ if(/Al-Baqarah/i.test(label))return 2;
+ return 0;
+}
+function syncSurahSelectWithPage(){
+ const surah=getPageSurah(pageItems[currentPageIndex],currentPageIndex);
+ if(surah&&surahSelect.querySelector('option[value="'+surah+'"]'))surahSelect.value=String(surah);
+}
 let currentPageIndex=(()=>{try{const saved=Number(localStorage.getItem("fingerQuranCurrentPage"));return Number.isInteger(saved)&&saved>=0&&saved<pageItems.length?saved:0}catch(error){return 0}})(),pageSwipeStartX=null,pageSwipeStartY=null;
 function renderMushafPage(){
  const total=pageItems.length;
@@ -78,15 +91,16 @@ function renderMushafPage(){
  pagesTrack.style.transform="translateX(-"+offset+"%)";
  document.getElementById("pagePrev").disabled=currentPageIndex===0;
  document.getElementById("pageNext").disabled=currentPageIndex===total-1;
+ syncSurahSelectWithPage();
 }
 function showSurahPage(surahNumber){
- const targetIndex=surahNumber===1?1:surahNumber===2?2:-1;
+ const targetIndex=pageItems.findIndex((page,index)=>getPageSurah(page,index)===surahNumber);
  if(targetIndex<0)return;
  if(currentPageIndex!==targetIndex){
   currentPageIndex=targetIndex;
   try{localStorage.setItem("fingerQuranCurrentPage",String(currentPageIndex))}catch(error){}
   renderMushafPage();
- }
+ }else syncSurahSelectWithPage();
 }
 function turnMushafPage(step){const next=Math.max(0,Math.min(pageItems.length-1,currentPageIndex+step));if(next===currentPageIndex)return;currentPageIndex=next;try{localStorage.setItem("fingerQuranCurrentPage",String(currentPageIndex))}catch(error){}renderMushafPage()}
 document.getElementById("pageNext").addEventListener("click",()=>turnMushafPage(1));
@@ -193,7 +207,7 @@ dockSurface.addEventListener("touchstart",e=>{if(e.touches.length===1)dockSwipeS
 dockSurface.addEventListener("touchend",e=>{if(dockSwipeStartY===null)return;const delta=dockSwipeStartY-e.changedTouches[0].clientY;if(delta>35)toggleControls(true);dockSwipeStartY=null},{passive:true});
 controlsPanel.addEventListener("touchstart",e=>{if(e.touches.length===1)panelSwipeStartY=e.touches[0].clientY},{passive:true});
 controlsPanel.addEventListener("touchend",e=>{if(panelSwipeStartY===null)return;const delta=e.changedTouches[0].clientY-panelSwipeStartY;if(delta>45)toggleControls(false);panelSwipeStartY=null},{passive:true});
-const surahSelect=document.getElementById("surahSelect"),juzSelect=document.getElementById("juzSelect"),selectionNotice=document.getElementById("selectionNotice");
+const juzSelect=document.getElementById("juzSelect"),selectionNotice=document.getElementById("selectionNotice");
 function showSelectionNotice(message){selectionNotice.textContent=message;selectionNotice.hidden=false}
 surahSelect.addEventListener("change",async()=>{
  const selectedSurah=Number(surahSelect.value);
