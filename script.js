@@ -40,6 +40,41 @@ function updateRepeatRangeSummary(){
  const endName=names.find(x=>Number(x.value)===es)?.textContent||String(es);
  document.getElementById("repeatRangeSummary").textContent=(language==="ur"?"منتخب حصہ: ":"Selected range: ")+startName+"، "+(language==="ur"?"آیت ":"Ayah ")+sa+" — "+endName+"، "+(language==="ur"?"آیت ":"Ayah ")+ea;
 }
+function toEnglishDigits(value){
+ return String(value).replace(/[۰-۹٠-٩]/g,d=>{
+  const urdu="۰۱۲۳۴۵۶۷۸۹",arabic="٠١٢٣٤٥٦٧٨٩";
+  const index=urdu.indexOf(d);
+  return String(index>=0?index:arabic.indexOf(d));
+ });
+}
+function updateMushafHeaderLanguage(){
+ document.querySelectorAll(".mushaf .mushaf-meta").forEach(meta=>{
+  const article=meta.closest(".mushaf");
+  const surah=meta.querySelector(".surah-name");
+  const page=meta.querySelector(".page-number");
+  const juz=meta.querySelector(".juz-number");
+  if(!article||!surah||!page||!juz)return;
+  [surah,page,juz].forEach(el=>{
+   if(!el.dataset.urduText)el.dataset.urduText=el.textContent.trim();
+  });
+  if(language==="en"){
+   const label=article.getAttribute("aria-label")||"";
+   let surahNumber=Number(article.dataset.surah||0);
+   if(!surahNumber){
+    const match=label.match(/Al-Fatihah/i)?1:label.match(/Al-Baqarah/i)?2:0;
+    surahNumber=match;
+   }
+   if(surahNumber>=1&&surahNumber<=114)surah.textContent="Surah "+englishSurahNames[surahNumber-1];
+   page.textContent=toEnglishDigits(page.dataset.urduText);
+   const juzMatch=toEnglishDigits(juz.dataset.urduText).match(/\d+/);
+   if(juzMatch)juz.textContent="Juz "+juzMatch[0];
+  }else{
+   surah.textContent=surah.dataset.urduText;
+   page.textContent=page.dataset.urduText;
+   juz.textContent=juz.dataset.urduText;
+  }
+ });
+}
 function updateSelectOptionLanguage(){
  const surah=document.getElementById("surahSelect");
  [...surah.options].forEach((option,index)=>{const n=Number(option.value);option.textContent=language==="en"?n+". "+englishSurahNames[n-1]:option.dataset.urduText});
@@ -61,6 +96,7 @@ function applyLanguage(nextLanguage){
   if(translations[language][key]!==undefined) el.textContent=translations[language][key];
  });
  updateSelectOptionLanguage();
+ updateMushafHeaderLanguage();
  document.getElementById("langToggle").textContent=language==="ur"?"English":"اردو";
  if(typeof updateAudioLanguage==="function")updateAudioLanguage();
 }
