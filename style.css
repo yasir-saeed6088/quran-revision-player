@@ -585,3 +585,13 @@ html[data-language="en"] article.mushaf[aria-label="Surah Al-Baqarah page 2"] .m
  direction:ltr!important;
  unicode-bidi:isolate!important;
 }
+
+
+/* Page 4: retain horizontal inner-frame gaps while restoring vertical line positions */
+article.mushaf[aria-label="Surah Al-Baqarah page 2"] .blank-page-lines{
+  top:43px!important;
+  right:20px!important;
+  bottom:10px!important;
+  left:20px!important;
+  grid-template-rows:repeat(15,minmax(0,1fr))!important;
+}
