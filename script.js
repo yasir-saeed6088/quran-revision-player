@@ -47,31 +47,38 @@ function toEnglishDigits(value){
   return String(index>=0?index:arabic.indexOf(d));
  });
 }
+function getMushafPageNumber(article){
+ const label=article?.getAttribute("aria-label")||"";
+ if(/Al-Fatihah/i.test(label))return 2;
+ const match=label.match(/Surah Al-Baqarah page (\d+)/i);
+ return match?Number(match[1])+2:0;
+}
+function getJuzForPage(pageNumber){
+ if(pageNumber>=2&&pageNumber<=22)return 1;
+ if(pageNumber>=23&&pageNumber<=42)return 2;
+ if(pageNumber>=43&&pageNumber<=50)return 3;
+ return 0;
+}
+function toUrduDigits(value){
+ return String(value).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[Number(d)]);
+}
 function updateMushafHeaderLanguage(){
  document.querySelectorAll(".mushaf .mushaf-meta").forEach(meta=>{
-  const article=meta.closest(".mushaf");
-  const surah=meta.querySelector(".surah-name");
-  const page=meta.querySelector(".page-number,.page-no-text");
-  const juz=meta.querySelector(".juz-number");
+  const article=meta.closest(".mushaf"),surah=meta.querySelector(".surah-name"),page=meta.querySelector(".page-number,.page-no-text"),juz=meta.querySelector(".juz-number");
   if(!article||!surah||!page||!juz)return;
-  [surah,page,juz].forEach(el=>{
-   if(!el.dataset.urduText)el.dataset.urduText=el.textContent.trim();
-  });
+  [surah,page,juz].forEach(el=>{if(!el.dataset.urduText)el.dataset.urduText=el.textContent.trim()});
+  const label=article.getAttribute("aria-label")||"";
+  let surahNumber=Number(article.dataset.surah||0);
+  if(!surahNumber)surahNumber=/Al-Fatihah/i.test(label)?1:/Al-Baqarah/i.test(label)?2:0;
+  const juzNumber=getJuzForPage(getMushafPageNumber(article));
   if(language==="en"){
-   const label=article.getAttribute("aria-label")||"";
-   let surahNumber=Number(article.dataset.surah||0);
-   if(!surahNumber){
-    const match=label.match(/Al-Fatihah/i)?1:label.match(/Al-Baqarah/i)?2:0;
-    surahNumber=match;
-   }
    if(surahNumber>=1&&surahNumber<=114)surah.textContent="Surah "+englishSurahNames[surahNumber-1];
    page.textContent=toEnglishDigits(page.dataset.urduText);
-   const juzMatch=toEnglishDigits(juz.dataset.urduText).match(/\d+/);
-   if(juzMatch)juz.textContent="Juz "+juzMatch[0];
+   if(juzNumber)juz.textContent="Juz "+juzNumber;
   }else{
    surah.textContent=surah.dataset.urduText;
    page.textContent=page.dataset.urduText;
-   juz.textContent=juz.dataset.urduText;
+   if(juzNumber)juz.textContent="پارہ "+toUrduDigits(juzNumber);
   }
  });
 }
@@ -121,6 +128,12 @@ function syncSurahSelectWithPage(){
  const surah=getPageSurah(pageItems[currentPageIndex],currentPageIndex);
  if(surah&&surahSelect.querySelector('option[value="'+surah+'"]'))surahSelect.value=String(surah);
 }
+function syncJuzSelectWithPage(){
+ const article=pageItems[currentPageIndex]?.querySelector(".mushaf[aria-label]");
+ const juzNumber=getJuzForPage(getMushafPageNumber(article));
+ const select=document.getElementById("juzSelect");
+ if(juzNumber&&select?.querySelector('option[value="'+juzNumber+'"]'))select.value=String(juzNumber);
+}
 let currentPageIndex=(()=>{try{const saved=Number(localStorage.getItem("fingerQuranCurrentPage"));return Number.isInteger(saved)&&saved>=0&&saved<pageItems.length?saved:0}catch(error){return 0}})(),pageSwipeStartX=null,pageSwipeStartY=null;
 function renderMushafPage(){
  const total=pageItems.length;
@@ -131,6 +144,7 @@ function renderMushafPage(){
  document.getElementById("pagePrev").disabled=currentPageIndex===0;
  document.getElementById("pageNext").disabled=currentPageIndex===total-1;
  syncSurahSelectWithPage();
+ syncJuzSelectWithPage();
 }
 function showSurahPage(surahNumber){
  const targetIndex=pageItems.findIndex((page,index)=>getPageSurah(page,index)===surahNumber);
@@ -346,7 +360,19 @@ surahSelect.addEventListener("change",async()=>{
  try{await loadSurahAudio(selectedSurah);showSurahPage(selectedSurah);selectionNotice.hidden=true;document.getElementById("audioNote").textContent=selectedSurah===2?"سورۃ البقرہ کی تلاوت تیار ہے۔":translations[language].audioNote}
  catch(error){surahSelect.value=String(activeAudioSurah);showSelectionNotice(error.message)}
 });
-juzSelect.addEventListener("change",()=>{if(juzSelect.value==="1"){selectionNotice.hidden=true;return}showSelectionNotice("پارہ منتخب ہوگیا؛ اس نمونے میں فی الحال صرف پارہ ۱ کا صفحہ موجود ہے۔ باقی پاروں کے صفحات ابھی شامل نہیں۔")});
+juzSelect.addEventListener("change",()=>{
+ const firstPageByJuz={"1":1,"2":22,"3":42};
+ const targetIndex=firstPageByJuz[juzSelect.value];
+ if(targetIndex===undefined){
+  syncJuzSelectWithPage();
+  showSelectionNotice(language==="ur"?"اس وقت صفحات صرف پارہ ۱، ۲ اور ۳ کے لیے دستیاب ہیں۔":"Pages are currently available only for Juz 1, 2 and 3.");
+  return;
+ }
+ currentPageIndex=targetIndex;
+ try{localStorage.setItem("fingerQuranCurrentPage",String(currentPageIndex))}catch(error){}
+ selectionNotice.hidden=true;
+ renderMushafPage();
+});
 document.getElementById("reciterSelect").addEventListener("change",e=>{
  if(e.target.value!=="ayub"){e.target.value="ayub";document.getElementById("audioNote").textContent="اس قاری کی آڈیو ابھی شامل نہیں؛ فی الحال قاری ایوب برماوی دستیاب ہیں۔"}
 });
