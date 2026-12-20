@@ -244,3 +244,11 @@ article.mushaf[aria-label="Surah Al-Baqarah page 1"] .mushaf-meta>span.page-numb
 article.mushaf[aria-label="Surah Al-Baqarah page 2"] .blank-page-lines{display:block!important;width:100%!important;margin:0!important;padding:0!important;direction:rtl!important}
 article.mushaf[aria-label="Surah Al-Baqarah page 2"] .blank-page-lines .blank-line{display:block!important;width:100%!important;height:37.35px!important;min-height:37.35px!important;box-sizing:border-box!important;padding:3px 2px!important;border-bottom:1px solid #c9b78375!important;line-height:31.35px!important}
 article.mushaf[aria-label="Surah Al-Baqarah page 2"] .blank-page-lines .blank-line:last-child{border-bottom:0!important}
+
+/* Page 4: fit all 15 writing rows inside the page, excluding the header */
+article.mushaf[aria-label="Surah Al-Baqarah page 2"]{display:flex!important;flex-direction:column!important;box-sizing:border-box!important}
+article.mushaf[aria-label="Surah Al-Baqarah page 2"]>.mushaf-meta{flex:0 0 24px!important;min-height:24px!important}
+article.mushaf[aria-label="Surah Al-Baqarah page 2"]>.baqarah-content{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;min-height:0!important;width:100%!important;margin:0!important;padding:0!important}
+article.mushaf[aria-label="Surah Al-Baqarah page 2"] .blank-page-lines{display:grid!important;grid-template-rows:repeat(15,minmax(0,1fr))!important;flex:1 1 auto!important;min-height:0!important;height:100%!important;margin:0!important;padding:0!important;gap:0!important}
+article.mushaf[aria-label="Surah Al-Baqarah page 2"] .blank-page-lines .blank-line{display:block!important;width:100%!important;height:auto!important;min-height:0!important;box-sizing:border-box!important;padding:2px 2px!important;line-height:1!important;border-bottom:1px solid #c9b78375!important}
+article.mushaf[aria-label="Surah Al-Baqarah page 2"] .blank-page-lines .blank-line:last-child{border-bottom:0!important}
