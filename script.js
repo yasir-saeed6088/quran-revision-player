@@ -51,7 +51,7 @@ function updateMushafHeaderLanguage(){
  document.querySelectorAll(".mushaf .mushaf-meta").forEach(meta=>{
   const article=meta.closest(".mushaf");
   const surah=meta.querySelector(".surah-name");
-  const page=meta.querySelector(".page-number");
+  const page=meta.querySelector(".page-number,.page-no-text");
   const juz=meta.querySelector(".juz-number");
   if(!article||!surah||!page||!juz)return;
   [surah,page,juz].forEach(el=>{
