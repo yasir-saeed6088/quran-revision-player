@@ -447,3 +447,9 @@ article.mushaf[aria-label="Surah Al-Baqarah page 2"] .blank-page-lines>.blank-li
 article.mushaf[aria-label="Surah Al-Baqarah page 2"] .blank-page-lines>.blank-line:last-child{
   border-bottom:0!important;
 }
+
+
+/* Page 4 final row: keep the bottom boundary visible so all 15 row spaces read equally */
+article.mushaf[aria-label="Surah Al-Baqarah page 2"] .blank-page-lines>.blank-line:last-child{
+  border-bottom:1px solid #c9b78375!important;
+}
