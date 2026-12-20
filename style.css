@@ -252,3 +252,49 @@ article.mushaf[aria-label="Surah Al-Baqarah page 2"]>.baqarah-content{display:fl
 article.mushaf[aria-label="Surah Al-Baqarah page 2"] .blank-page-lines{display:grid!important;grid-template-rows:repeat(15,minmax(0,1fr))!important;flex:1 1 auto!important;min-height:0!important;height:100%!important;margin:0!important;padding:0!important;gap:0!important}
 article.mushaf[aria-label="Surah Al-Baqarah page 2"] .blank-page-lines .blank-line{display:block!important;width:100%!important;height:auto!important;min-height:0!important;box-sizing:border-box!important;padding:2px 2px!important;line-height:1!important;border-bottom:1px solid #c9b78375!important}
 article.mushaf[aria-label="Surah Al-Baqarah page 2"] .blank-page-lines .blank-line:last-child{border-bottom:0!important}
+
+/* Page 4: distribute the full writing area into 15 equal visible rows */
+article.mushaf[aria-label="Surah Al-Baqarah page 2"]{
+  display:flex!important;
+  flex-direction:column!important;
+  box-sizing:border-box!important;
+}
+article.mushaf[aria-label="Surah Al-Baqarah page 2"]>.mushaf-meta{
+  flex:0 0 24px!important;
+  min-height:24px!important;
+}
+article.mushaf[aria-label="Surah Al-Baqarah page 2"]>.baqarah-content{
+  display:flex!important;
+  flex:1 1 0!important;
+  flex-direction:column!important;
+  min-height:0!important;
+  height:auto!important;
+  width:100%!important;
+  margin:0!important;
+  padding:0!important;
+}
+article.mushaf[aria-label="Surah Al-Baqarah page 2"] .blank-page-lines{
+  display:grid!important;
+  grid-template-rows:repeat(15,minmax(0,1fr))!important;
+  flex:1 1 0!important;
+  min-height:0!important;
+  height:auto!important;
+  width:100%!important;
+  margin:0!important;
+  padding:0!important;
+  gap:0!important;
+  align-content:stretch!important;
+}
+article.mushaf[aria-label="Surah Al-Baqarah page 2"] .blank-page-lines>.blank-line{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0 2px!important;
+  box-sizing:border-box!important;
+  border-bottom:1px solid #c9b78375!important;
+}
+article.mushaf[aria-label="Surah Al-Baqarah page 2"] .blank-page-lines>.blank-line:last-child{
+  border-bottom:1px solid #c9b78375!important;
+}
