@@ -471,3 +471,36 @@ article.mushaf[aria-label="Surah Al-Baqarah page 2"]>.mushaf-meta{
   padding:0 5px 4px!important;
   border-bottom:1px solid #c9b783!important;
 }
+
+
+/* Page 4: 15 equal blank cells separated by exactly 14 lines */
+article.mushaf[aria-label="Surah Al-Baqarah page 2"] .blank-page-lines{
+  position:absolute!important;
+  top:43px!important;
+  right:15px!important;
+  bottom:24px!important;
+  left:15px!important;
+  display:grid!important;
+  grid-template-rows:repeat(15,minmax(0,1fr))!important;
+  grid-auto-rows:0!important;
+  width:auto!important;
+  height:auto!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  gap:0!important;
+  overflow:hidden!important;
+}
+article.mushaf[aria-label="Surah Al-Baqarah page 2"] .blank-page-lines>.blank-line{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+  border:0!important;
+}
+article.mushaf[aria-label="Surah Al-Baqarah page 2"] .blank-page-lines>.blank-line:not(:last-child){
+  border-bottom:1px solid #c9b78375!important;
+}
