@@ -576,3 +576,12 @@ html[data-language="en"] .mushaf-meta .page-number{
  font-family:"DM Sans",sans-serif!important;
  font-size:12px!important;
 }
+
+
+/* Ensure English page numerals override the page-specific Urdu font rules */
+html[data-language="en"] article.mushaf[aria-label="Surah Al-Baqarah page 1"] .mushaf-meta>span.page-number,
+html[data-language="en"] article.mushaf[aria-label="Surah Al-Baqarah page 2"] .mushaf-meta>span.page-number{
+ font-family:"DM Sans",sans-serif!important;
+ direction:ltr!important;
+ unicode-bidi:isolate!important;
+}
