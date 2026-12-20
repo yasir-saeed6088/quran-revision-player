@@ -587,6 +587,11 @@ html[data-language="en"] article.mushaf[aria-label="Surah Al-Baqarah page 2"] .m
 }
 
 
+/* Page 4: hide all writing dividers while preserving the heading underline */
+article.mushaf[aria-label="Surah Al-Baqarah page 2"] .blank-page-lines{
+  display:none!important;
+}
+
 /* Page 4: divide the space between the inner frame borders into 15 equal cells */
 article.mushaf[aria-label="Surah Al-Baqarah page 2"] .blank-page-lines{
   top:10px!important;
