@@ -377,3 +377,19 @@ article.mushaf[aria-label="Surah Al-Baqarah page 2"] .blank-page-lines>.blank-li
   box-sizing:border-box!important;
   border-bottom:1px solid #c9b78375!important;
 }
+
+
+/* Page 4: exactly 15 equal writing cells below the header; 14 inner dividers */
+article.mushaf[aria-label="Surah Al-Baqarah page 2"] .blank-page-lines{
+  display:grid!important;
+  grid-template-rows:repeat(15,minmax(0,1fr))!important;
+  grid-auto-rows:0!important;
+  gap:0!important;
+  align-content:stretch!important;
+}
+article.mushaf[aria-label="Surah Al-Baqarah page 2"] .blank-page-lines>.blank-line{
+  border-bottom:1px solid #c9b78375!important;
+}
+article.mushaf[aria-label="Surah Al-Baqarah page 2"] .blank-page-lines>.blank-line:last-child{
+  border-bottom:0!important;
+}
