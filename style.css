@@ -558,3 +558,21 @@ article.mushaf[aria-label="Surah Al-Baqarah page 2"] .blank-page-lines{
   left:20px!important;
   grid-template-rows:repeat(15,minmax(0,1fr))!important;
 }
+
+
+/* English language: translate only Mushaf header labels; keep Quran text Arabic and preserve RTL header positions */
+html[data-language="en"] .mushaf-meta{
+ direction:rtl!important;
+ font-family:"DM Sans",sans-serif!important;
+}
+html[data-language="en"] .mushaf-meta .surah-name,
+html[data-language="en"] .mushaf-meta .juz-number{
+ font-family:"DM Sans",sans-serif!important;
+ font-size:11px!important;
+}
+html[data-language="en"] .mushaf-meta .page-number{
+ direction:ltr!important;
+ unicode-bidi:isolate!important;
+ font-family:"DM Sans",sans-serif!important;
+ font-size:12px!important;
+}
