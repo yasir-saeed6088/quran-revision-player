@@ -141,6 +141,7 @@ function renderMushafPage(){
  pageItems.forEach(item=>{item.style.flex="0 0 "+(100/total)+"%";item.style.width=(100/total)+"%"});
  const offset=((total-currentPageIndex-1)/total)*100;
  pagesTrack.style.transform="translateX(-"+offset+"%)";
+ updateMushafHeaderLanguage();
  document.getElementById("pagePrev").disabled=currentPageIndex===0;
  document.getElementById("pageNext").disabled=currentPageIndex===total-1;
  syncSurahSelectWithPage();
