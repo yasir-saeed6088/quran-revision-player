@@ -538,3 +538,13 @@ article.mushaf[aria-label="Surah Al-Baqarah page 2"] .blank-page-lines>.blank-li
   border:0!important;
   border-bottom:1px solid #c9b78375!important;
 }
+
+
+/* Page 4 trial: align the 15 equal cells to the inner frame, not the outer page edge */
+article.mushaf[aria-label="Surah Al-Baqarah page 2"] .blank-page-lines{
+  top:43px!important;
+  right:10px!important;
+  bottom:10px!important;
+  left:10px!important;
+  grid-template-rows:repeat(15,minmax(0,1fr))!important;
+}
