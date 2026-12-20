@@ -393,3 +393,57 @@ article.mushaf[aria-label="Surah Al-Baqarah page 2"] .blank-page-lines>.blank-li
 article.mushaf[aria-label="Surah Al-Baqarah page 2"] .blank-page-lines>.blank-line:last-child{
   border-bottom:0!important;
 }
+
+
+/* Final Page 4 alignment: use the exact natural header position of pages 2 and 3,
+   then divide only the remaining page body into 15 equal rows. */
+article.mushaf[aria-label="Surah Al-Baqarah page 2"]{
+  display:block!important;
+  position:relative!important;
+  padding:19px 15px 24px!important;
+}
+article.mushaf[aria-label="Surah Al-Baqarah page 2"]>.mushaf-meta{
+  display:grid!important;
+  position:relative!important;
+  grid-template-columns:1fr auto 1fr!important;
+  min-height:24px!important;
+  height:auto!important;
+  padding:0 5px 4px!important;
+  border-bottom:1px solid #c9b783!important;
+}
+article.mushaf[aria-label="Surah Al-Baqarah page 2"]>.baqarah-content{
+  display:contents!important;
+}
+article.mushaf[aria-label="Surah Al-Baqarah page 2"] .blank-page-lines{
+  position:absolute!important;
+  top:48px!important;
+  right:15px!important;
+  bottom:24px!important;
+  left:15px!important;
+  display:grid!important;
+  grid-template-rows:repeat(15,minmax(0,1fr))!important;
+  grid-auto-rows:0!important;
+  width:auto!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:0!important;
+  gap:0!important;
+  align-content:stretch!important;
+  overflow:hidden!important;
+}
+article.mushaf[aria-label="Surah Al-Baqarah page 2"] .blank-page-lines>.blank-line{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:0 2px!important;
+  box-sizing:border-box!important;
+  border-bottom:1px solid #c9b78375!important;
+}
+article.mushaf[aria-label="Surah Al-Baqarah page 2"] .blank-page-lines>.blank-line:last-child{
+  border-bottom:0!important;
+}
