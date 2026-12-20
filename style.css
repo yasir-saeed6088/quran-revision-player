@@ -548,3 +548,13 @@ article.mushaf[aria-label="Surah Al-Baqarah page 2"] .blank-page-lines{
   left:10px!important;
   grid-template-rows:repeat(15,minmax(0,1fr))!important;
 }
+
+
+/* Page 4: keep equal inset from the heading rule and all four inner-frame sides */
+article.mushaf[aria-label="Surah Al-Baqarah page 2"] .blank-page-lines{
+  top:53px!important;
+  right:20px!important;
+  bottom:20px!important;
+  left:20px!important;
+  grid-template-rows:repeat(15,minmax(0,1fr))!important;
+}
