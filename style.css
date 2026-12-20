@@ -298,3 +298,35 @@ article.mushaf[aria-label="Surah Al-Baqarah page 2"] .blank-page-lines>.blank-li
 article.mushaf[aria-label="Surah Al-Baqarah page 2"] .blank-page-lines>.blank-line:last-child{
   border-bottom:1px solid #c9b78375!important;
 }
+
+/* Page 4: force all fifteen rows to identical fixed grid tracks */
+article.mushaf[aria-label="Surah Al-Baqarah page 2"]>.baqarah-content{
+  flex:1 1 0!important;
+  height:0!important;
+  min-height:0!important;
+  max-height:none!important;
+}
+article.mushaf[aria-label="Surah Al-Baqarah page 2"] .blank-page-lines{
+  display:grid!important;
+  grid-template-rows:repeat(15, minmax(0, 1fr))!important;
+  grid-auto-rows:minmax(0, 1fr)!important;
+  align-items:stretch!important;
+  align-content:stretch!important;
+  flex:1 1 auto!important;
+  height:100%!important;
+  min-height:0!important;
+  max-height:100%!important;
+  overflow:hidden!important;
+}
+article.mushaf[aria-label="Surah Al-Baqarah page 2"] .blank-page-lines>.blank-line,
+article.mushaf[aria-label="Surah Al-Baqarah page 2"] .blank-page-lines>.blank-line:last-child{
+  align-self:stretch!important;
+  justify-self:stretch!important;
+  height:100%!important;
+  min-height:0!important;
+  max-height:100%!important;
+  box-sizing:border-box!important;
+  margin:0!important;
+  padding:0 2px!important;
+  border-bottom:1px solid #c9b78375!important;
+}
