@@ -49,7 +49,13 @@ function toEnglishDigits(value){
  });
 }
 function getMushafPageNumber(article){
- const label=article?.getAttribute("aria-label")||"";
+ if(!article)return 0;
+ const pageText=article.querySelector(".page-number,.page-no-text")?.textContent.trim();
+ if(pageText){
+  const pageNumber=Number(toEnglishDigits(pageText));
+  if(Number.isInteger(pageNumber)&&pageNumber>0)return pageNumber;
+ }
+ const label=article.getAttribute("aria-label")||"";
  if(/Al-Fatihah/i.test(label))return 2;
  const match=label.match(/Surah Al-Baqarah page (\d+)/i);
  return match?Number(match[1])+2:0;
@@ -363,9 +369,9 @@ surahSelect.addEventListener("change",async()=>{
  catch(error){surahSelect.value=String(activeAudioSurah);showSelectionNotice(error.message)}
 });
 juzSelect.addEventListener("change",()=>{
- const firstPageByJuz={"1":1,"2":22,"3":42};
- const targetIndex=firstPageByJuz[juzSelect.value];
- if(targetIndex===undefined){
+ const firstPageNumberByJuz={"1":2,"2":23,"3":43};
+ const targetIndex=pageItems.findIndex(page=>getMushafPageNumber(page.querySelector(".mushaf[aria-label]"))===firstPageNumberByJuz[juzSelect.value]);
+ if(targetIndex<0){
   syncJuzSelectWithPage();
   showSelectionNotice(language==="ur"?"اس وقت صفحات صرف پارہ ۱، ۲ اور ۳ کے لیے دستیاب ہیں۔":"Pages are currently available only for Juz 1, 2 and 3.");
   return;
