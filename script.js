@@ -310,7 +310,10 @@ const urduJuzNames=["الٓمٓ",
  "وَاعْلَمُوا",
  "يَعْتَذِرُونَ",
  "وَمَا مِنْ دَابَّةٍ",
- "وَمَا أُبَرِّئُ"];
+ "وَمَا أُبَرِّئُ",
+ "رُبَمَا",
+ "سُبْحَانَ الَّذِي",
+ "قَالَ أَلَمْ"];
 const englishReciterNames=["Ayub Barmavi",
 "Mishary Alafasy",
 "Abdul Rahman Al-Sudais",
@@ -508,6 +511,14 @@ article=null){
  if(pageNumber>=103&&pageNumber<=122)return 6;
  if((pageNumber>=123&&pageNumber<=128)||(pageNumber>=139&&pageNumber<=142))return 7;
  if(pageNumber>=143&&pageNumber<=162)return 8;
+ if(pageNumber>=163&&pageNumber<=182)return 9;
+ if(pageNumber>=183&&pageNumber<=202)return 10;
+ if(pageNumber>=203&&pageNumber<=222)return 11;
+ if(pageNumber>=223&&pageNumber<=242)return 12;
+ if(pageNumber>=243&&pageNumber<=262)return 13;
+ if(pageNumber>=263&&pageNumber<=282)return 14;
+ if(pageNumber>=283&&pageNumber<=302)return 15;
+ if(pageNumber>=303&&pageNumber<=322)return 16;
  return 0;
 }
 function toUrduDigits(value){
@@ -1137,7 +1148,7 @@ selectionNotice.hidden=false}
 surahSelect.addEventListener("change",
 async()=>{
  const selectedSurah=Number(surahSelect.value);
- if(selectedSurah>=3&&selectedSurah<=15){
+ if(selectedSurah>=3&&selectedSurah<=20){
   showSurahPage(selectedSurah);
   selectionNotice.hidden=true;
   document.getElementById("audioNote").textContent=language==="ur"?"منتخب سورت کا صفحہ کھول دیا گیا؛ اس سورت کی آڈیو ابھی دستیاب نہیں۔":"The selected Surah page is open; audio is not available yet.";
@@ -1172,7 +1183,10 @@ juzSelect.addEventListener("change",
  "10":183,
  "11":203,
  "12":223,
- "13":243};
+ "13":243,
+ "14":263,
+ "15":283,
+ "16":303};
  const targetIndex=pageItems.findIndex(page=>getMushafPageNumber(page.querySelector(".mushaf[aria-label]"))===firstPageNumberByJuz[juzSelect.value]);
  if(targetIndex<0){
   syncJuzSelectWithPage();
