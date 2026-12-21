@@ -493,7 +493,8 @@ article=null){
  if(Number.isInteger(explicitJuz)&&explicitJuz>=1&&explicitJuz<=30)return explicitJuz;
  if(pageNumber>=2&&pageNumber<=22)return 1;
  if(pageNumber>=23&&pageNumber<=42)return 2;
- if(pageNumber>=43&&pageNumber<=50)return 3;
+ if(pageNumber>=43&&pageNumber<=62)return 3;
+ if(pageNumber>=63&&pageNumber<=82)return 4;
  return 0;
 }
 function toUrduDigits(value){
