@@ -1165,7 +1165,10 @@ juzSelect.addEventListener("change",
 "5":83,
 "6":103,
 "7":123,
-"8":143};
+"8":143,
+ "9":163,
+ "10":183,
+ "11":203};
  const targetIndex=pageItems.findIndex(page=>getMushafPageNumber(page.querySelector(".mushaf[aria-label]"))===firstPageNumberByJuz[juzSelect.value]);
  if(targetIndex<0){
   syncJuzSelectWithPage();
