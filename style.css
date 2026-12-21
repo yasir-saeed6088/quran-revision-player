@@ -2362,11 +2362,24 @@ article.mushaf.blank-writing-page[data-page-number="4"]>.mushaf-meta {
  z-index:2!important
 }
 
-/* Multiple Surahs beginning on one Mushaf page: keep names inside the header cell */
-.mushaf-meta .surah-name[data-surah-numbers*=","]{
+/* Keep every blank-page header rule at one fixed height and baseline */
+article.mushaf.blank-writing-page>.mushaf-meta{
+ height:24px;
+ min-height:24px;
+ max-height:24px;
+ box-sizing:border-box;
+ overflow:hidden;
+ align-items:center;
+}
+/* Multi-Surah headings stay on one line with plain slash separators */
+article.mushaf.blank-writing-page .mushaf-meta .surah-name[data-surah-numbers*=","]{
+ display:block;
  min-width:0;
- white-space:normal;
- overflow-wrap:anywhere;
- line-height:1.15;
- font-size:calc(var(--quran-font-size,19px)*.58);
+ max-width:100%;
+ white-space:nowrap;
+ overflow:hidden;
+ text-overflow:clip;
+ line-height:1;
+ font-size:calc(var(--quran-font-size,19px)*.40);
+ align-self:center;
 }
