@@ -313,7 +313,21 @@ const urduJuzNames=["الٓمٓ",
  "وَمَا أُبَرِّئُ",
  "رُبَمَا",
  "سُبْحَانَ الَّذِي",
- "قَالَ أَلَمْ"];
+ "قَالَ أَلَمْ",
+"اقْتَرَبَ",
+"قَدْ أَفْلَحَ",
+"وَقَالَ الَّذِينَ",
+"أَمَّنْ خَلَقَ",
+"اتْلُ مَا أُوحِيَ",
+"وَمَنْ يَقْنُتْ",
+"وَمَا لِيَ",
+"فَمَنْ أَظْلَمُ",
+"إِلَيْهِ يُرَدُّ",
+"حم",
+"قَالَ فَمَا خَطْبُكُمْ",
+"قَدْ سَمِعَ اللَّهُ",
+"تَبَارَكَ الَّذِي",
+"عَمَّ"];
 const englishReciterNames=["Ayub Barmavi",
 "Mishary Alafasy",
 "Abdul Rahman Al-Sudais",
@@ -519,6 +533,20 @@ article=null){
  if(pageNumber>=263&&pageNumber<=282)return 14;
  if(pageNumber>=283&&pageNumber<=302)return 15;
  if(pageNumber>=303&&pageNumber<=322)return 16;
+ if(pageNumber>=323&&pageNumber<=342)return 17;
+ if(pageNumber>=343&&pageNumber<=362)return 18;
+ if(pageNumber>=363&&pageNumber<=382)return 19;
+ if(pageNumber>=383&&pageNumber<=402)return 20;
+ if(pageNumber>=403&&pageNumber<=422)return 21;
+ if(pageNumber>=423&&pageNumber<=442)return 22;
+ if(pageNumber>=443&&pageNumber<=462)return 23;
+ if(pageNumber>=463&&pageNumber<=482)return 24;
+ if(pageNumber>=483&&pageNumber<=502)return 25;
+ if(pageNumber>=503&&pageNumber<=522)return 26;
+ if(pageNumber>=523&&pageNumber<=542)return 27;
+ if(pageNumber>=543&&pageNumber<=562)return 28;
+ if(pageNumber>=563&&pageNumber<=586)return 29;
+ if(pageNumber>=587&&pageNumber<=611)return 30;
  return 0;
 }
 function toUrduDigits(value){
@@ -536,12 +564,13 @@ juz=meta.querySelector(".juz-number");
 page,
 juz].forEach(el=>{if(!el.dataset.urduText)el.dataset.urduText=el.textContent.trim()});
   const label=article.getAttribute("aria-label")||"";
+  const surahNumbers=(surah.dataset.surahNumbers||article.dataset.surahNumbers||article.dataset.surah||"").split(",").map(Number).filter(n=>n>=1&&n<=114);
   let surahNumber=Number(article.dataset.surah||0);
   if(!surahNumber)surahNumber=/Al-Fatihah/i.test(label)?1:/Al-Baqarah/i.test(label)?2:0;
-  const juzNumber=getJuzForPage(getMushafPageNumber(article),
-article);
+  const juzNumber=getJuzForPage(getMushafPageNumber(article),article);
   if(language==="en"){
-   if(surahNumber>=1&&surahNumber<=114)surah.textContent="Surah "+englishSurahNames[surahNumber-1];
+   if(surahNumbers.length)surah.textContent=surahNumbers.map(n=>"Surah "+englishSurahNames[n-1]).join(" · ");
+   else if(surahNumber>=1&&surahNumber<=114)surah.textContent="Surah "+englishSurahNames[surahNumber-1];
    page.textContent=toEnglishDigits(page.dataset.urduText);
    if(juzNumber)juz.textContent="Juz "+juzNumber+" — "+englishJuzNames[juzNumber-1];
   }else{
@@ -594,7 +623,7 @@ const pageItems=[...pagesTrack.querySelectorAll(":scope > .mushaf-page")];
 const surahSelect=document.getElementById("surahSelect");
 function getPageSurah(page,
 index){
- const explicit=Number(page.dataset.surah||page.querySelector("[data-surah]")?.dataset.surah||0);
+ const explicit=Number(page.dataset.surah||page.querySelector(".mushaf[aria-label]")?.dataset.surah||page.querySelector("[data-surah]")?.dataset.surah||0);
  if(explicit>=1&&explicit<=114)return explicit;
  const label=page.querySelector(".mushaf[aria-label]")?.getAttribute("aria-label")||"";
  if(/Al-Fatihah/i.test(label))return 1;
@@ -602,8 +631,8 @@ index){
  return 0;
 }
 function syncSurahSelectWithPage(){
- const surah=getPageSurah(pageItems[currentPageIndex],
-currentPageIndex);
+ const article=pageItems[currentPageIndex]?.querySelector(".mushaf[aria-label]");
+ const surah=Number(article?.dataset.surah||getPageSurah(pageItems[currentPageIndex],currentPageIndex));
  if(surah&&surahSelect.querySelector('option[value="'+surah+'"]'))surahSelect.value=String(surah);
 }
 function syncJuzSelectWithPage(){
@@ -631,16 +660,19 @@ item.style.width=(100/total)+"%"});
  syncJuzSelectWithPage();
 }
 function showSurahPage(surahNumber){
- const targetIndex=pageItems.findIndex((page,
-index)=>getPageSurah(page,
-index)===surahNumber);
+ const targetIndex=pageItems.findIndex((page,index)=>{
+  const article=page.querySelector(".mushaf[aria-label]");
+  const numbers=(article?.dataset.surahNumbers||"").split(",").map(Number);
+  return numbers.includes(surahNumber)||getPageSurah(page,index)===surahNumber;
+ });
  if(targetIndex<0)return;
  if(currentPageIndex!==targetIndex){
   currentPageIndex=targetIndex;
   try{localStorage.setItem("fingerQuranCurrentPage",
 String(currentPageIndex))}catch(error){}
   renderMushafPage();
- }else syncSurahSelectWithPage();
+ }
+ surahSelect.value=String(surahNumber);
 }
 function turnMushafPage(step){const next=Math.max(0,
 Math.min(pageItems.length-1,
@@ -1148,7 +1180,7 @@ selectionNotice.hidden=false}
 surahSelect.addEventListener("change",
 async()=>{
  const selectedSurah=Number(surahSelect.value);
- if(selectedSurah>=3&&selectedSurah<=20){
+ if(selectedSurah>=3&&selectedSurah<=114){
   showSurahPage(selectedSurah);
   selectionNotice.hidden=true;
   document.getElementById("audioNote").textContent=language==="ur"?"منتخب سورت کا صفحہ کھول دیا گیا؛ اس سورت کی آڈیو ابھی دستیاب نہیں۔":"The selected Surah page is open; audio is not available yet.";
@@ -1186,7 +1218,21 @@ juzSelect.addEventListener("change",
  "13":243,
  "14":263,
  "15":283,
- "16":303};
+ "16":303,
+"17":323,
+"18":343,
+"19":363,
+"20":383,
+"21":403,
+"22":423,
+"23":443,
+"24":463,
+"25":483,
+"26":503,
+"27":523,
+"28":543,
+"29":563,
+"30":587};
  const targetIndex=pageItems.findIndex(page=>getMushafPageNumber(page.querySelector(".mushaf[aria-label]"))===firstPageNumberByJuz[juzSelect.value]);
  if(targetIndex<0){
   syncJuzSelectWithPage();
