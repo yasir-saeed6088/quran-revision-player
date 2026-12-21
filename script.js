@@ -569,7 +569,7 @@ juz].forEach(el=>{if(!el.dataset.urduText)el.dataset.urduText=el.textContent.tri
   if(!surahNumber)surahNumber=/Al-Fatihah/i.test(label)?1:/Al-Baqarah/i.test(label)?2:0;
   const juzNumber=getJuzForPage(getMushafPageNumber(article),article);
   if(language==="en"){
-   if(surahNumbers.length)surah.textContent=surahNumbers.map(n=>"Surah "+englishSurahNames[n-1]).join(" · ");
+   if(surahNumbers.length)surah.textContent=surah.dataset.enText||surahNumbers.map(n=>"Surah "+englishSurahNames[n-1]).join(" / ");
    else if(surahNumber>=1&&surahNumber<=114)surah.textContent="Surah "+englishSurahNames[surahNumber-1];
    page.textContent=toEnglishDigits(page.dataset.urduText);
    if(juzNumber)juz.textContent="Juz "+juzNumber+" — "+englishJuzNames[juzNumber-1];
