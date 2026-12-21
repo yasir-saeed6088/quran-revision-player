@@ -305,7 +305,10 @@ const urduJuzNames=["الٓمٓ",
  "وَالْمُحْصَنَاتُ",
  "لَا يُحِبُّ اللَّهُ",
  "وَإِذَا سَمِعُوا",
- "وَلَوْ أَنَّنَا"];
+ "وَلَوْ أَنَّنَا",
+ "قَالَ الْمَلَأُ",
+ "وَاعْلَمُوا",
+ "يَعْتَذِرُونَ"];
 const englishReciterNames=["Ayub Barmavi",
 "Mishary Alafasy",
 "Abdul Rahman Al-Sudais",
@@ -1132,7 +1135,7 @@ selectionNotice.hidden=false}
 surahSelect.addEventListener("change",
 async()=>{
  const selectedSurah=Number(surahSelect.value);
- if(selectedSurah>=3&&selectedSurah<=7){
+ if(selectedSurah>=3&&selectedSurah<=11){
   showSurahPage(selectedSurah);
   selectionNotice.hidden=true;
   document.getElementById("audioNote").textContent=language==="ur"?"منتخب سورت کا صفحہ کھول دیا گیا؛ اس سورت کی آڈیو ابھی دستیاب نہیں۔":"The selected Surah page is open; audio is not available yet.";
