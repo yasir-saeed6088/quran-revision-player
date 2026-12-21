@@ -1137,7 +1137,7 @@ selectionNotice.hidden=false}
 surahSelect.addEventListener("change",
 async()=>{
  const selectedSurah=Number(surahSelect.value);
- if(selectedSurah>=3&&selectedSurah<=14){
+ if(selectedSurah>=3&&selectedSurah<=15){
   showSurahPage(selectedSurah);
   selectionNotice.hidden=true;
   document.getElementById("audioNote").textContent=language==="ur"?"منتخب سورت کا صفحہ کھول دیا گیا؛ اس سورت کی آڈیو ابھی دستیاب نہیں۔":"The selected Surah page is open; audio is not available yet.";
