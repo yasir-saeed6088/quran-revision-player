@@ -565,15 +565,18 @@ function applyLanguage(nextLanguage){
 const pagesViewport=document.getElementById("pagesViewport");
 const pagesTrack=document.getElementById("pagesTrack");
 const blankPageTemplate=document.getElementById("blankMushafPageTemplate");
-const blankPageMetadata=Array.from({length:47},
+const blankPageMetadata=Array.from({length:59},
 (_,
 index)=>{
  const pageNumber=index+4;
- return {pageNumber,
-surahNumber:2,
-surahSlug:"Al-Baqarah",
-surahNameUrdu:"سُورَةُ الْبَقَرَة",
-juzNumber:pageNumber<=22?1:pageNumber<=42?2:3};
+ const isAlImran=pageNumber>=51;
+ return {
+  pageNumber,
+  surahNumber:isAlImran?3:2,
+  surahSlug:isAlImran?"Al-Imran":"Al-Baqarah",
+  surahNameUrdu:isAlImran?"سُورَةُ آلِ عِمْرَان":"سُورَةُ الْبَقَرَة",
+  juzNumber:pageNumber<=22?1:pageNumber<=42?2:3
+ };
 });
 const blankPageFragment=document.createDocumentFragment();
 blankPageMetadata.forEach(item=>{
@@ -1155,15 +1158,26 @@ selectionNotice.hidden=false}
 surahSelect.addEventListener("change",
 async()=>{
  const selectedSurah=Number(surahSelect.value);
- if(selectedSurah!==1&&selectedSurah!==2){surahSelect.value=String(activeAudioSurah);
-showSelectionNotice("فی الحال سورۃ الفاتحہ اور سورۃ البقرہ کا صفحہ دستیاب ہے۔");
-return}
- try{await loadSurahAudio(selectedSurah);
-showSurahPage(selectedSurah);
-selectionNotice.hidden=true;
-document.getElementById("audioNote").textContent=selectedSurah===2?"سورۃ البقرہ کی تلاوت تیار ہے۔":translations[language].audioNote}
- catch(error){surahSelect.value=String(activeAudioSurah);
-showSelectionNotice(error.message)}
+ if(selectedSurah===3){
+  showSurahPage(3);
+  selectionNotice.hidden=true;
+  document.getElementById("audioNote").textContent=language==="ur"?"سورۃ آلِ عمران کا صفحہ منتخب ہوگیا؛ اس سورت کی آڈیو ابھی دستیاب نہیں۔":"Surah Al-Imran page selected; audio is not available yet.";
+  return;
+ }
+ if(selectedSurah!==1&&selectedSurah!==2){
+  surahSelect.value=String(activeAudioSurah);
+  showSelectionNotice(language==="ur"?"اس سورت کے صفحات ابھی دستیاب نہیں۔":"Pages for this Surah are not available yet.");
+  return;
+ }
+ try{
+  await loadSurahAudio(selectedSurah);
+  showSurahPage(selectedSurah);
+  selectionNotice.hidden=true;
+  document.getElementById("audioNote").textContent=selectedSurah===2?"سورۃ البقرہ کی تلاوت تیار ہے۔":translations[language].audioNote;
+ }catch(error){
+  surahSelect.value=String(activeAudioSurah);
+  showSelectionNotice(error.message);
+ }
 });
 juzSelect.addEventListener("change",
 ()=>{
