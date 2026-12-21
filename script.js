@@ -564,42 +564,6 @@ function applyLanguage(nextLanguage){
 /* صفحاتِ مصحف کی سوائپ نیویگیشن */
 const pagesViewport=document.getElementById("pagesViewport");
 const pagesTrack=document.getElementById("pagesTrack");
-const blankPageTemplate=document.getElementById("blankMushafPageTemplate");
-const blankPageMetadata=Array.from({length:59},
-(_,
-index)=>{
- const pageNumber=index+4;
- const isAlImran=pageNumber>=51;
- return {
-  pageNumber,
-  surahNumber:isAlImran?3:2,
-  surahSlug:isAlImran?"Al-Imran":"Al-Baqarah",
-  surahNameUrdu:isAlImran?"سُورَةُ آلِ عِمْرَان":"سُورَةُ الْبَقَرَة",
-  juzNumber:pageNumber<=22?1:pageNumber<=42?2:3
- };
-});
-const blankPageFragment=document.createDocumentFragment();
-blankPageMetadata.forEach(item=>{
- const page=blankPageTemplate.content.firstElementChild.cloneNode(true);
- const article=page.querySelector(".mushaf");
- const surahName=page.querySelector(".surah-name");
- const pageNumber=page.querySelector(".page-no-text");
- const juzName=page.querySelector(".juz-number");
- article.dataset.pageNumber=String(item.pageNumber);
- article.dataset.surah=String(item.surahNumber);
- article.dataset.juz=String(item.juzNumber);
- article.setAttribute("aria-label",
-"Surah "+item.surahSlug+" page "+(item.pageNumber-2));
- surahName.dataset.urduText=item.surahNameUrdu;
- surahName.textContent=item.surahNameUrdu;
- pageNumber.dataset.urduText=toUrduDigits(item.pageNumber);
- pageNumber.textContent=pageNumber.dataset.urduText;
- juzName.dataset.urduText="پارہ "+toUrduDigits(item.juzNumber);
- juzName.textContent=juzName.dataset.urduText;
- blankPageFragment.appendChild(page);
-});
-pagesTrack.appendChild(blankPageFragment);
-blankPageTemplate.remove();
 const pageItems=[...pagesTrack.querySelectorAll(":scope > .mushaf-page")];
 const surahSelect=document.getElementById("surahSelect");
 function getPageSurah(page,
@@ -1183,11 +1147,12 @@ juzSelect.addEventListener("change",
 ()=>{
  const firstPageNumberByJuz={"1":2,
 "2":23,
-"3":43};
+"3":43,
+"4":63};
  const targetIndex=pageItems.findIndex(page=>getMushafPageNumber(page.querySelector(".mushaf[aria-label]"))===firstPageNumberByJuz[juzSelect.value]);
  if(targetIndex<0){
   syncJuzSelectWithPage();
-  showSelectionNotice(language==="ur"?"اس وقت صفحات صرف پارہ ۱، ۲ اور ۳ کے لیے دستیاب ہیں۔":"Pages are currently available only for Juz 1, 2 and 3.");
+  showSelectionNotice(language==="ur"?"اس وقت صفحات صرف پارہ ۱، ۲، ۳ اور ۴ کے لیے دستیاب ہیں۔":"Pages are currently available only for Juz 1, 2, 3 and 4.");
   return;
  }
  currentPageIndex=targetIndex;
