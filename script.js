@@ -300,7 +300,8 @@ const englishJuzNames=["Alif Lam Mim",
 "Amma"];
 const urduJuzNames=["الٓمٓ",
 "سَيَقُولُ",
-"تِلْكَ الرُّسُلُ"];
+"تِلْكَ الرُّسُلُ",
+"لَنْ تَنَالُوا"];
 const englishReciterNames=["Ayub Barmavi",
 "Mishary Alafasy",
 "Abdul Rahman Al-Sudais",
