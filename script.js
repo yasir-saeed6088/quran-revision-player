@@ -301,7 +301,9 @@ const englishJuzNames=["Alif Lam Mim",
 const urduJuzNames=["الٓمٓ",
 "سَيَقُولُ",
 "تِلْكَ الرُّسُلُ",
-"لَنْ تَنَالُوا"];
+"لَنْ تَنَالُوا",
+ "وَالْمُحْصَنَاتُ",
+ "لَا يُحِبُّ اللَّهُ"];
 const englishReciterNames=["Ayub Barmavi",
 "Mishary Alafasy",
 "Abdul Rahman Al-Sudais",
@@ -495,6 +497,8 @@ article=null){
  if(pageNumber>=23&&pageNumber<=42)return 2;
  if(pageNumber>=43&&pageNumber<=62)return 3;
  if(pageNumber>=63&&pageNumber<=82)return 4;
+ if(pageNumber>=83&&pageNumber<=102)return 5;
+ if(pageNumber>=103&&pageNumber<=122)return 6;
  return 0;
 }
 function toUrduDigits(value){
@@ -1124,10 +1128,10 @@ selectionNotice.hidden=false}
 surahSelect.addEventListener("change",
 async()=>{
  const selectedSurah=Number(surahSelect.value);
- if(selectedSurah===3){
-  showSurahPage(3);
+ if(selectedSurah>=3&&selectedSurah<=5){
+  showSurahPage(selectedSurah);
   selectionNotice.hidden=true;
-  document.getElementById("audioNote").textContent=language==="ur"?"سورۃ آلِ عمران کا صفحہ منتخب ہوگیا؛ اس سورت کی آڈیو ابھی دستیاب نہیں۔":"Surah Al-Imran page selected; audio is not available yet.";
+  document.getElementById("audioNote").textContent=language==="ur"?"منتخب سورت کا صفحہ کھول دیا گیا؛ اس سورت کی آڈیو ابھی دستیاب نہیں۔":"The selected Surah page is open; audio is not available yet.";
   return;
  }
  if(selectedSurah!==1&&selectedSurah!==2){
@@ -1150,11 +1154,13 @@ juzSelect.addEventListener("change",
  const firstPageNumberByJuz={"1":2,
 "2":23,
 "3":43,
-"4":63};
+"4":63,
+"5":83,
+"6":103};
  const targetIndex=pageItems.findIndex(page=>getMushafPageNumber(page.querySelector(".mushaf[aria-label]"))===firstPageNumberByJuz[juzSelect.value]);
  if(targetIndex<0){
   syncJuzSelectWithPage();
-  showSelectionNotice(language==="ur"?"اس وقت صفحات صرف پارہ ۱، ۲، ۳ اور ۴ کے لیے دستیاب ہیں۔":"Pages are currently available only for Juz 1, 2, 3 and 4.");
+  showSelectionNotice(language==="ur"?"اس وقت صفحات صرف پارہ ۱ تا ۶ کے لیے دستیاب ہیں۔":"Pages are currently available only for Juz 1 to 6.");
   return;
  }
  currentPageIndex=targetIndex;
