@@ -303,7 +303,9 @@ const urduJuzNames=["الٓمٓ",
 "تِلْكَ الرُّسُلُ",
 "لَنْ تَنَالُوا",
  "وَالْمُحْصَنَاتُ",
- "لَا يُحِبُّ اللَّهُ"];
+ "لَا يُحِبُّ اللَّهُ",
+ "وَإِذَا سَمِعُوا",
+ "وَلَوْ أَنَّنَا"];
 const englishReciterNames=["Ayub Barmavi",
 "Mishary Alafasy",
 "Abdul Rahman Al-Sudais",
@@ -499,6 +501,8 @@ article=null){
  if(pageNumber>=63&&pageNumber<=82)return 4;
  if(pageNumber>=83&&pageNumber<=102)return 5;
  if(pageNumber>=103&&pageNumber<=122)return 6;
+ if((pageNumber>=123&&pageNumber<=128)||(pageNumber>=139&&pageNumber<=142))return 7;
+ if(pageNumber>=143&&pageNumber<=162)return 8;
  return 0;
 }
 function toUrduDigits(value){
@@ -1128,7 +1132,7 @@ selectionNotice.hidden=false}
 surahSelect.addEventListener("change",
 async()=>{
  const selectedSurah=Number(surahSelect.value);
- if(selectedSurah>=3&&selectedSurah<=5){
+ if(selectedSurah>=3&&selectedSurah<=7){
   showSurahPage(selectedSurah);
   selectionNotice.hidden=true;
   document.getElementById("audioNote").textContent=language==="ur"?"منتخب سورت کا صفحہ کھول دیا گیا؛ اس سورت کی آڈیو ابھی دستیاب نہیں۔":"The selected Surah page is open; audio is not available yet.";
@@ -1156,11 +1160,13 @@ juzSelect.addEventListener("change",
 "3":43,
 "4":63,
 "5":83,
-"6":103};
+"6":103,
+"7":123,
+"8":143};
  const targetIndex=pageItems.findIndex(page=>getMushafPageNumber(page.querySelector(".mushaf[aria-label]"))===firstPageNumberByJuz[juzSelect.value]);
  if(targetIndex<0){
   syncJuzSelectWithPage();
-  showSelectionNotice(language==="ur"?"اس وقت صفحات صرف پارہ ۱ تا ۶ کے لیے دستیاب ہیں۔":"Pages are currently available only for Juz 1 to 6.");
+  showSelectionNotice(language==="ur"?"منتخب پارے کے صفحات ابھی دستیاب نہیں۔":"Pages for the selected Juz are not available yet.");
   return;
  }
  currentPageIndex=targetIndex;
