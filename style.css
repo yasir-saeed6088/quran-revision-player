@@ -2361,3 +2361,12 @@ html[data-language="en"] article.mushaf.blank-writing-page .mushaf-meta>span.pag
 article.mushaf.blank-writing-page[data-page-number="4"]>.mushaf-meta {
  z-index:2!important
 }
+
+/* Multiple Surahs beginning on one Mushaf page: keep names inside the header cell */
+.mushaf-meta .surah-name[data-surah-numbers*=","]{
+ min-width:0;
+ white-space:normal;
+ overflow-wrap:anywhere;
+ line-height:1.15;
+ font-size:calc(var(--quran-font-size,19px)*.58);
+}
