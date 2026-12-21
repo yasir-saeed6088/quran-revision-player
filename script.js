@@ -50,6 +50,8 @@ function toEnglishDigits(value){
 }
 function getMushafPageNumber(article){
  if(!article)return 0;
+ const explicitPage=Number(article.dataset.pageNumber||0);
+ if(Number.isInteger(explicitPage)&&explicitPage>0)return explicitPage;
  const pageText=article.querySelector(".page-number,.page-no-text")?.textContent.trim();
  if(pageText){
   const pageNumber=Number(toEnglishDigits(pageText));
@@ -60,7 +62,9 @@ function getMushafPageNumber(article){
  const match=label.match(/Surah Al-Baqarah page (\d+)/i);
  return match?Number(match[1])+2:0;
 }
-function getJuzForPage(pageNumber){
+function getJuzForPage(pageNumber,article=null){
+ const explicitJuz=Number(article?.dataset.juz||0);
+ if(Number.isInteger(explicitJuz)&&explicitJuz>=1&&explicitJuz<=30)return explicitJuz;
  if(pageNumber>=2&&pageNumber<=22)return 1;
  if(pageNumber>=23&&pageNumber<=42)return 2;
  if(pageNumber>=43&&pageNumber<=50)return 3;
@@ -77,7 +81,7 @@ function updateMushafHeaderLanguage(){
   const label=article.getAttribute("aria-label")||"";
   let surahNumber=Number(article.dataset.surah||0);
   if(!surahNumber)surahNumber=/Al-Fatihah/i.test(label)?1:/Al-Baqarah/i.test(label)?2:0;
-  const juzNumber=getJuzForPage(getMushafPageNumber(article));
+  const juzNumber=getJuzForPage(getMushafPageNumber(article),article);
   if(language==="en"){
    if(surahNumber>=1&&surahNumber<=114)surah.textContent="Surah "+englishSurahNames[surahNumber-1];
    page.textContent=toEnglishDigits(page.dataset.urduText);
@@ -121,6 +125,32 @@ function applyLanguage(nextLanguage){
 /* صفحاتِ مصحف کی سوائپ نیویگیشن */
 const pagesViewport=document.getElementById("pagesViewport");
 const pagesTrack=document.getElementById("pagesTrack");
+const blankPageTemplate=document.getElementById("blankMushafPageTemplate");
+const blankPageMetadata=Array.from({length:47},(_,index)=>{
+ const pageNumber=index+4;
+ return {pageNumber,surahNumber:2,surahSlug:"Al-Baqarah",surahNameUrdu:"سُورَةُ الْبَقَرَة",juzNumber:pageNumber<=22?1:pageNumber<=42?2:3};
+});
+const blankPageFragment=document.createDocumentFragment();
+blankPageMetadata.forEach(item=>{
+ const page=blankPageTemplate.content.firstElementChild.cloneNode(true);
+ const article=page.querySelector(".mushaf");
+ const surahName=page.querySelector(".surah-name");
+ const pageNumber=page.querySelector(".page-no-text");
+ const juzName=page.querySelector(".juz-number");
+ article.dataset.pageNumber=String(item.pageNumber);
+ article.dataset.surah=String(item.surahNumber);
+ article.dataset.juz=String(item.juzNumber);
+ article.setAttribute("aria-label","Surah "+item.surahSlug+" page "+(item.pageNumber-2));
+ surahName.dataset.urduText=item.surahNameUrdu;
+ surahName.textContent=item.surahNameUrdu;
+ pageNumber.dataset.urduText=toUrduDigits(item.pageNumber);
+ pageNumber.textContent=pageNumber.dataset.urduText;
+ juzName.dataset.urduText="پارہ "+toUrduDigits(item.juzNumber);
+ juzName.textContent=juzName.dataset.urduText;
+ blankPageFragment.appendChild(page);
+});
+pagesTrack.appendChild(blankPageFragment);
+blankPageTemplate.remove();
 const pageItems=[...pagesTrack.querySelectorAll(":scope > .mushaf-page")];
 const surahSelect=document.getElementById("surahSelect");
 function getPageSurah(page,index){
@@ -137,7 +167,7 @@ function syncSurahSelectWithPage(){
 }
 function syncJuzSelectWithPage(){
  const article=pageItems[currentPageIndex]?.querySelector(".mushaf[aria-label]");
- const juzNumber=getJuzForPage(getMushafPageNumber(article));
+ const juzNumber=getJuzForPage(getMushafPageNumber(article),article);
  const select=document.getElementById("juzSelect");
  if(juzNumber&&select?.querySelector('option[value="'+juzNumber+'"]'))select.value=String(juzNumber);
 }
