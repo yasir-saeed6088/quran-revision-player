@@ -966,14 +966,18 @@ t.stop);
 updateQuickPlayIcon(!audio.paused);
 updateRecitationPageButton()}
 function findAyahPageIndex(surah,ayah){
- return pageItems.findIndex((page,index)=>[...page.querySelectorAll(".ayah-tap")].some(element=>
+ const exactIndex=pageItems.findIndex((page,index)=>[...page.querySelectorAll(".ayah-tap")].some(element=>
   Number(element.dataset.surah||getPageSurah(page,index)||1)===surah&&
   Number(element.dataset.ayah)===ayah
+ ));
+ if(exactIndex>=0)return exactIndex;
+ return pageItems.findIndex((page,index)=>[...page.querySelectorAll(".ayah-tap.is-playing")].some(element=>
+  Number(element.dataset.surah||getPageSurah(page,index)||1)===surah
  ));
 }
 function updateRecitationPageButton(){
  if(!recitationPageButton)return;
- if(currentAyah===null||!playbackBar||playbackBar.hidden){
+ if(!playbackBar||playbackBar.hidden||audio.ended){
   recitationPageButton.hidden=true;
   return;
  }
