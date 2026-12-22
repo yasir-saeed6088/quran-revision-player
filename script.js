@@ -462,7 +462,7 @@ option.value)));
  updateRepeatAyahLimits();
 }
 const audioAyahCounts={1:7,
-2:4};
+2:286};
 function updateRepeatAyahLimits(){
  const startSurah=Number(document.getElementById("repeatStartSurah").value)||1;
  const endSurah=Number(document.getElementById("repeatEndSurah").value)||1;
@@ -665,11 +665,15 @@ item.style.width=(100/total)+"%"});
  syncSurahSelectWithPage();
  syncJuzSelectWithPage();
 }
-function showSurahPage(surahNumber){
+function showSurahPage(surahNumber,ayahNumber=null){
  const targetIndex=pageItems.findIndex((page,index)=>{
+  if(ayahNumber!==null){
+   const exact=[...page.querySelectorAll(".ayah-tap")].some(el=>Number(el.dataset.surah||getPageSurah(page,index))===surahNumber&&Number(el.dataset.ayah)===ayahNumber);
+   if(exact)return true;
+  }
   const article=page.querySelector(".mushaf[aria-label]");
   const numbers=(article?.dataset.surahNumbers||"").split(",").map(Number);
-  return numbers.includes(surahNumber)||getPageSurah(page,index)===surahNumber;
+  return ayahNumber===null&&(numbers.includes(surahNumber)||getPageSurah(page,index)===surahNumber);
  });
  if(targetIndex<0)return;
  if(currentPageIndex!==targetIndex){
@@ -812,7 +816,7 @@ return}
   await loadSurahAudio(item.surah);
   if(!repeatState)return;
   surahSelect.value=String(item.surah);
-showSurahPage(item.surah);
+showSurahPage(item.surah,item.ayah);
   repeatState.ayah=item.ayah;
 repeatState.isBasmala=!!item.isBasmala;
   playAyah(item.ayah,
@@ -1022,7 +1026,7 @@ return}
   await loadSurahAudio(item.surah);
   if(!continuousPlayback)return;
   surahSelect.value=String(item.surah);
-  showSurahPage(item.surah);
+  showSurahPage(item.surah,item.ayah);
   currentAyah=item.ayah;
   const timing=ayahTimings[item.ayah];
   if(!timing){continuousPlayback.index++;
@@ -1258,12 +1262,27 @@ document.getElementById("audioNote").textContent="اس قاری کی آڈیو ا
 });
 updateAudioLanguage();
 const settingsPanel=document.getElementById("settingsPanel");
+function fitQuranLineFonts(maxSize){
+ document.querySelectorAll(".mushaf .qline").forEach(line=>{
+  line.style.fontSize=maxSize+"px";
+  if(line.scrollWidth<=line.clientWidth)return;
+  let low=15,high=maxSize;
+  for(let i=0;i<9;i++){
+   const mid=(low+high)/2;
+   line.style.fontSize=mid+"px";
+   if(line.scrollWidth<=line.clientWidth)low=mid;
+   else high=mid;
+  }
+  line.style.fontSize=low+"px";
+ });
+}
 function setQuranFontSize(size,
 save=true){const value=Math.max(15,
 Math.min(24,
 Number(size)||19));
 document.documentElement.style.setProperty("--quran-font-size",
 value+"px");
+fitQuranLineFonts(value);
 document.getElementById("fontSizeValue").textContent=value+"px";
 if(save){try{localStorage.setItem("fingerQuranFontSize",
 String(value))}catch(error){}}}
