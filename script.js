@@ -757,7 +757,12 @@ async function loadSurahAudio(surah){
   const data=await response.json(),timings={},wordTimings=[],canonical={};
   data.segments.forEach(segment=>{
    if(segment.surah!==surah||!Number.isFinite(segment.start)||!Number.isFinite(segment.end))return;
-   if(segment.ayah>=0)timings[segment.ayah]=[segment.start,segment.end];
+   if(segment.ayah>=0){
+    const previous=timings[segment.ayah];
+    timings[segment.ayah]=previous
+     ?[Math.min(previous[0],segment.start),Math.max(previous[1],segment.end)]
+     :[segment.start,segment.end];
+   }
    (segment.words||[]).forEach(word=>{
     if(Number.isFinite(word.start)&&Number.isFinite(word.end)&&Number.isInteger(word.position))wordTimings.push({surah,ayah:segment.ayah,position:word.position,start:word.start,end:word.end});
    });
