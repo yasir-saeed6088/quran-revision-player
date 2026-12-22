@@ -2503,44 +2503,33 @@ article.mushaf.blank-writing-page[data-page-number="5"] .quran-small-high-meem{
  vertical-align:baseline;
 }
 
-/* Page 6: keep long Quran lines inside their own 15-line slots without crossing into adjacent lines. */
+/* Page 6: restore the same Quran font size and line treatment used on pages 4–5. */
 article.mushaf.blank-writing-page[data-page-number="6"]>.ayah-boxes>.ayah-box{
- display:block!important;
- position:relative!important;
+ display:flex!important;
+ align-items:center!important;
+ justify-content:flex-start!important;
  overflow:visible!important;
 }
 article.mushaf.blank-writing-page[data-page-number="6"]>.ayah-boxes>.ayah-box>.qline{
  display:block!important;
- position:relative!important;
- z-index:1!important;
- width:133.333%!important;
- min-width:133.333%!important;
- max-width:none!important;
- height:31.35px!important;
- min-height:31.35px!important;
- max-height:31.35px!important;
+ width:100%!important;
+ min-width:0!important;
+ max-width:100%!important;
  margin:0!important;
  padding:0 2px!important;
- box-sizing:border-box!important;
  border:0!important;
- direction:rtl!important;
- white-space:nowrap!important;
- overflow:visible!important;
+ box-sizing:border-box!important;
  text-align:justify!important;
  text-align-last:justify!important;
+ white-space:nowrap!important;
+ overflow:visible!important;
  line-height:31.35px!important;
- font-size:15px!important;
  font-family:"KFGQPC Hafs V3","Amiri Quran","Amiri",serif!important;
- transform:scaleX(.75)!important;
- transform-origin:right center!important;
 }
-
-/* Page 6: give the second and twelfth lines extra horizontal room
-   so their final words stay clear of the first words on the next line. */
+/* Only the two overflowing lines get extra horizontal room; glyph size remains unchanged. */
 article.mushaf.blank-writing-page[data-page-number="6"]>.ayah-boxes>.ayah-box:nth-child(2)>.qline,
 article.mushaf.blank-writing-page[data-page-number="6"]>.ayah-boxes>.ayah-box:nth-child(12)>.qline{
- width:147.06%!important;
- min-width:147.06%!important;
- transform:scaleX(.68)!important;
- transform-origin:right center!important;
+ width:120%!important;
+ min-width:120%!important;
+ max-width:none!important;
 }
