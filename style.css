@@ -736,6 +736,7 @@ html[lang="en"] body {
  box-shadow:inset 0 0 0 1px #d8c18b
 }
 .ayah-tap.is-playing {
+ padding:3px 4px;
  background:#dcebe0;
  color:#103e32;
  box-shadow:inset 0 0 0 1px #82a991
@@ -2421,4 +2422,4 @@ article.mushaf.blank-writing-page .mushaf-meta .surah-name[data-surah-numbers*="
 }
 
 .ayah-word{display:inline;border-radius:4px;transition:background .12s ease,color .12s ease,box-shadow .12s ease}
-.ayah-word.is-word-playing{background:#f5d47f;color:#563500;box-shadow:inset 0 -2px 0 #b47b20;border-radius:4px}
+.ayah-word.is-word-playing{background:#b9dcf5;color:#123b5b;box-shadow:inset 0 -2px 0 #3979a8;border-radius:4px}
