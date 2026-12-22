@@ -495,18 +495,18 @@ html[lang="en"] body {
  vertical-align:middle;
  align-items:center;
  justify-content:center;
- width:22px;
- height:22px;
- margin:0 3px;
- border:1.3px solid #a17c37;
- outline:1px solid #d8c89f;
- outline-offset:2px;
+ width:17.6px;
+ height:17.6px;
+ margin:0 2.4px;
+ border:1.1px solid #a17c37;
+ outline:.8px solid #d8c89f;
+ outline-offset:1.6px;
  border-radius:50%;
  font-family:"Amiri",serif;
- font-size:11px;
+ font-size:9px;
  line-height:1;
  color:#80632e;
- flex:0 0 22px
+ flex:0 0 17.6px
 }
 
 .page-foot {
@@ -2357,6 +2357,19 @@ html[data-language="en"] article.mushaf.blank-writing-page .mushaf-meta>span.pag
  unicode-bidi:isolate!important;
 
 }
+/* Page 5: keep ayah 18 marker at the outer left edge of its line */
+article.mushaf.blank-writing-page[data-page-number="5"]>.ayah-boxes>.ayah-box:nth-child(4)>.qline{
+ position:relative!important;
+}
+article.mushaf.blank-writing-page[data-page-number="5"]>.ayah-boxes>.ayah-box:nth-child(4)>.qline>.ayah-mark:last-child{
+ position:absolute!important;
+ left:0!important;
+ top:50%!important;
+ transform:translateY(-50%)!important;
+ margin:0!important;
+}
+
+
 
 /* Page 4: keep all 15 Quran lines in their own fixed slots, right-to-left and full-width */
 article.mushaf.blank-writing-page[data-page-number="4"]>.ayah-boxes>.ayah-box,
