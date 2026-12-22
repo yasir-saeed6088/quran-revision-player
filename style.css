@@ -2502,3 +2502,21 @@ article.mushaf.blank-writing-page[data-page-number="5"] .quran-small-high-meem{
  transform:translate(-1px,-.30em);
  vertical-align:baseline;
 }
+
+
+/* Page 6: preserve Quranic mark clearance and position the iqlab meem above the noon. */
+article.mushaf.blank-writing-page[data-page-number="6"]>.ayah-boxes>.ayah-box>.qline {
+ line-height:31.35px!important;
+ height:31.35px!important;
+ min-height:31.35px!important;
+ max-height:31.35px!important;
+ overflow:visible!important;
+ vertical-align:middle!important;
+ font-family:"KFGQPC Hafs V3","Amiri Quran","Amiri",serif!important;
+}
+article.mushaf.blank-writing-page[data-page-number="6"] .quran-small-high-meem{
+ display:inline-block;
+ position:relative;
+ transform:translate(-1px,-.30em);
+ vertical-align:baseline;
+}
