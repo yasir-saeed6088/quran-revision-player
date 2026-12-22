@@ -2432,8 +2432,8 @@ article.mushaf.blank-writing-page .mushaf-meta .surah-name[data-surah-numbers*="
 .recitation-page-jump{
  position:absolute;
  top:9px;
- right:calc((100% - min(100%,12cm))/2 + 14px);
- z-index:15;
+ right:max(10px,calc((100% - 12cm)/2 + 10px));
+ z-index:1000;
  width:43px;
  height:43px;
  display:flex;
