@@ -2357,6 +2357,27 @@ html[data-language="en"] article.mushaf.blank-writing-page .mushaf-meta>span.pag
 
 }
 
+/* Page 4: keep each of its 15 Quran lines fixed and center its text inside its own slot */
+article.mushaf.blank-writing-page[data-page-number="4"]>.ayah-boxes>.ayah-box{
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+}
+article.mushaf.blank-writing-page[data-page-number="4"]>.ayah-boxes>.ayah-box>.qline{
+ width:100%!important;
+ min-width:0!important;
+ margin:0!important;
+ padding:0 2px!important;
+ border:0!important;
+ box-sizing:border-box!important;
+ text-align:center!important;
+ text-align-last:center!important;
+ white-space:nowrap!important;
+ overflow:hidden!important;
+ line-height:1.25!important;
+ direction:rtl!important;
+}
+
 /* Shared blank Baqarah pages (4–50): page 4 uses the same rules; only its header stacking is special */
 article.mushaf.blank-writing-page[data-page-number="4"]>.mushaf-meta {
  z-index:2!important
