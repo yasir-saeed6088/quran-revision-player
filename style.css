@@ -2357,17 +2357,7 @@ html[data-language="en"] article.mushaf.blank-writing-page .mushaf-meta>span.pag
  unicode-bidi:isolate!important;
 
 }
-/* Page 5: keep ayah 18 marker at the outer left edge of its line */
-article.mushaf.blank-writing-page[data-page-number="5"]>.ayah-boxes>.ayah-box:nth-child(4)>.qline{
- position:relative!important;
-}
-article.mushaf.blank-writing-page[data-page-number="5"]>.ayah-boxes>.ayah-box:nth-child(4)>.qline>.ayah-mark:last-child{
- position:absolute!important;
- left:0!important;
- top:50%!important;
- transform:translateY(-50%)!important;
- margin:0!important;
-}
+/* Page 5, ayah 18 marker now stays inline with its final word. */
 
 
 
