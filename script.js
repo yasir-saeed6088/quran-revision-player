@@ -651,7 +651,8 @@ article);
 let currentPageIndex=(()=>{try{const saved=Number(localStorage.getItem("fingerQuranCurrentPage"));
 return Number.isInteger(saved)&&saved>=0&&saved<pageItems.length?saved:0}catch(error){return 0}})(),
 pageSwipeStartX=null,
-pageSwipeStartY=null;
+pageSwipeStartY=null,
+followPlaybackPage=true;
 function renderMushafPage(){
  const total=pageItems.length;
  pagesTrack.style.width=(total*100)+"%";
@@ -688,6 +689,7 @@ function turnMushafPage(step){const next=Math.max(0,
 Math.min(pageItems.length-1,
 currentPageIndex+step));
 if(next===currentPageIndex)return;
+followPlaybackPage=false;
 currentPageIndex=next;
 try{localStorage.setItem("fingerQuranCurrentPage",
 String(currentPageIndex))}catch(error){}renderMushafPage()}
@@ -710,7 +712,9 @@ pageSwipeStartY=null},
 {passive:true});
 renderMushafPage();
 const audio=document.getElementById("quranAudio"),
-playbackBar=document.getElementById("playbackBar");
+playbackBar=document.getElementById("playbackBar"),
+recitationPageButton=document.getElementById("recitationPageButton"),
+recitationPageNumber=document.getElementById("recitationPageNumber");
 let playbackSpeed=1,
 stopAt=null,
 currentAyah=null,
@@ -823,7 +827,7 @@ return}
   await loadSurahAudio(item.surah);
   if(!repeatState)return;
   surahSelect.value=String(item.surah);
-showSurahPage(item.surah,item.ayah);
+  if(followPlaybackPage)showSurahPage(item.surah,item.ayah);
   repeatState.ayah=item.ayah;
 repeatState.isBasmala=!!item.isBasmala;
   playAyah(item.ayah,
@@ -837,6 +841,7 @@ stopAt=null;
 }
 async function startRepeat(){
  continuousPlayback=null;
+followPlaybackPage=true;
 cancelRepeat(false);
  const start=Number(document.getElementById("repeatStart").value),
 end=Number(document.getElementById("repeatEnd").value);
@@ -958,9 +963,44 @@ audio.paused?t.play:t.pause);
 document.getElementById("barStop").setAttribute("aria-label",
 t.stop);
 updateQuickPlayIcon(!audio.paused)}
+function findAyahPageIndex(surah,ayah){
+ return pageItems.findIndex((page,index)=>[...page.querySelectorAll(".ayah-tap")].some(element=>
+  Number(element.dataset.surah||getPageSurah(page,index)||1)===surah&&
+  Number(element.dataset.ayah)===ayah
+ ));
+}
+function updateRecitationPageButton(){
+ if(!recitationPageButton)return;
+ if(currentAyah===null||!playbackBar||playbackBar.hidden){
+  recitationPageButton.hidden=true;
+  return;
+ }
+ const targetIndex=findAyahPageIndex(activeAudioSurah,currentAyah);
+ if(targetIndex<0){
+  recitationPageButton.hidden=true;
+  return;
+ }
+ const article=pageItems[targetIndex].querySelector(".mushaf[aria-label]");
+ const pageNumber=getMushafPageNumber(article)||targetIndex+1;
+ recitationPageNumber.textContent=language==="ur"?toUrduDigits(pageNumber):String(pageNumber);
+ const label=language==="ur"?"تلاوت کے صفحے پر جائیں، صفحہ "+toUrduDigits(pageNumber):"Go to recitation page "+pageNumber;
+ recitationPageButton.setAttribute("aria-label",label);
+ recitationPageButton.title=label;
+ recitationPageButton.hidden=false;
+}
+function jumpToRecitationPage(){
+ const targetIndex=findAyahPageIndex(activeAudioSurah,currentAyah);
+ if(targetIndex<0)return;
+ followPlaybackPage=true;
+ currentPageIndex=targetIndex;
+ try{localStorage.setItem("fingerQuranCurrentPage",String(currentPageIndex))}catch(error){}
+ renderMushafPage();
+ updateRecitationPageButton();
+}
+recitationPageButton?.addEventListener("click",jumpToRecitationPage);
 function showPlaybackBar(show){playbackBar.hidden=!show;
-document.body.classList.toggle("is-playing",
-show)}
+document.body.classList.toggle("is-playing",show);
+updateRecitationPageButton()}
 function updateSpeed(){audio.playbackRate=playbackSpeed;
 document.getElementById("barSpeedValue").textContent=playbackSpeed.toFixed(2)+"×"}
 function normalizeArabicWord(word){
@@ -1048,12 +1088,14 @@ function playAyah(number,
 fromRepeat=false){const timing=ayahTimings[number];
 if(!timing)return;
 if(!fromRepeat){cancelRepeat(false);
-continuousPlayback=null}currentAyah=number;
+continuousPlayback=null;
+followPlaybackPage=true}currentAyah=number;
 stopAt=timing[1];
 audio.currentTime=timing[0];
 markAyah(number);
 markCurrentWord(timing[0]);
 showPlaybackBar(true);
+updateRecitationPageButton();
 audio.play().catch(()=>{stopAt=null;
 clearWordMark();
 document.getElementById("audioNote").textContent=translations[language].audioFailed});
@@ -1065,7 +1107,8 @@ audio.currentTime=0;
 stopAt=null;
 currentAyah=null;
 clearAyahMarks();
-showPlaybackBar(false)}
+showPlaybackBar(false);
+updateRecitationPageButton()}
 function moveAyah(step){if(currentAyah===null)return;
 const i=ayahOrder.indexOf(currentAyah),
 next=ayahOrder[Math.max(0,
@@ -1109,7 +1152,7 @@ return}
   await loadSurahAudio(item.surah);
   if(!continuousPlayback)return;
   surahSelect.value=String(item.surah);
-  showSurahPage(item.surah,item.ayah);
+  if(followPlaybackPage)showSurahPage(item.surah,item.ayah);
   currentAyah=item.ayah;
   const timing=ayahTimings[item.ayah];
   if(!timing){continuousPlayback.index++;
@@ -1119,6 +1162,7 @@ return}
 audio.currentTime=timing[0];
 markAyah(item.ayah);
 showPlaybackBar(true);
+updateRecitationPageButton();
   await audio.play();
  }catch(error){
   continuousPlayback=null;
@@ -1138,6 +1182,7 @@ showPlaybackBar(false);
 }
 async function startContinuousPlayback(){
  cancelRepeat(false);
+followPlaybackPage=true;
 continuousPlayback=null;
 audio.pause();
 stopAt=null;
@@ -1227,6 +1272,7 @@ scheduleRepeatStep(nextItem?.isBasmala?0:repeatIntervalMs(completedItem));
 return}stopAt=null;
 document.querySelectorAll(".ayah-tap").forEach(x=>x.classList.remove("is-playing"));
 document.getElementById("audioNote").textContent=translations[language].audioEnded;
+updateRecitationPageButton();
 return}let active=null;
 const firstAyahTiming=ayahTimings[ayahOrder[0]];
 if(ayahTimings[0]&&now>=ayahTimings[0][0]&&now<firstAyahTiming[0])active=0;
@@ -1234,7 +1280,8 @@ for(const number of ayahOrder){const timing=ayahTimings[number];
 if(now>=timing[0])active=number;
 else break}if(active!==null){if(currentAyah!==active||!document.querySelector(".ayah-tap.is-playing")){currentAyah=active;
 markAyah(active)}}else if(now<firstAyahTiming[0]){currentAyah=null;
-clearAyahMarks()}markCurrentWord(now)});
+clearAyahMarks()}markCurrentWord(now);
+updateRecitationPageButton()});
 audio.addEventListener("ended",
 stopRecitation);
 const controlsPanel=document.getElementById("controlsPanel"),
@@ -1274,6 +1321,7 @@ function showSelectionNotice(message){selectionNotice.textContent=message;
 selectionNotice.hidden=false}
 surahSelect.addEventListener("change",
 async()=>{
+ followPlaybackPage=false;
  const selectedSurah=Number(surahSelect.value);
  if(selectedSurah>=3&&selectedSurah<=114){
   showSurahPage(selectedSurah);
@@ -1298,6 +1346,7 @@ async()=>{
 });
 juzSelect.addEventListener("change",
 ()=>{
+ followPlaybackPage=false;
  const firstPageNumberByJuz={"1":2,
 "2":23,
 "3":43,
