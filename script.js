@@ -966,12 +966,26 @@ document.getElementById("barSpeedValue").textContent=playbackSpeed.toFixed(2)+"�
 function normalizeArabicWord(word){
  return word.normalize("NFKC").replace(/\u0670/g,"ا").replace(/[أإآٱ]/g,"ا").replace(/ء/g,"").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/ى/g,"ي").replace(/[\u064B-\u065F\u06D6-\u06ED\u0640]/g,"").replace(/[^\u0621-\u064A]/g,"");
 }
+function arabicWordsMatch(first,second){
+ if(first===second)return true;
+ if(Math.abs(first.length-second.length)>1||Math.min(first.length,second.length)<3)return false;
+ let i=0,j=0,edits=0;
+ while(i<first.length&&j<second.length){
+  if(first[i]===second[j]){i++;j++;continue}
+  if(++edits>1)return false;
+  if(first.length>second.length)i++;
+  else if(second.length>first.length)j++;
+  else{i++;j++}
+ }
+ if(i<first.length||j<second.length)edits++;
+ return edits<=1;
+}
 function alignAyahWords(actual,expected){
  const rows=actual.length+1,cols=expected.length+1,dp=Array.from({length:rows},()=>new Uint16Array(cols));
- for(let i=actual.length-1;i>=0;i--)for(let j=expected.length-1;j>=0;j--)dp[i][j]=actual[i].normalized===expected[j].normalized?1+dp[i+1][j+1]:Math.max(dp[i+1][j],dp[i][j+1]);
+ for(let i=actual.length-1;i>=0;i--)for(let j=expected.length-1;j>=0;j--)dp[i][j]=arabicWordsMatch(actual[i].normalized,expected[j].normalized)?1+dp[i+1][j+1]:Math.max(dp[i+1][j],dp[i][j+1]);
  const matches=new Map();let i=0,j=0;
  while(i<actual.length&&j<expected.length){
-  if(actual[i].normalized===expected[j].normalized){matches.set(i,expected[j].position);i++;j++}
+  if(arabicWordsMatch(actual[i].normalized,expected[j].normalized)){matches.set(i,expected[j].position);i++;j++}
   else if(dp[i+1][j]>=dp[i][j+1])i++;else j++;
  }
  return matches;
