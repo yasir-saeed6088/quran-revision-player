@@ -74,7 +74,7 @@ stopRepeat:"تکرار بند کریں",
 repeatRunning:"تکرار جاری ہے",
 repeatDone:"تکرار مکمل ہوگئی",
 repeatInvalid:"اختتامی مقام، ابتدائی مقام سے پہلے نہیں ہوسکتا۔",
-repeatAudioUnavailable:"منتخب حصے کی آڈیو ابھی دستیاب نہیں۔ فی الحال سورۃ الفاتحہ اور سورۃ البقرہ کی پہلی چار آیات دستیاب ہیں۔",
+repeatAudioUnavailable:"منتخب حصے کی آڈیو ابھی دستیاب نہیں۔ فی الحال سورۃ الفاتحہ اور سورۃ البقرہ کی آیات دستیاب ہیں۔",
 repeatRangeSummary:"منتخب حصہ"},
 en:{settingsTitle:"Settings",
 quranFontSize:"Quran Font Size",
@@ -151,7 +151,7 @@ stopRepeat:"Stop Repetition",
 repeatRunning:"Repetition in progress",
 repeatDone:"Repetition completed",
 repeatInvalid:"The ending position cannot be before the starting position.",
-repeatAudioUnavailable:"Audio for the selected range is not available yet. Al-Fatihah and the first four ayahs of Al-Baqarah are currently available.",
+repeatAudioUnavailable:"Audio for the selected range is not available yet. Al-Fatihah and Al-Baqarah ayahs are currently available.",
 repeatRangeSummary:"Selected range"}
 };
 const englishSurahNames=["Al-Fatihah",
@@ -1303,6 +1303,9 @@ event=>{if(event.key==="Escape")settingsPanel.hidden=true});
 try{setQuranFontSize(19,
 true)}catch(error){setQuranFontSize(19,
 false)}
+const refitQuranLines=()=>fitQuranLineFonts(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--quran-font-size"))||19);
+window.addEventListener("resize",refitQuranLines);
+if(document.fonts?.ready)document.fonts.ready.then(refitQuranLines);
 document.getElementById("langToggle").addEventListener("click",
 ()=>{
  const nextLanguage=language==="ur"?"en":"ur";
