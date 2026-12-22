@@ -1100,6 +1100,7 @@ showPlaybackBar(true);
 updateRecitationPageButton();
 audio.play().catch(()=>{stopAt=null;
 clearWordMark();
+if(recitationPageButton)recitationPageButton.hidden=true;
 document.getElementById("audioNote").textContent=translations[language].audioFailed});
 toggleControls(false)}
 function stopRecitation(){cancelRepeat(false);
@@ -1274,7 +1275,7 @@ scheduleRepeatStep(nextItem?.isBasmala?0:repeatIntervalMs(completedItem));
 return}stopAt=null;
 document.querySelectorAll(".ayah-tap").forEach(x=>x.classList.remove("is-playing"));
 document.getElementById("audioNote").textContent=translations[language].audioEnded;
-updateRecitationPageButton();
+if(recitationPageButton)recitationPageButton.hidden=true;
 return}let active=null;
 const firstAyahTiming=ayahTimings[ayahOrder[0]];
 if(ayahTimings[0]&&now>=ayahTimings[0][0]&&now<firstAyahTiming[0])active=0;
