@@ -2503,3 +2503,34 @@ article.mushaf.blank-writing-page[data-page-number="5"] .quran-small-high-meem{
  vertical-align:baseline;
 }
 
+/* Page 6: keep long Quran lines inside their own 15-line slots without crossing into adjacent lines. */
+article.mushaf.blank-writing-page[data-page-number="6"]>.ayah-boxes>.ayah-box{
+ display:block!important;
+ position:relative!important;
+ overflow:visible!important;
+}
+article.mushaf.blank-writing-page[data-page-number="6"]>.ayah-boxes>.ayah-box>.qline{
+ display:block!important;
+ position:relative!important;
+ z-index:1!important;
+ width:133.333%!important;
+ min-width:133.333%!important;
+ max-width:none!important;
+ height:31.35px!important;
+ min-height:31.35px!important;
+ max-height:31.35px!important;
+ margin:0!important;
+ padding:0 2px!important;
+ box-sizing:border-box!important;
+ border:0!important;
+ direction:rtl!important;
+ white-space:nowrap!important;
+ overflow:visible!important;
+ text-align:justify!important;
+ text-align-last:justify!important;
+ line-height:31.35px!important;
+ font-size:15px!important;
+ font-family:"KFGQPC Hafs V3","Amiri Quran","Amiri",serif!important;
+ transform:scaleX(.75)!important;
+ transform-origin:right center!important;
+}
