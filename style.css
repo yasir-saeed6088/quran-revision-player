@@ -2357,21 +2357,23 @@ html[data-language="en"] article.mushaf.blank-writing-page .mushaf-meta>span.pag
 
 }
 
-/* Page 4: keep each of its 15 Quran lines fixed and center its text inside its own slot */
+/* Page 4: keep all 15 Quran lines in their own fixed slots, right-to-left and full-width */
 article.mushaf.blank-writing-page[data-page-number="4"]>.ayah-boxes>.ayah-box{
  display:flex!important;
  align-items:center!important;
- justify-content:center!important;
+ justify-content:flex-start!important;
 }
 article.mushaf.blank-writing-page[data-page-number="4"]>.ayah-boxes>.ayah-box>.qline{
+ display:block!important;
  width:100%!important;
  min-width:0!important;
+ max-width:100%!important;
  margin:0!important;
  padding:0 2px!important;
  border:0!important;
  box-sizing:border-box!important;
- text-align:center!important;
- text-align-last:center!important;
+ text-align:justify!important;
+ text-align-last:justify!important;
  white-space:nowrap!important;
  overflow:hidden!important;
  line-height:1.25!important;
