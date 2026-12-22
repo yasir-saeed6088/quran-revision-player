@@ -2359,12 +2359,14 @@ html[data-language="en"] article.mushaf.blank-writing-page .mushaf-meta>span.pag
 }
 
 /* Page 4: keep all 15 Quran lines in their own fixed slots, right-to-left and full-width */
-article.mushaf.blank-writing-page[data-page-number="4"]>.ayah-boxes>.ayah-box{
+article.mushaf.blank-writing-page[data-page-number="4"]>.ayah-boxes>.ayah-box,
+article.mushaf.blank-writing-page[data-page-number="5"]>.ayah-boxes>.ayah-box{
  display:flex!important;
  align-items:center!important;
  justify-content:flex-start!important;
 }
-article.mushaf.blank-writing-page[data-page-number="4"]>.ayah-boxes>.ayah-box>.qline{
+article.mushaf.blank-writing-page[data-page-number="4"]>.ayah-boxes>.ayah-box>.qline,
+article.mushaf.blank-writing-page[data-page-number="5"]>.ayah-boxes>.ayah-box>.qline{
  display:block!important;
  width:100%!important;
  min-width:0!important;
