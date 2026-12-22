@@ -1055,7 +1055,7 @@ function prepareAyahWordMarkup(surah){
   if(!expected?.length)return;
   const actual=[];
   group.elements.forEach(element=>{
-   const walker=document.createTreeWalker(element,NodeFilter.SHOW_TEXT,{acceptNode(node){return node.parentElement?.closest(".ayah-mark")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}});
+   const walker=document.createTreeWalker(element,NodeFilter.SHOW_TEXT,{acceptNode(node){return node.parentElement?.closest(".ayah-mark,.quran-small-high-meem")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}});
    while(walker.nextNode()){
     const node=walker.currentNode,parts=node.nodeValue.split(/(\s+)/);
     parts.forEach((part,index)=>{if(part&&!/^\s+$/.test(part))actual.push({node,part,index,normalized:normalizeArabicWord(part)})});
