@@ -2534,3 +2534,13 @@ article.mushaf.blank-writing-page[data-page-number="6"]>.ayah-boxes>.ayah-box>.q
  transform:scaleX(.75)!important;
  transform-origin:right center!important;
 }
+
+/* Page 6: give the second and twelfth lines extra horizontal room
+   so their final words stay clear of the first words on the next line. */
+article.mushaf.blank-writing-page[data-page-number="6"]>.ayah-boxes>.ayah-box:nth-child(2)>.qline,
+article.mushaf.blank-writing-page[data-page-number="6"]>.ayah-boxes>.ayah-box:nth-child(12)>.qline{
+ width:147.06%!important;
+ min-width:147.06%!important;
+ transform:scaleX(.68)!important;
+ transform-origin:right center!important;
+}
