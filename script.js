@@ -1055,6 +1055,7 @@ markAyah(number);
 markCurrentWord(timing[0]);
 showPlaybackBar(true);
 audio.play().catch(()=>{stopAt=null;
+clearWordMark();
 document.getElementById("audioNote").textContent=translations[language].audioFailed});
 toggleControls(false)}
 function stopRecitation(){cancelRepeat(false);
@@ -1206,6 +1207,7 @@ audio.addEventListener("timeupdate",
 ()=>{const now=audio.currentTime;
 if(stopAt!==null&&now>=stopAt){audio.pause();
 audio.currentTime=stopAt;
+clearWordMark();
 if(continuousPlayback){stopAt=null;
 continuousPlayback.index++;
 playContinuousStep();
