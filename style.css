@@ -2396,3 +2396,34 @@ article.mushaf.blank-writing-page .mushaf-meta .surah-name[data-surah-numbers*="
  white-space:nowrap!important;
  overflow:hidden!important;
 }
+
+/* Page 4: distribute its existing 15 Quran lines across the same full-page row grid as pages 5 onward */
+article.mushaf.blank-writing-page[data-page-number="4"]>.quran-lines{
+ position:absolute!important;
+ top:48px!important;
+ bottom:16px!important;
+ left:17px!important;
+ right:17px!important;
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr)!important;
+ grid-template-rows:repeat(15,minmax(0,1fr))!important;
+ gap:0!important;
+ margin:0!important;
+ padding:0!important;
+ z-index:1!important;
+}
+article.mushaf.blank-writing-page[data-page-number="4"]>.quran-lines>.qline{
+ display:flex!important;
+ align-items:center!important;
+ justify-content:space-between!important;
+ box-sizing:border-box!important;
+ width:100%!important;
+ height:100%!important;
+ min-height:0!important;
+ max-height:none!important;
+ margin:0!important;
+ padding:0 2px!important;
+ line-height:31.35px!important;
+ white-space:nowrap!important;
+ overflow:hidden!important;
+}
