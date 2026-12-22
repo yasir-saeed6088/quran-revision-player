@@ -567,14 +567,20 @@ juz].forEach(el=>{if(!el.dataset.urduText)el.dataset.urduText=el.textContent.tri
   const surahNumbers=(surah.dataset.surahNumbers||article.dataset.surahNumbers||article.dataset.surah||"").split(",").map(Number).filter(n=>n>=1&&n<=114);
   let surahNumber=Number(article.dataset.surah||0);
   if(!surahNumber)surahNumber=/Al-Fatihah/i.test(label)?1:/Al-Baqarah/i.test(label)?2:0;
+  const singleSurahNumber=surahNumbers.length===1?surahNumbers[0]:surahNumber;
+  const multipleSurahs=surahNumbers.length>1;
   const juzNumber=getJuzForPage(getMushafPageNumber(article),article);
   if(language==="en"){
-   if(surahNumbers.length)surah.textContent=surah.dataset.enText||surahNumbers.map(n=>englishSurahNames[n-1]).join(" / ");
-   else if(surahNumber>=1&&surahNumber<=114)surah.textContent="Surah "+englishSurahNames[surahNumber-1];
+   if(multipleSurahs)surah.textContent=(surah.dataset.enText||surahNumbers.map(n=>englishSurahNames[n-1]).join(" / ")).replace(/\bSurah\s+/gi,"");
+   else if(singleSurahNumber>=1&&singleSurahNumber<=114)surah.textContent="Surah "+englishSurahNames[singleSurahNumber-1];
    page.textContent=toEnglishDigits(page.dataset.urduText);
    if(juzNumber)juz.textContent="Juz "+juzNumber+" — "+englishJuzNames[juzNumber-1];
   }else{
-   surah.textContent=surah.dataset.urduText;
+   if(multipleSurahs)surah.textContent=surah.dataset.urduText.replace(/سُورَةُ\s*/g,"").replace(/،\s*/g," / ");
+   else if(singleSurahNumber>=1&&singleSurahNumber<=114){
+    const urduName=surah.dataset.urduText.replace(/^سُورَةُ\s*/,"");
+    surah.textContent="سُورَةُ "+urduName;
+   }else surah.textContent=surah.dataset.urduText;
    page.textContent=page.dataset.urduText;
    if(juzNumber)juz.textContent="پارہ "+toUrduDigits(juzNumber)+" — "+urduJuzNames[juzNumber-1];
   }
