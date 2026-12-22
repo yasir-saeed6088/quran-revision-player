@@ -2489,3 +2489,17 @@ article.mushaf.blank-writing-page .mushaf-meta .surah-name[data-surah-numbers*="
  0%,100%{box-shadow:0 0 0 1px #ffffff70}
  50%{box-shadow:0 0 0 3px #ffffffb0}
 }
+
+
+/* Page 5: preserve the full vertical area needed by Quranic combining marks.
+   The earlier 1.25 unitless line-height compressed the glyph area and could
+   clip high/low marks inside the fixed 15-line slots. */
+article.mushaf.blank-writing-page[data-page-number="5"]>.ayah-boxes>.ayah-box>.qline {
+ line-height:31.35px!important;
+ height:31.35px!important;
+ min-height:31.35px!important;
+ max-height:31.35px!important;
+ overflow:visible!important;
+ vertical-align:middle!important;
+ font-family:"KFGQPC Hafs V3","Amiri Quran","Amiri",serif!important;
+}
