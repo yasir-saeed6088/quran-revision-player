@@ -2493,3 +2493,11 @@ article.mushaf.blank-writing-page[data-page-number="5"]>.ayah-boxes>.ayah-box>.q
  vertical-align:middle!important;
  font-family:"KFGQPC Hafs V3","Amiri Quran","Amiri",serif!important;
 }
+
+/* Page 5: render the Quranic small high meem above the tanween, slightly left. */
+article.mushaf.blank-writing-page[data-page-number="5"] .quran-small-high-meem{
+ display:inline-block;
+ position:relative;
+ transform:translate(-1px,-.30em);
+ vertical-align:baseline;
+}
