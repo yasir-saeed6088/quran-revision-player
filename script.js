@@ -766,12 +766,20 @@ async function loadSurahAudio(surah){
    (segment.words||[]).forEach(word=>{
     if(Number.isFinite(word.start)&&Number.isFinite(word.end)&&Number.isInteger(word.position))wordTimings.push({surah,ayah:segment.ayah,position:word.position,start:word.start,end:word.end});
    });
-   if(!canonical[segment.ayah]&&!segment.is_repeat&&!segment.is_partial)canonical[segment.ayah]=(segment.words||[]).slice().sort((a,b)=>a.position-b.position);
+   if(segment.ayah>=0){
+    if(!canonical[segment.ayah])canonical[segment.ayah]=new Map();
+    const priority=(segment.is_repeat?0:2)+(segment.is_partial?0:1);
+    (segment.words||[]).forEach(word=>{
+     if(!Number.isInteger(word.position))return;
+     const previous=canonical[segment.ayah].get(word.position);
+     if(!previous||priority>previous.priority)canonical[segment.ayah].set(word.position,{...word,priority});
+    });
+   }
   });
   if(!Object.keys(timings).length)throw new Error("اس سورت کے آیت وار اوقات دستیاب نہیں۔");
   config.timings=timings;
   wordTimingsBySurah[surah]=wordTimings.sort((a,b)=>a.start-b.start);
-  wordPositionsBySurah[surah]=canonical;
+  wordPositionsBySurah[surah]=Object.fromEntries(Object.entries(canonical).map(([ayah,positions])=>[ayah,[...positions.values()].sort((a,b)=>a.position-b.position).map(({priority,...word})=>word)]));
   loadedSurahAudio.add(surah);
   prepareAyahWordMarkup(surah);
  }
