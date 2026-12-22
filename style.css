@@ -2423,3 +2423,54 @@ article.mushaf.blank-writing-page .mushaf-meta .surah-name[data-surah-numbers*="
 
 .ayah-word{display:inline;border-radius:4px;transition:background .12s ease,color .12s ease,box-shadow .12s ease}
 .ayah-word.is-word-playing{background:#b9dcf5;color:#123b5b;box-shadow:inset 0 -2px 0 #3979a8;border-radius:4px}
+
+
+/* Current recitation page shortcut: fixed to the Mushaf's upper-right corner */
+.pages-viewport{
+ position:relative;
+}
+.recitation-page-jump{
+ position:absolute;
+ top:9px;
+ right:calc((100% - min(100%,12cm))/2 + 14px);
+ z-index:15;
+ width:43px;
+ height:43px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:1px;
+ padding:0;
+ border:1px solid #d7e8dc;
+ border-radius:50%;
+ background:linear-gradient(145deg,#1c684f,#103e32);
+ color:#fff;
+ box-shadow:0 4px 13px #103e3240,0 0 0 3px #dcebe0;
+ font:700 14px "DM Sans","Amiri",sans-serif;
+ line-height:1;
+ cursor:pointer;
+}
+.recitation-page-jump[hidden]{
+ display:none!important;
+}
+.recitation-page-dot{
+ width:7px;
+ height:7px;
+ flex:0 0 7px;
+ border-radius:50%;
+ background:#a9e0b8;
+ box-shadow:0 0 0 3px #ffffff30;
+ animation:recitationPagePulse 1.4s ease-in-out infinite;
+}
+.recitation-page-jump:active{
+ transform:scale(.94);
+}
+.recitation-page-jump:focus-visible{
+ outline:3px solid #c5a15b;
+ outline-offset:3px;
+}
+@keyframes recitationPagePulse{
+ 0%,100%{box-shadow:0 0 0 2px #ffffff28}
+ 50%{box-shadow:0 0 0 5px #ffffff45}
+}
