@@ -2442,11 +2442,11 @@ article.mushaf.blank-writing-page .mushaf-meta .surah-name[data-surah-numbers*="
  justify-content:center;
  gap:0;
  padding:0;
- border:1px solid #ffe0a0;
+ border:1px solid #C5DCEB;
  border-radius:50%;
- background:linear-gradient(145deg,#ffe45c,#ff9d00);
- color:#542900;
- box-shadow:0 2px 7px #ff9d0060,0 0 0 2px #fff0c2;
+ background:linear-gradient(145deg,#A9C8DD,#789FBF);
+ color:#173B56;
+ box-shadow:0 2px 7px #789FBF55,0 0 0 2px #E7F0F6;
  font:700 8px "DM Sans","Amiri",sans-serif;
  line-height:1;
  cursor:pointer;
@@ -2459,8 +2459,8 @@ article.mushaf.blank-writing-page .mushaf-meta .surah-name[data-surah-numbers*="
  height:4px;
  flex:0 0 4px;
  border-radius:50%;
- background:#fff9c4;
- box-shadow:0 0 0 1px #ffffff70;
+ background:#EAF5FC;
+ box-shadow:0 0 0 1px #ffffff90;
  animation:recitationPagePulse 1.4s ease-in-out infinite;
 }
 .recitation-page-jump:active{
@@ -2471,6 +2471,6 @@ article.mushaf.blank-writing-page .mushaf-meta .surah-name[data-surah-numbers*="
  outline-offset:3px;
 }
 @keyframes recitationPagePulse{
- 0%,100%{box-shadow:0 0 0 1px #ffffff60}
- 50%{box-shadow:0 0 0 3px #ffffffa0}
+ 0%,100%{box-shadow:0 0 0 1px #ffffff70}
+ 50%{box-shadow:0 0 0 3px #ffffffb0}
 }
