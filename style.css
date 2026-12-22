@@ -2383,3 +2383,16 @@ article.mushaf.blank-writing-page .mushaf-meta .surah-name[data-surah-numbers*="
  font-size:calc(var(--quran-font-size,19px)*.40);
  align-self:center;
 }
+
+
+/* Fixed Quran line capacity: glyphs stay on one line and never change the 15-line page rhythm */
+.mushaf .quran-lines .qline{
+ box-sizing:border-box!important;
+ height:31.35px!important;
+ min-height:31.35px!important;
+ max-height:31.35px!important;
+ padding-top:0!important;
+ padding-bottom:0!important;
+ white-space:nowrap!important;
+ overflow:hidden!important;
+}
