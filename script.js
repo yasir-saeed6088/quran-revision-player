@@ -794,6 +794,7 @@ stopAt=null;
 audio.pause();
 document.querySelectorAll(".ayah-tap").forEach(x=>x.classList.remove("is-playing"));
 clearWordMark();
+if(recitationPageButton)recitationPageButton.hidden=true;
 document.getElementById("repeatStatus").textContent=translations[language].repeatDone;
 document.getElementById("audioNote").textContent=translations[language].repeatDone}
 function selectedRepeatCount(selectId,
@@ -962,7 +963,8 @@ document.getElementById("barPlay").setAttribute("aria-label",
 audio.paused?t.play:t.pause);
 document.getElementById("barStop").setAttribute("aria-label",
 t.stop);
-updateQuickPlayIcon(!audio.paused)}
+updateQuickPlayIcon(!audio.paused);
+updateRecitationPageButton()}
 function findAyahPageIndex(surah,ayah){
  return pageItems.findIndex((page,index)=>[...page.querySelectorAll(".ayah-tap")].some(element=>
   Number(element.dataset.surah||getPageSurah(page,index)||1)===surah&&
