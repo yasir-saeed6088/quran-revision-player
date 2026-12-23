@@ -2399,7 +2399,7 @@ article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes>.ayah-box:nt
 article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes>.ayah-box:nth-child(8)>.qline,
 article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes>.ayah-box:nth-child(9)>.qline,
 article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes>.ayah-box:nth-child(14)>.qline{
- transform:scaleX(.90)!important;
+ transform:scaleX(.97)!important;
  transform-origin:right center!important;
 }
 
