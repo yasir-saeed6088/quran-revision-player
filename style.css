@@ -1520,7 +1520,7 @@ html[lang="en"] .repeat-panel,html[lang="en"] .repeat-panel label,html[lang="en"
 \n.mushaf[aria-label="Surah Al-Fatihah"] .fatihah-content {
  position:absolute!important;
  inset:0!important;
- transform:none!important;
+ transform:var(--page7-fit-transform,none)!important;
  width:auto!important;
  flex:none!important;
  min-height:0!important;
