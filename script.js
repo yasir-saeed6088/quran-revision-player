@@ -1421,18 +1421,14 @@ const settingsPanel=document.getElementById("settingsPanel");
 function fitQuranLineFonts(maxSize){
  const page7Lines=Array.from(document.querySelectorAll('.mushaf[data-page-number="7"] .qline'));
  if(page7Lines.length){
-  const applyPage7Size=value=>page7Lines.forEach(line=>line.style.setProperty("font-size",value+"px","important"));
-  let low=15,high=maxSize;
-  applyPage7Size(high);
-  if(page7Lines.some(line=>line.scrollWidth>line.clientWidth)){
-   for(let i=0;i<12;i++){
-    const mid=(low+high)/2;
-    applyPage7Size(mid);
-    if(page7Lines.every(line=>line.scrollWidth<=line.clientWidth))low=mid;
-    else high=mid;
-   }
-   applyPage7Size(low);
-  }
+  page7Lines.forEach(line=>{
+   line.style.setProperty("font-size",maxSize+"px","important");
+   const available=line.clientWidth;
+   const needed=line.scrollWidth;
+   const ratio=available>0&&needed>available?Math.max(0.82,available/needed):1;
+   line.style.setProperty("--page7-fit-transform","scaleX("+ratio+")");
+   line.style.setProperty("transform-origin","right center","important");
+  });
  }
  document.querySelectorAll(".mushaf .qline").forEach(line=>{
   if(line.closest('.mushaf[data-page-number="7"]'))return;
