@@ -2540,17 +2540,13 @@ article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes>.ayah-box>.q
  line-height:31.35px!important;
  font-size:var(--quran-font-size,19px)!important;
  letter-spacing:normal!important;
- transform:var(--page7-fit-transform,none)!important;
+ transform:none!important;
  transform-origin:right center!important;
  direction:rtl!important;
 }
 
-/* Page 7: use more of the page's safe inner width before any horizontal fitting.
-   The 6px inset remains inside the paper border and is scoped to page 7 only. */
-article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes{
- left:12px!important;
- right:12px!important;
-}
+/* Page 7 uses the same inner text width as pages 4–6; only overflowing
+   individual lines are reduced slightly by fitQuranLineFonts. */
 
 /* Page 7: keep one consistent font size across all 15 lines (computed in fitQuranLineFonts).
    Prevent the active-ayah padding and start marker from consuming Quran text width. */
