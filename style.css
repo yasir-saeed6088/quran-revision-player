@@ -2391,6 +2391,18 @@ article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes>.ayah-box>.q
  direction:rtl!important;
 }
 
+/* Page 7: give only the four reported long lines a little extra left-side
+   room; keep their right edge, font size, line height and all other rows fixed. */
+article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes>.ayah-box:nth-child(6)>.qline,
+article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes>.ayah-box:nth-child(7)>.qline,
+article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes>.ayah-box:nth-child(9)>.qline,
+article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes>.ayah-box:nth-child(14)>.qline{
+ width:calc(100% + 16px)!important;
+ max-width:none!important;
+ margin-left:-16px!important;
+}
+
+
 /* Shared blank Baqarah pages (4–50): page 4 uses the same rules; only its header stacking is special */
 article.mushaf.blank-writing-page[data-page-number="4"]>.mushaf-meta {
  z-index:2!important
