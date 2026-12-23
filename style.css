@@ -2391,17 +2391,6 @@ article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes>.ayah-box>.q
  direction:rtl!important;
 }
 
-/* Page 7: pull only the six confirmed overflowing lines farther inward.
-   Keep their right edge fixed; do not affect any other page or line. */
-article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes>.ayah-box:nth-child(5)>.qline,
-article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes>.ayah-box:nth-child(6)>.qline,
-article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes>.ayah-box:nth-child(7)>.qline,
-article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes>.ayah-box:nth-child(8)>.qline,
-article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes>.ayah-box:nth-child(9)>.qline,
-article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes>.ayah-box:nth-child(14)>.qline{
- transform:scaleX(.97)!important;
- transform-origin:right center!important;
-}
 
 
 /* Shared blank Baqarah pages (4–50): page 4 uses the same rules; only its header stacking is special */
@@ -2513,8 +2502,7 @@ article.mushaf.blank-writing-page[data-page-number="5"]>.ayah-boxes>.ayah-box>.q
 }
 
 /* Page 5: render the Quranic small high meem above the tanween, slightly left. */
-article.mushaf.blank-writing-page[data-page-number="5"] .quran-small-high-meem,
-article.mushaf.blank-writing-page[data-page-number="7"] .quran-small-high-meem{
+article.mushaf.blank-writing-page[data-page-number="5"] .quran-small-high-meem{
  display:inline-block;
  position:relative;
  transform:translate(-1px,-.30em);
