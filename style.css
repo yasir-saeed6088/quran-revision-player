@@ -2548,13 +2548,5 @@ article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes>.ayah-box>.q
 /* Page 7 uses the same inner text width as pages 4–6; only overflowing
    individual lines are reduced slightly by fitQuranLineFonts. */
 
-/* Page 7: keep one consistent font size across all 15 lines (computed in fitQuranLineFonts).
-   Prevent the active-ayah padding and start marker from consuming Quran text width. */
-article.mushaf.blank-writing-page[data-page-number="7"] .ayah-tap.is-playing,
-article.mushaf.blank-writing-page[data-page-number="7"] .ayah-tap.is-selected{
- padding:1px 2px!important;
-}
-article.mushaf.blank-writing-page[data-page-number="7"] .ayah-tap.ayah-start.is-playing::before{
- display:none!important;
- content:none!important;
-}
+/* All Mushaf pages use the same ayah highlight styling defined globally above.
+   No page-specific highlight padding or marker overrides. */
