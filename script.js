@@ -776,8 +776,8 @@ async function loadSurahAudio(surah){
     });
    }
   });
-  // ان چار آیات کے آغاز کو مجموعی طور پر 0.22 سیکنڈ پہلے رکھیں تاکہ پہلے حرف کا آغاز مکمل سنائی دے۔
-  if(surah===2){[15,18,22,27].forEach(number=>{if(timings[number])timings[number][0]=Math.max(0,timings[number][0]-(number===15?0.27:0.22))});}
+  // آیت 15 کا آغاز 0.26 سیکنڈ، اور آیات 18، 22، 27 کا آغاز 0.22 سیکنڈ پہلے رکھا گیا ہے۔
+  if(surah===2){[15,18,22,27].forEach(number=>{if(timings[number])timings[number][0]=Math.max(0,timings[number][0]-(number===15?0.26:0.22))});}
   if(!Object.keys(timings).length)throw new Error("اس سورت کے آیت وار اوقات دستیاب نہیں۔");
   config.timings=timings;
   wordTimingsBySurah[surah]=wordTimings.sort((a,b)=>a.start-b.start);
