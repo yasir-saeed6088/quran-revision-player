@@ -2590,3 +2590,9 @@ article.mushaf.blank-writing-page[data-page-number="8"]>.ayah-boxes>.ayah-box:nt
 article.mushaf.blank-writing-page[data-page-number="8"]>.ayah-boxes>.ayah-box:nth-child(9) .ayah-mark{
  transform:translateX(2px);
 }
+
+/* Nudge the ayah 44 continuation slightly right within page 8 line 9. */
+article.mushaf.blank-writing-page[data-page-number="8"]>.ayah-boxes>.ayah-box:nth-child(9) .ayah-tap.ayah-start[data-ayah="44"]{
+ position:relative;
+ left:3px;
+}
