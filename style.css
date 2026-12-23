@@ -2391,15 +2391,16 @@ article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes>.ayah-box>.q
  direction:rtl!important;
 }
 
-/* Page 7: give only the four reported long lines a little extra left-side
-   room; keep their right edge, font size, line height and all other rows fixed. */
+/* Page 7: gently pull only the six reported lines inward from the left.
+   Preserve the right edge, font size, line height, and all other rows. */
+article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes>.ayah-box:nth-child(5)>.qline,
 article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes>.ayah-box:nth-child(6)>.qline,
 article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes>.ayah-box:nth-child(7)>.qline,
+article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes>.ayah-box:nth-child(8)>.qline,
 article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes>.ayah-box:nth-child(9)>.qline,
 article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes>.ayah-box:nth-child(14)>.qline{
- width:calc(100% + 16px)!important;
- max-width:none!important;
- margin-left:-16px!important;
+ transform:scaleX(.97)!important;
+ transform-origin:right center!important;
 }
 
 
