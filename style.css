@@ -2523,8 +2523,8 @@ article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes>.ayah-box{
 article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes>.ayah-box>.qline{
  display:block!important;
  box-sizing:border-box!important;
- flex:0 0 125%!important;
- width:125%!important;
+ flex:0 0 100%!important;
+ width:100%!important;
  min-width:0!important;
  max-width:none!important;
  height:31.35px!important;
@@ -2538,12 +2538,9 @@ article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes>.ayah-box>.q
  text-align:justify!important;
  text-align-last:justify!important;
  line-height:31.35px!important;
- font-size:19px!important;
+ font-size:var(--quran-font-size,19px)!important;
  letter-spacing:normal!important;
- /* Restore apparent stroke weight after horizontal fitting; page 7 only. */
- -webkit-text-stroke:.35px currentColor!important;
- paint-order:stroke fill!important;
- transform:scaleX(.8)!important;
+ transform:none!important;
  transform-origin:right center!important;
  direction:rtl!important;
 }
