@@ -776,12 +776,11 @@ async function loadSurahAudio(surah){
     });
    }
   });
-  // آیات 3، 7 اور 10 کا آغاز 0.10 سیکنڈ، آیت 15 کا 0.25 سیکنڈ، اور آیات 18، 22، 27 کا 0.22 سیکنڈ پہلے رکھا گیا ہے۔ آیات 30 تا 37 صفحہ 7 سے حذف ہونے کے باعث ان کی آڈیو ٹائمنگ بھی پلیئر سے خارج ہے۔
-  if(surah===2){[15,18,22,27].forEach(number=>{if(timings[number])timings[number][0]=Math.max(0,timings[number][0]-(number===15?0.25:0.22))});[3,7,10].forEach(number=>{if(timings[number])timings[number][0]=Math.max(0,timings[number][0]-0.10)});for(let number=30;number<=37;number++)delete timings[number];}
+  // آیات 3، 7 اور 10 کا آغاز 0.10 سیکنڈ، آیت 15 کا 0.25 سیکنڈ، اور آیات 18، 22، 27 کا 0.22 سیکنڈ پہلے رکھا گیا ہے۔ آیات 30 تا 37 کے اصل آڈیو اور لفظی اوقات بحال ہیں۔
+  if(surah===2){[15,18,22,27].forEach(number=>{if(timings[number])timings[number][0]=Math.max(0,timings[number][0]-(number===15?0.25:0.22))});[3,7,10].forEach(number=>{if(timings[number])timings[number][0]=Math.max(0,timings[number][0]-0.10)});}
   if(!Object.keys(timings).length)throw new Error("اس سورت کے آیت وار اوقات دستیاب نہیں۔");
   config.timings=timings;
-  wordTimingsBySurah[surah]=wordTimings.filter(word=>!(surah===2&&word.ayah>=30&&word.ayah<=37)).sort((a,b)=>a.start-b.start);
-  if(surah===2){for(let number=30;number<=37;number++)delete canonical[number];}
+  wordTimingsBySurah[surah]=wordTimings.sort((a,b)=>a.start-b.start);
   wordPositionsBySurah[surah]=Object.fromEntries(Object.entries(canonical).map(([ayah,positions])=>[ayah,[...positions.values()].sort((a,b)=>a.position-b.position).map(({priority,...word})=>word)]));
   loadedSurahAudio.add(surah);
   prepareAyahWordMarkup(surah);
