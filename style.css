@@ -2391,15 +2391,15 @@ article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes>.ayah-box>.q
  direction:rtl!important;
 }
 
-/* Page 7: gently pull only the six reported lines inward from the left.
-   Preserve the right edge, font size, line height, and all other rows. */
+/* Page 7: pull only the six confirmed overflowing lines farther inward.
+   Keep their right edge fixed; do not affect any other page or line. */
 article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes>.ayah-box:nth-child(5)>.qline,
 article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes>.ayah-box:nth-child(6)>.qline,
 article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes>.ayah-box:nth-child(7)>.qline,
 article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes>.ayah-box:nth-child(8)>.qline,
 article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes>.ayah-box:nth-child(9)>.qline,
 article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes>.ayah-box:nth-child(14)>.qline{
- transform:scaleX(.97)!important;
+ transform:scaleX(.90)!important;
  transform-origin:right center!important;
 }
 
