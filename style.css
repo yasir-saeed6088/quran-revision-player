@@ -2510,7 +2510,9 @@ article.mushaf.blank-writing-page[data-page-number="5"] .quran-small-high-meem{
 }
 
 
-/* Page 7: keep every one of the 15 lines on the same baseline and inside the page. */
+/* Page 7: restore the same 19px Quran glyph height as pages 4–6.
+   Widen the layout box and compress horizontally only, so glyph height is preserved
+   while every line remains within its 15-line slot. */
 article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes>.ayah-box{
  display:flex!important;
  align-items:center!important;
@@ -2521,9 +2523,10 @@ article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes>.ayah-box{
 article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes>.ayah-box>.qline{
  display:block!important;
  box-sizing:border-box!important;
- width:100%!important;
+ flex:0 0 125%!important;
+ width:125%!important;
  min-width:0!important;
- max-width:100%!important;
+ max-width:none!important;
  height:31.35px!important;
  min-height:31.35px!important;
  max-height:31.35px!important;
@@ -2535,7 +2538,9 @@ article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes>.ayah-box>.q
  text-align:justify!important;
  text-align-last:justify!important;
  line-height:31.35px!important;
- font-size:15px!important;
- letter-spacing:-.2px!important;
+ font-size:19px!important;
+ letter-spacing:normal!important;
+ transform:scaleX(.8)!important;
+ transform-origin:right center!important;
  direction:rtl!important;
 }
