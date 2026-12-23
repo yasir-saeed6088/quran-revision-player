@@ -2545,6 +2545,13 @@ article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes>.ayah-box>.q
  direction:rtl!important;
 }
 
+/* Page 7: use more of the page's safe inner width before any horizontal fitting.
+   The 6px inset remains inside the paper border and is scoped to page 7 only. */
+article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes{
+ left:6px!important;
+ right:6px!important;
+}
+
 /* Page 7: keep one consistent font size across all 15 lines (computed in fitQuranLineFonts).
    Prevent the active-ayah padding and start marker from consuming Quran text width. */
 article.mushaf.blank-writing-page[data-page-number="7"] .ayah-tap.is-playing,
