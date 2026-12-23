@@ -1520,7 +1520,7 @@ html[lang="en"] .repeat-panel,html[lang="en"] .repeat-panel label,html[lang="en"
 \n.mushaf[aria-label="Surah Al-Fatihah"] .fatihah-content {
  position:absolute!important;
  inset:0!important;
- transform:var(--page7-fit-transform,none)!important;
+ transform:none!important;
  width:auto!important;
  flex:none!important;
  min-height:0!important;
@@ -2540,7 +2540,7 @@ article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes>.ayah-box>.q
  line-height:31.35px!important;
  font-size:var(--quran-font-size,19px)!important;
  letter-spacing:normal!important;
- transform:none!important;
+ transform:var(--page7-fit-transform,none)!important;
  transform-origin:right center!important;
  direction:rtl!important;
 }
