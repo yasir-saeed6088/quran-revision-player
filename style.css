@@ -2508,3 +2508,34 @@ article.mushaf.blank-writing-page[data-page-number="5"] .quran-small-high-meem{
  transform:translate(-1px,-.30em);
  vertical-align:baseline;
 }
+
+
+/* Page 7: keep every one of the 15 lines on the same baseline and inside the page. */
+article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes>.ayah-box{
+ display:flex!important;
+ align-items:center!important;
+ justify-content:flex-start!important;
+ min-width:0!important;
+ overflow:hidden!important;
+}
+article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes>.ayah-box>.qline{
+ display:block!important;
+ box-sizing:border-box!important;
+ width:100%!important;
+ min-width:0!important;
+ max-width:100%!important;
+ height:31.35px!important;
+ min-height:31.35px!important;
+ max-height:31.35px!important;
+ margin:0!important;
+ padding:0 2px!important;
+ overflow:hidden!important;
+ white-space:nowrap!important;
+ text-overflow:clip!important;
+ text-align:justify!important;
+ text-align-last:justify!important;
+ line-height:31.35px!important;
+ font-size:15px!important;
+ letter-spacing:-.2px!important;
+ direction:rtl!important;
+}
