@@ -1419,29 +1419,22 @@ document.getElementById("audioNote").textContent="اس قاری کی آڈیو ا
 updateAudioLanguage();
 const settingsPanel=document.getElementById("settingsPanel");
 function fitQuranLineFonts(maxSize){
- const page7Lines=Array.from(document.querySelectorAll('.mushaf[data-page-number="7"] .qline'));
- if(page7Lines.length){
-  page7Lines.forEach(line=>{
-   line.style.setProperty("font-size",maxSize+"px","important");
-   const available=line.clientWidth;
-   const needed=line.scrollWidth;
-   const ratio=available>0&&needed>available?Math.max(0.82,available/needed):1;
-   line.style.setProperty("--page7-fit-transform","scaleX("+ratio+")");
-   line.style.setProperty("transform-origin","right center","important");
-  });
- }
  document.querySelectorAll(".mushaf .qline").forEach(line=>{
-  if(line.closest('.mushaf[data-page-number="7"]'))return;
-  line.style.fontSize=maxSize+"px";
+  const isPage7=line.closest('.mushaf[data-page-number="7"]');
+  const setLineSize=value=>{
+   if(isPage7)line.style.setProperty("font-size",value+"px","important");
+   else line.style.fontSize=value+"px";
+  };
+  setLineSize(maxSize);
   if(line.scrollWidth<=line.clientWidth)return;
   let low=15,high=maxSize;
-  for(let i=0;i<9;i++){
+  for(let i=0;i<12;i++){
    const mid=(low+high)/2;
-   line.style.fontSize=mid+"px";
+   setLineSize(mid);
    if(line.scrollWidth<=line.clientWidth)low=mid;
    else high=mid;
   }
-  line.style.fontSize=low+"px";
+  setLineSize(low);
  });
 }
 function setQuranFontSize(size,
