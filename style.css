@@ -2500,7 +2500,8 @@ article.mushaf.blank-writing-page[data-page-number="5"]>.ayah-boxes>.ayah-box>.q
 }
 
 /* Page 5: render the Quranic small high meem above the tanween, slightly left. */
-article.mushaf.blank-writing-page[data-page-number="5"] .quran-small-high-meem{
+article.mushaf.blank-writing-page[data-page-number="5"] .quran-small-high-meem,
+article.mushaf.blank-writing-page[data-page-number="7"] .quran-small-high-meem{
  display:inline-block;
  position:relative;
  transform:translate(-1px,-.30em);
