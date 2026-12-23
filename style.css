@@ -2361,7 +2361,7 @@ html[data-language="en"] article.mushaf.blank-writing-page .mushaf-meta>span.pag
 
 
 
-/* Pages 4–7: keep all 15 Quran lines in their own fixed slots, right-to-left and full-width */
+/* Pages 4–8: keep all 15 Quran lines in their own fixed slots, right-to-left and full-width */
 article.mushaf.blank-writing-page[data-page-number="4"]>.ayah-boxes>.ayah-box,
 article.mushaf.blank-writing-page[data-page-number="5"]>.ayah-boxes>.ayah-box,
 article.mushaf.blank-writing-page[data-page-number="6"]>.ayah-boxes>.ayah-box,
