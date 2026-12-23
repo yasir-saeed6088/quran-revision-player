@@ -2570,3 +2570,9 @@ article.mushaf.blank-writing-page[data-page-number="8"]>.ayah-boxes>.ayah-box>.q
  white-space:nowrap!important;
  text-overflow:clip!important;
 }
+
+/* Page 8, line 11: reduce only the opening of ayah 45 so the full phrase
+   وَٱسْتَعِينُوا بِٱلصَّبْرِ remains inside the page border. */
+article.mushaf.blank-writing-page[data-page-number="8"] .ayah-tap.ayah-start[data-ayah="45"]{
+ font-size:15px!important;
+}
