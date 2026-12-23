@@ -2552,3 +2552,21 @@ article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes>.ayah-box>.q
 
 /* All Mushaf pages use the same ayah highlight styling defined globally above.
    No page-specific highlight padding or marker overrides. */
+
+/* Page 8: keep every glyph inside the same fixed line boundary.
+   All fifteen lines use one uniform font size; no line is individually shrunk. */
+article.mushaf.blank-writing-page[data-page-number="8"]>.ayah-boxes>.ayah-box{
+ overflow:hidden!important;
+ min-width:0!important;
+}
+article.mushaf.blank-writing-page[data-page-number="8"]>.ayah-boxes>.ayah-box>.qline{
+ box-sizing:border-box!important;
+ width:100%!important;
+ max-width:100%!important;
+ padding:0 5px!important;
+ overflow:hidden!important;
+ font-size:18px!important;
+ line-height:31.35px!important;
+ white-space:nowrap!important;
+ text-overflow:clip!important;
+}
