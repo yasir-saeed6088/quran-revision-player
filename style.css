@@ -2365,7 +2365,8 @@ html[data-language="en"] article.mushaf.blank-writing-page .mushaf-meta>span.pag
 article.mushaf.blank-writing-page[data-page-number="4"]>.ayah-boxes>.ayah-box,
 article.mushaf.blank-writing-page[data-page-number="5"]>.ayah-boxes>.ayah-box,
 article.mushaf.blank-writing-page[data-page-number="6"]>.ayah-boxes>.ayah-box,
-article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes>.ayah-box{
+article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes>.ayah-box,
+article.mushaf.blank-writing-page[data-page-number="8"]>.ayah-boxes>.ayah-box{
  display:flex!important;
  align-items:center!important;
  justify-content:flex-start!important;
@@ -2373,7 +2374,8 @@ article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes>.ayah-box{
 article.mushaf.blank-writing-page[data-page-number="4"]>.ayah-boxes>.ayah-box>.qline,
 article.mushaf.blank-writing-page[data-page-number="5"]>.ayah-boxes>.ayah-box>.qline,
 article.mushaf.blank-writing-page[data-page-number="6"]>.ayah-boxes>.ayah-box>.qline,
-article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes>.ayah-box>.qline{
+article.mushaf.blank-writing-page[data-page-number="7"]>.ayah-boxes>.ayah-box>.qline,
+article.mushaf.blank-writing-page[data-page-number="8"]>.ayah-boxes>.ayah-box>.qline{
  display:block!important;
  width:100%!important;
  min-width:0!important;
