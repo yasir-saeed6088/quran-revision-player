@@ -643,7 +643,7 @@ html[lang="en"] body {
 }
 .page-card {
  flex:0 0 100%;
- width:min(100%,12.3cm);
+ width:min(100%,12cm);
  aspect-ratio:3/5
 }
 .page-text {
