@@ -2594,5 +2594,16 @@ article.mushaf.blank-writing-page[data-page-number="8"]>.ayah-boxes>.ayah-box:nt
 /* Nudge the ayah 44 continuation slightly right within page 8 line 9. */
 article.mushaf.blank-writing-page[data-page-number="8"]>.ayah-boxes>.ayah-box:nth-child(9) .ayah-tap.ayah-start[data-ayah="44"]{
  position:relative;
- left:3px;
+ left:5px;
+}
+
+/* Page 8, lines 5, 8 and 9: keep the final words visible during ayah highlighting.
+   The highlight background and border remain; only the extra inline padding is removed. */
+article.mushaf.blank-writing-page[data-page-number="8"]>.ayah-boxes>.ayah-box:nth-child(5) .ayah-tap.is-playing,
+article.mushaf.blank-writing-page[data-page-number="8"]>.ayah-boxes>.ayah-box:nth-child(5) .ayah-tap.is-selected,
+article.mushaf.blank-writing-page[data-page-number="8"]>.ayah-boxes>.ayah-box:nth-child(8) .ayah-tap.is-playing,
+article.mushaf.blank-writing-page[data-page-number="8"]>.ayah-boxes>.ayah-box:nth-child(8) .ayah-tap.is-selected,
+article.mushaf.blank-writing-page[data-page-number="8"]>.ayah-boxes>.ayah-box:nth-child(9) .ayah-tap.is-playing,
+article.mushaf.blank-writing-page[data-page-number="8"]>.ayah-boxes>.ayah-box:nth-child(9) .ayah-tap.is-selected{
+ padding:0!important;
 }
