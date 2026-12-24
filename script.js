@@ -1420,6 +1420,7 @@ updateAudioLanguage();
 const settingsPanel=document.getElementById("settingsPanel");
 function fitQuranLineFonts(maxSize){
  document.querySelectorAll(".mushaf .qline").forEach(line=>{
+   if(line.closest('[data-page-number="9"]'))return;
   const isPage7=line.closest('.mushaf[data-page-number="7"]');
   const setLineSize=value=>{
    if(isPage7)line.style.setProperty("font-size",value+"px","important");
