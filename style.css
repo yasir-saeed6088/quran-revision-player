@@ -2607,3 +2607,12 @@ article.mushaf.blank-writing-page[data-page-number="8"]>.ayah-boxes>.ayah-box:nt
 article.mushaf.blank-writing-page[data-page-number="8"]>.ayah-boxes>.ayah-box:nth-child(9) .ayah-tap.is-selected{
  padding:0!important;
 }
+
+/* All ayah highlights: each wrapped line segment has its own closed, straight edges,
+   matching the continuous highlight treatment demonstrated by ayah 38. */
+.ayah-tap.is-selected,
+.ayah-tap.is-playing{
+ border-radius:0!important;
+ box-decoration-break:clone!important;
+ -webkit-box-decoration-break:clone!important;
+}
