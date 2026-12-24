@@ -2619,10 +2619,3 @@ article.mushaf.blank-writing-page[data-page-number="8"]>.ayah-boxes>.ayah-box:nt
  border:1px solid #82a991!important;
  box-shadow:none!important;
 }
-
-/* Page 8 test: remove only the two inner decorative frames; keep the outer page border. */
-article.mushaf.blank-writing-page[data-page-number="8"]::before,
-article.mushaf.blank-writing-page[data-page-number="8"]::after {
- content:none!important;
- display:none!important;
-}
