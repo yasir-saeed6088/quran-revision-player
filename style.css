@@ -2616,3 +2616,14 @@ article.mushaf.blank-writing-page[data-page-number="8"]>.ayah-boxes>.ayah-box:nt
  box-decoration-break:clone!important;
  -webkit-box-decoration-break:clone!important;
 }
+
+/* Draw an explicit thin start/end edge around every highlighted ayah fragment.
+   This closes each line segment independently, including the first part of ayah 42. */
+.ayah-tap.is-selected{
+ border:1px solid #d8c18b!important;
+ box-shadow:none!important;
+}
+.ayah-tap.is-playing{
+ border:1px solid #82a991!important;
+ box-shadow:none!important;
+}
