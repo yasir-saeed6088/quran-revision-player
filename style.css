@@ -736,25 +736,17 @@ html[lang="en"] body {
  box-shadow:inset 0 0 0 1px #d8c18b
 }
 .ayah-tap.is-playing {
- padding:3px 4px;
+ padding:1px 2px;
  background:#dcebe0;
- color:#103e32;
- box-shadow:inset 0 0 0 1px #82a991
+ color:inherit;
+ box-shadow:none
 }
 .ayah-tap.ayah-start.is-playing {
- position:relative
+ position:static
 }
 .ayah-tap.ayah-start.is-playing:before {
- content:"";
- display:inline-block;
- width:9px;
- height:9px;
- margin:0 0 0 5px;
- border-radius:50%;
- background:#b78a35;
- box-shadow:0 0 0 3px #e8d7ad;
- vertical-align:middle;
- animation:readingPulse 1.25s ease-in-out infinite
+ content:none;
+ display:none
 }
 @keyframes readingPulse {
  0%,100% {
