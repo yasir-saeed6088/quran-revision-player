@@ -2749,7 +2749,7 @@ article.mushaf.blank-writing-page[data-page-number="15"]>.ayah-boxes>.ayah-box:n
 /* Slightly shift only the two adjusted iqlab meems left, keeping them above tanween. */
 .quran-small-high-meem.quran-iqlab-adjust{
  position:relative;
- left:-0.16em;
+ left:-0.22em;
 }
 
 /* Page 16: fixed 15-line Mushaf layout; preserve the established Quran font metrics. */
