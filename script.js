@@ -1433,6 +1433,7 @@ function fitQuranLineFonts(maxSize){
    if(line.closest('[data-page-number="18"]'))return;
    if(line.closest('[data-page-number="19"]'))return;
    if(line.closest('[data-page-number="21"]'))return;
+   if(line.closest('[data-page-number="22"]'))return;
   const isPage7=line.closest('.mushaf[data-page-number="7"]');
   const setLineSize=value=>{
    if(isPage7||line.closest('[data-page-number="20"]'))line.style.setProperty("font-size",value+"px","important");
