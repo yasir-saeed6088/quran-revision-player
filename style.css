@@ -2827,3 +2827,14 @@ article.mushaf.blank-writing-page[data-page-number="21"]>.ayah-boxes>.ayah-box:n
  text-align:justify!important;text-align-last:justify!important;word-spacing:2.4px!important;
 }
 
+article.mushaf.blank-writing-page[data-page-number="22"]>.ayah-boxes>.ayah-box{
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;min-width:0!important;
+}
+article.mushaf.blank-writing-page[data-page-number="22"]>.ayah-boxes>.ayah-box>.qline{
+ display:block!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;
+ margin:0!important;padding:0 2px!important;border:0!important;white-space:nowrap!important;overflow:visible!important;
+ line-height:31.35px!important;font-family:"KFGQPC Hafs V3","Amiri Quran","Amiri",serif!important;direction:rtl!important;
+}
+article.mushaf.blank-writing-page[data-page-number="22"]>.ayah-boxes>.ayah-box:nth-child(15)>.qline{
+ text-align:justify!important;text-align-last:justify!important;word-spacing:2.4px!important;
+}
