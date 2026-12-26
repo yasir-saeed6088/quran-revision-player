@@ -2880,3 +2880,14 @@ article.mushaf.blank-writing-page[data-page-number="24"]>.ayah-boxes>.ayah-box>.
  position:relative!important;
  top:3px!important;
 }
+
+
+/* Shared Quran line-layout engine: keep glyph size fixed and adapt only
+   inter-word spacing. Arabic letter spacing and glyph transforms remain untouched. */
+.mushaf .qline[data-layout-status="needs-redistribution"]{
+ outline:1px dashed transparent;
+}
+.mushaf .qline{
+ font-kerning:normal;
+ font-variant-ligatures:normal;
+}
