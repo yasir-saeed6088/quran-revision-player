@@ -2828,9 +2828,8 @@ article.mushaf.blank-writing-page[data-page-number="21"]>.ayah-boxes>.ayah-box:n
 }
 
 
-/* Page 21: keep every Quran line inside its fixed Mushaf boundary.
-   script.js now measures each line and reduces only lines that exceed the available width. */
-article.mushaf.blank-writing-page[data-page-number="21"]>.ayah-boxes>.ayah-box>.qline{
+/* Page 20: prevent horizontal overflow after automatic font fitting. */
+article.mushaf.blank-writing-page[data-page-number="20"]>.ayah-boxes>.ayah-box>.qline{
  overflow:hidden!important;
  text-overflow:clip!important;
 }
