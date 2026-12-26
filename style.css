@@ -2851,3 +2851,11 @@ article.mushaf.blank-writing-page[data-page-number="23"]>.ayah-boxes>.ayah-box>.
 article.mushaf.blank-writing-page[data-page-number="23"]>.ayah-boxes>.ayah-box:nth-child(15)>.qline{
  text-align:justify!important;text-align-last:justify!important;word-spacing:2.4px!important;
 }
+
+
+/* Page 23: lower the Quran glyphs slightly within each ruled row so
+   upper diacritics and waqf marks do not touch the line above. */
+article.mushaf.blank-writing-page[data-page-number="23"]>.ayah-boxes>.ayah-box>.qline{
+ position:relative!important;
+ top:3px!important;
+}
