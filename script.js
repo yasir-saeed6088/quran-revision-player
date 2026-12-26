@@ -1439,7 +1439,8 @@ function fitQuranLineFonts(maxSize){
   };
   setLineSize(maxSize);
   if(line.scrollWidth<=line.clientWidth)return;
-  let low=15,high=maxSize;
+  const minSize=line.closest('[data-page-number="20"]')?12:15;
+  let low=minSize,high=maxSize;
   for(let i=0;i<12;i++){
    const mid=(low+high)/2;
    setLineSize(mid);
