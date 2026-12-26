@@ -718,6 +718,7 @@ recitationPageButton=document.getElementById("recitationPageButton"),
 recitationPageNumber=document.getElementById("recitationPageNumber");
 let playbackSpeed=1,
 stopAt=null,
+stopWatchTimer=null,
 currentAyah=null,
 repeatState=null,
 repeatTimer=null,
@@ -1259,14 +1260,17 @@ updateQuickPlayIcon(false)});
 audio.volume=.8;
 updateSpeed();
 audio.addEventListener("play",
-()=>{updateQuickPlayIcon(true);
+()=>{if(stopWatchTimer!==null)clearInterval(stopWatchTimer);
+stopWatchTimer=setInterval(()=>{if(stopAt!==null&&audio.currentTime>=stopAt)audio.dispatchEvent(new Event("timeupdate"))},20);
+updateQuickPlayIcon(true);
 document.getElementById("barPlay").innerHTML='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5.5h3v13H8zM14 5.5h3v13h-3z" fill="currentColor"/></svg>';
 document.getElementById("barPlay").setAttribute("aria-label",
 translations[language].pause);
 document.getElementById("barPlay").title=translations[language].pause;
 showPlaybackBar(true)});
 audio.addEventListener("pause",
-()=>{updateQuickPlayIcon(false);
+()=>{if(stopWatchTimer!==null){clearInterval(stopWatchTimer);stopWatchTimer=null}
+updateQuickPlayIcon(false);
 document.getElementById("barPlay").innerHTML='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5.8c0-.78.85-1.26 1.52-.86l9.1 5.42a1.9 1.9 0 0 1 0 3.28l-9.1 5.42A1 1 0 0 1 8 18.2V5.8Z" fill="currentColor"/></svg>';
 document.getElementById("barPlay").setAttribute("aria-label",
 translations[language].play);
