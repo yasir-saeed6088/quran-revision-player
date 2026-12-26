@@ -2872,3 +2872,11 @@ article.mushaf.blank-writing-page[data-page-number="23"]>.ayah-boxes>.ayah-box>.
  position:relative!important;
  top:3px!important;
 }
+
+
+/* Page 24: lower Quran glyphs within each ruled row to keep upper
+   diacritics and waqf marks clear of the line above. */
+article.mushaf.blank-writing-page[data-page-number="24"]>.ayah-boxes>.ayah-box>.qline{
+ position:relative!important;
+ top:3px!important;
+}
