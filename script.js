@@ -1439,12 +1439,12 @@ function fitQuranLineFonts(maxSize){
    if(line.closest('[data-page-number="21"]'))return;
   const isPage7=line.closest('.mushaf[data-page-number="7"]');
   const setLineSize=value=>{
-   if(isPage7||line.closest('[data-page-number="20"]')||line.closest('[data-page-number="22"]')||line.closest('[data-page-number="23"]'))line.style.setProperty("font-size",value+"px","important");
+   if(isPage7||line.closest('[data-page-number="20"]')||line.closest('[data-page-number="22"]')||line.closest('[data-page-number="23"]')||line.closest('[data-page-number="24"]'))line.style.setProperty("font-size",value+"px","important");
    else line.style.fontSize=value+"px";
   };
   setLineSize(maxSize);
   if(line.scrollWidth<=line.clientWidth)return;
-  const minSize=(line.closest('[data-page-number="20"]')||line.closest('[data-page-number="22"]')||line.closest('[data-page-number="23"]'))?9:15;
+  const minSize=(line.closest('[data-page-number="20"]')||line.closest('[data-page-number="22"]')||line.closest('[data-page-number="23"]')||line.closest('[data-page-number="24"]'))?9:15;
   let low=minSize,high=maxSize;
   for(let i=0;i<12;i++){
    const mid=(low+high)/2;
