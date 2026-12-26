@@ -1424,37 +1424,38 @@ document.getElementById("audioNote").textContent="اس قاری کی آڈیو ا
 updateAudioLanguage();
 const settingsPanel=document.getElementById("settingsPanel");
 function fitQuranLineFonts(maxSize){
- document.querySelectorAll(".mushaf .qline").forEach(line=>{
-   if(line.closest('[data-page-number="10"]'))return;
-   if(line.closest('[data-page-number="9"]'))return;
-   if(line.closest('[data-page-number="11"]'))return;
-   if(line.closest('[data-page-number="12"]'))return;
-   if(line.closest('[data-page-number="13"]'))return;
-   if(line.closest('[data-page-number="14"]'))return;
-   if(line.closest('[data-page-number="15"]'))return;
-   if(line.closest('[data-page-number="16"]'))return;
-   if(line.closest('[data-page-number="17"]'))return;
-   if(line.closest('[data-page-number="18"]'))return;
-   if(line.closest('[data-page-number="19"]'))return;
-   if(line.closest('[data-page-number="21"]'))return;
-  const isPage7=line.closest('.mushaf[data-page-number="7"]');
-  const setLineSize=value=>{
-   if(isPage7||line.closest('[data-page-number="20"]')||line.closest('[data-page-number="22"]')||line.closest('[data-page-number="23"]')||line.closest('[data-page-number="24"]'))line.style.setProperty("font-size",value+"px","important");
-   else line.style.fontSize=value+"px";
-  };
-  setLineSize(maxSize);
-  if(line.scrollWidth<=line.clientWidth)return;
-  const minSize=line.closest('[data-page-number="24"]')?6.5:((line.closest('[data-page-number="20"]')||line.closest('[data-page-number="22"]')||line.closest('[data-page-number="23"]'))?9:15);
-  let low=minSize,high=maxSize;
+ const fixedSize=Math.max(15,Math.min(24,Number(maxSize)||19));
+ const MIN_WORD_SPACING=-0.34;
+ const lines=[...document.querySelectorAll(".mushaf .qline")];
+ lines.forEach(line=>{
+  line.style.setProperty("font-size",fixedSize+"px","important");
+  line.style.setProperty("word-spacing","0px","important");
+  line.removeAttribute("data-layout-status");
+  line.removeAttribute("data-layout-word-spacing");
+  const fits=()=>line.scrollWidth<=line.clientWidth+1;
+  if(fits()){
+   line.dataset.layoutStatus="fit";
+   return;
+  }
+  let low=MIN_WORD_SPACING,high=0;
+  line.style.setProperty("word-spacing",low+"em","important");
+  if(!fits()){
+   line.dataset.layoutStatus="needs-redistribution";
+   line.dataset.layoutWordSpacing=String(MIN_WORD_SPACING);
+   return;
+  }
   for(let i=0;i<12;i++){
    const mid=(low+high)/2;
-   setLineSize(mid);
-   if(line.scrollWidth<=line.clientWidth)low=mid;
+   line.style.setProperty("word-spacing",mid+"em","important");
+   if(fits())low=mid;
    else high=mid;
   }
-  setLineSize(low);
+  line.style.setProperty("word-spacing",low+"em","important");
+  line.dataset.layoutStatus="fit";
+  line.dataset.layoutWordSpacing=String(low);
  });
 }
+
 function setQuranFontSize(size,
 save=true){const value=Math.max(15,
 Math.min(24,
