@@ -2909,3 +2909,11 @@ article.mushaf.blank-writing-page[data-page-number="26"]>.ayah-boxes>.ayah-box>.
 }
 article.mushaf.blank-writing-page[data-page-number="26"]>.ayah-boxes>.ayah-box:nth-child(15)>.qline{
  text-align:justify!important;text-align-last:justify!important;word-spacing:2.4px!important;
+
+
+/* Page 26: gently compress only the two slightly overflowing lines inward. */
+article.mushaf.blank-writing-page[data-page-number="26"]>.ayah-boxes>.ayah-box:nth-child(7)>.qline,
+article.mushaf.blank-writing-page[data-page-number="26"]>.ayah-boxes>.ayah-box:nth-child(15)>.qline{
+ transform:scaleX(.985)!important;
+ transform-origin:center center!important;
+}
