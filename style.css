@@ -2928,8 +2928,5 @@ article.mushaf.blank-writing-page[data-page-number="27"]>.ayah-boxes>.ayah-box:n
  text-align:justify!important;text-align-last:justify!important;word-spacing:2.4px!important;
 }
 
-/* Page 27: gently compress only the two slightly overflowing lines inward. */
-article.mushaf.blank-writing-page[data-page-number="27"]>.ayah-boxes>.ayah-box:nth-child(7)>.qline,
-article.mushaf.blank-writing-page[data-page-number="27"]>.ayah-boxes>.ayah-box:nth-child(15)>.qline{
- transform:scaleX(.96)!important;
- transform-origin:right center!important;
+/* Page 27 lines 7 and 15: use the existing automatic font-fit system.
+   Keep the original line start and remove horizontal scaling. */
