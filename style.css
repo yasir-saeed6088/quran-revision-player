@@ -2928,5 +2928,11 @@ article.mushaf.blank-writing-page[data-page-number="27"]>.ayah-boxes>.ayah-box:n
  text-align:justify!important;text-align-last:justify!important;word-spacing:2.4px!important;
 }
 
-/* Page 27 lines 7 and 15: use the existing automatic font-fit system.
-   Keep the original line start and remove horizontal scaling. */
+/* Page 27: extend only the left-side endings of lines 7 and 15.
+   Preserve RTL start alignment and use the same word-spacing treatment as other fitted lines. */
+article.mushaf.blank-writing-page[data-page-number="27"]>.ayah-boxes>.ayah-box:nth-child(7)>.qline,
+article.mushaf.blank-writing-page[data-page-number="27"]>.ayah-boxes>.ayah-box:nth-child(15)>.qline{
+ text-align:justify!important;
+ text-align-last:justify!important;
+ word-spacing:2.4px!important;
+}
