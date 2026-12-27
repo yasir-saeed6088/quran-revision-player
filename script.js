@@ -1113,7 +1113,7 @@ if(!timing)return;
 if(!fromRepeat){cancelRepeat(false);
 continuousPlayback=null;
 followPlaybackPage=true}currentAyah=number;
-stopAt=number===145&&activeAudioSurah===2?Math.max(timing[0],timing[1]-0.15):timing[1];
+stopAt=timing[1];
 audio.currentTime=timing[0];
 markAyah(number);
 markCurrentWord(timing[0]);
