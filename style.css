@@ -2911,12 +2911,8 @@ article.mushaf.blank-writing-page[data-page-number="26"]>.ayah-boxes>.ayah-box:n
  text-align:justify!important;text-align-last:justify!important;word-spacing:2.4px!important;
 }
 
-/* Page 26: gently compress only the two slightly overflowing lines inward. */
-article.mushaf.blank-writing-page[data-page-number="26"]>.ayah-boxes>.ayah-box:nth-child(7)>.qline,
-article.mushaf.blank-writing-page[data-page-number="26"]>.ayah-boxes>.ayah-box:nth-child(15)>.qline{
- transform:scaleX(.96)!important;
- transform-origin:right center!important;
-}
+/* Page 26 lines 7 and 15 use the repository's automatic line-fit system.
+   No horizontal transform: preserve their original start positions and font proportions. */
 
 /* Page 27: retain the same fixed 15-line Mushaf geometry as page 26. */
 article.mushaf.blank-writing-page[data-page-number="27"]>.ayah-boxes>.ayah-box{
