@@ -1439,7 +1439,7 @@ function fitQuranLineFonts(maxSize){
    if(line.closest('[data-page-number="21"]'))return;
   const isPage7=line.closest('.mushaf[data-page-number="7"]');
   const setLineSize=value=>{
-   if(isPage7||line.closest('[data-page-number="20"]')||line.closest('[data-page-number="22"]')||line.closest('[data-page-number="23"]')||line.closest('[data-page-number="24"]')||line.closest('[data-page-number="25"]'))line.style.setProperty("font-size",value+"px","important");
+   if(isPage7||line.closest('[data-page-number="20"]')||line.closest('[data-page-number="22"]')||line.closest('[data-page-number="23"]')||line.closest('[data-page-number="24"]')||line.closest('[data-page-number="25"]')||line.closest('[data-page-number="26"]'))line.style.setProperty("font-size",value+"px","important");
    else line.style.fontSize=value+"px";
   };
   setLineSize(maxSize);
