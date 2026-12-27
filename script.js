@@ -1261,7 +1261,7 @@ audio.volume=.8;
 updateSpeed();
 audio.addEventListener("play",
 ()=>{if(stopWatchTimer!==null)clearInterval(stopWatchTimer);
-stopWatchTimer=setInterval(()=>{if(stopAt!==null&&audio.currentTime>=stopAt)audio.dispatchEvent(new Event("timeupdate"))},20);
+stopWatchTimer=setInterval(()=>{if(stopAt!==null&&audio.currentTime>=stopAt){audio.pause();audio.currentTime=stopAt;audio.dispatchEvent(new Event("timeupdate"))}},5);
 updateQuickPlayIcon(true);
 document.getElementById("barPlay").innerHTML='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5.5h3v13H8zM14 5.5h3v13h-3z" fill="currentColor"/></svg>';
 document.getElementById("barPlay").setAttribute("aria-label",
