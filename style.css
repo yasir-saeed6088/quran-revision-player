@@ -2952,13 +2952,12 @@ article.mushaf.blank-writing-page[data-page-number="28"]>.ayah-boxes>.ayah-box:n
  text-align:justify!important;text-align-last:justify!important;word-spacing:2.4px!important;
 }
 
-/* Page 28: extend the left endings of lines 4, 9, 12, 14 and 15 without shifting their RTL starts. */
+/* Page 28: slightly compress the five specified lines while keeping their right edge fixed. */
 article.mushaf.blank-writing-page[data-page-number="28"]>.ayah-boxes>.ayah-box:nth-child(4)>.qline,
 article.mushaf.blank-writing-page[data-page-number="28"]>.ayah-boxes>.ayah-box:nth-child(9)>.qline,
 article.mushaf.blank-writing-page[data-page-number="28"]>.ayah-boxes>.ayah-box:nth-child(12)>.qline,
 article.mushaf.blank-writing-page[data-page-number="28"]>.ayah-boxes>.ayah-box:nth-child(14)>.qline,
 article.mushaf.blank-writing-page[data-page-number="28"]>.ayah-boxes>.ayah-box:nth-child(15)>.qline{
- text-align:justify!important;
- text-align-last:justify!important;
- word-spacing:2.4px!important;
+ transform:scaleX(.99)!important;
+ transform-origin:right center!important;
 }
