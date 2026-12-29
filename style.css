@@ -3094,6 +3094,7 @@ article.mushaf.blank-writing-page[data-page-number="34"]>.ayah-boxes>.ayah-box:n
 article.mushaf.blank-writing-page[data-page-number="34"]>.ayah-boxes>.ayah-box:nth-child(14)>.qline,
 article.mushaf.blank-writing-page[data-page-number="34"]>.ayah-boxes>.ayah-box:nth-child(15)>.qline{
  transform:scaleX(.99)!important;transform-origin:right center!important;
+}
 
 /* Page 35: fixed 15-line Mushaf geometry, matching the preceding pages. */
 /* Page 35: fixed 15-line Mushaf geometry, matching the preceding pages. */
@@ -3115,3 +3116,4 @@ article.mushaf.blank-writing-page[data-page-number="35"]>.ayah-boxes>.ayah-box:n
 article.mushaf.blank-writing-page[data-page-number="35"]>.ayah-boxes>.ayah-box:nth-child(14)>.qline,
 article.mushaf.blank-writing-page[data-page-number="35"]>.ayah-boxes>.ayah-box:nth-child(15)>.qline{
  transform:scaleX(.99)!important;transform-origin:right center!important;
+}
