@@ -784,7 +784,7 @@ async function loadSurahAudio(surah){
  if(!loadedSurahAudio.has(surah)){
   const response=await fetch(config.data);
   if(!response.ok)throw new Error("آڈیو ٹائمنگ فائل لوڈ نہیں ہو سکی۔");
-  const data=await response.json(),timings={},repeatTimings={},wordTimings=[],canonical={};
+  const data=await response.json(),timings={},repeatTimings={},normalMaxPosition={},repeatMaxPosition={},repeatTerminalEnd={},wordTimings=[],canonical={};
   data.segments.forEach(segment=>{
    if(segment.surah!==surah||!Number.isFinite(segment.start)||!Number.isFinite(segment.end))return;
    if(segment.ayah>=0){
@@ -793,6 +793,15 @@ async function loadSurahAudio(surah){
     targetTimings[segment.ayah]=previous
      ?[Math.min(previous[0],segment.start),Math.max(previous[1],segment.end)]
      :[segment.start,segment.end];
+    const maxPosition=Math.max(-1,...(segment.words||[]).map(word=>Number.isInteger(word.position)?word.position:-1));
+    if(segment.is_repeat){
+     if(maxPosition>(repeatMaxPosition[segment.ayah]??-1)){
+      repeatMaxPosition[segment.ayah]=maxPosition;
+      repeatTerminalEnd[segment.ayah]=segment.end;
+     }else if(maxPosition===(repeatMaxPosition[segment.ayah]??-1)){
+      repeatTerminalEnd[segment.ayah]=Math.max(repeatTerminalEnd[segment.ayah]??0,segment.end);
+     }
+    }else normalMaxPosition[segment.ayah]=Math.max(normalMaxPosition[segment.ayah]??-1,maxPosition);
    }
    (segment.words||[]).forEach(word=>{
     if(Number.isFinite(word.start)&&Number.isFinite(word.end)&&Number.isInteger(word.position))wordTimings.push({surah,ayah:segment.ayah,position:word.position,start:word.start,end:word.end});
@@ -807,7 +816,14 @@ async function loadSurahAudio(surah){
     });
    }
   });
-  Object.entries(repeatTimings).forEach(([ayah,timing])=>{if(!timings[ayah])timings[ayah]=timing});
+  Object.entries(repeatTimings).forEach(([ayah,timing])=>{
+   if(!timings[ayah])timings[ayah]=timing;
+   else if((repeatMaxPosition[ayah]??-1)>(normalMaxPosition[ayah]??-1)){
+    timings[ayah][1]=Math.max(timings[ayah][1],repeatTerminalEnd[ayah]??timing[1]);
+   }
+  });
+  // آیت 222 کا اختتام صارف کے مقرر کردہ وقت پر برقرار رکھا جائے۔
+  if(surah===2&&timings[222])timings[222][1]=6038.1;
   // آیات 3، 7 اور 10 کا آغاز 0.10 سیکنڈ، آیت 15 کا 0.25 سیکنڈ، اور آیات 18، 22، 27 کا 0.22 سیکنڈ پہلے رکھا گیا ہے۔
   if(surah===2){[15,18,22,27].forEach(number=>{if(timings[number])timings[number][0]=Math.max(0,timings[number][0]-(number===15?0.25:0.22))});[3,7,10].forEach(number=>{if(timings[number])timings[number][0]=Math.max(0,timings[number][0]-0.10)});}
   if(!Object.keys(timings).length)throw new Error("اس سورت کے آیت وار اوقات دستیاب نہیں۔");
