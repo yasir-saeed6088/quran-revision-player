@@ -72952,7 +72952,7 @@
       "surah_name_en": "Al-Baqara",
       "text_uthmani": "ٱللَّهُ لَآ إِلَٰهَ إِلَّا",
       "text_imlaei": "الله لا إله إلا",
-      "start": 7265.654,
+      "start": 7265.304,
       "end": 7270.057,
       "confidence": 0.9996,
       "words": [
@@ -72962,7 +72962,7 @@
           "position": 0,
           "uthmani": "ٱللَّهُ",
           "imlaei": "الله",
-          "start": 7265.654,
+          "start": 7265.304,
           "end": 7266.474,
           "confidence": 0.9994,
           "is_repeat": false,
