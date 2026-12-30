@@ -824,7 +824,7 @@ async function loadSurahAudio(surah){
   });
   // آیت 222 کا اختتام صارف کے مقرر کردہ وقت پر برقرار رکھا جائے۔
   if(surah===2&&timings[222])timings[222][1]=6038.1;
-  if(surah===2&&timings[254])timings[254][1]=7245.638;
+  if(surah===2&&timings[254])timings[254][1]=7265.654;
   // آیات 3، 7 اور 10 کا آغاز 0.10 سیکنڈ، آیت 15 کا 0.25 سیکنڈ، اور آیات 18، 22، 27 کا 0.22 سیکنڈ پہلے رکھا گیا ہے۔
   if(surah===2){[15,18,22,27].forEach(number=>{if(timings[number])timings[number][0]=Math.max(0,timings[number][0]-(number===15?0.25:0.22))});[3,7,10].forEach(number=>{if(timings[number])timings[number][0]=Math.max(0,timings[number][0]-0.10)});}
   if(!Object.keys(timings).length)throw new Error("اس سورت کے آیت وار اوقات دستیاب نہیں۔");
