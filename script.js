@@ -653,13 +653,21 @@ return Number.isInteger(saved)&&saved>=0&&saved<pageItems.length?saved:0}catch(e
 pageSwipeStartX=null,
 pageSwipeStartY=null,
 followPlaybackPage=true;
-function renderMushafPage(){
+function sizeMushafTrack(){
  const total=pageItems.length;
- pagesTrack.style.width=(total*100)+"%";
- pageItems.forEach(item=>{item.style.flex="0 0 "+(100/total)+"%";
-item.style.width=(100/total)+"%"});
- const offset=((total-currentPageIndex-1)/total)*100;
- pagesTrack.style.transform="translateX(-"+offset+"%)";
+ const pageWidth=Math.max(1,pagesViewport.clientWidth);
+ pagesTrack.style.width=(total*pageWidth)+"px";
+ pageItems.forEach(item=>{
+  item.style.flex="0 0 "+pageWidth+"px";
+  item.style.width=pageWidth+"px";
+  item.style.minWidth="0";
+  item.style.boxSizing="border-box";
+ });
+ const offset=(total-currentPageIndex-1)*pageWidth;
+ pagesTrack.style.transform="translate3d(-"+offset+"px,0,0)";
+}
+function renderMushafPage(){
+ sizeMushafTrack();
  updateMushafHeaderLanguage();
  document.getElementById("pagePrev").disabled=currentPageIndex===0;
  document.getElementById("pageNext").disabled=currentPageIndex===total-1;
@@ -1485,7 +1493,7 @@ try{setQuranFontSize(19,
 true)}catch(error){setQuranFontSize(19,
 false)}
 const refitQuranLines=()=>fitQuranLineFonts(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--quran-font-size"))||19);
-window.addEventListener("resize",refitQuranLines);
+window.addEventListener("resize",()=>{sizeMushafTrack();refitQuranLines()});
 if(document.fonts?.ready)document.fonts.ready.then(refitQuranLines);
 document.getElementById("langToggle").addEventListener("click",
 ()=>{
