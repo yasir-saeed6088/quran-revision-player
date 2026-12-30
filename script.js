@@ -617,7 +617,7 @@ function applyLanguage(nextLanguage){
   if(translations[language][key]!==undefined) el.textContent=translations[language][key];
  });
  updateSelectOptionLanguage();
- updateMushafHeaderLanguage();
+ updateMushafHeaderLanguage(pageItems[currentPageIndex]);
  document.getElementById("langToggle").textContent=language==="ur"?"English":"اردو";
  if(typeof updateAudioLanguage==="function")updateAudioLanguage();
 }
