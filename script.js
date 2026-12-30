@@ -654,17 +654,21 @@ pageSwipeStartX=null,
 pageSwipeStartY=null,
 followPlaybackPage=true;
 function sizeMushafTrack(){
- const total=pageItems.length;
- const pageWidth=Math.max(1,pagesViewport.clientWidth);
- pagesTrack.style.width=(total*pageWidth)+"px";
- pageItems.forEach(item=>{
-  item.style.flex="0 0 "+pageWidth+"px";
-  item.style.width=pageWidth+"px";
+ pagesTrack.style.display="block";
+ pagesTrack.style.position="relative";
+ pagesTrack.style.width="100%";
+ pagesTrack.style.transform="none";
+ pageItems.forEach((item,index)=>{
+  const active=index===currentPageIndex;
+  item.style.position=active?"relative":"absolute";
+  item.style.inset="0";
+  item.style.width="100%";
+  item.style.flex="none";
   item.style.minWidth="0";
   item.style.boxSizing="border-box";
+  item.style.visibility=active?"visible":"hidden";
+  item.style.pointerEvents=active?"auto":"none";
  });
- const offset=(total-currentPageIndex-1)*pageWidth;
- pagesTrack.style.transform="translate3d(-"+offset+"px,0,0)";
 }
 function renderMushafPage(){
  const total=pageItems.length;
