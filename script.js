@@ -756,12 +756,13 @@ async function loadSurahAudio(surah){
  if(!loadedSurahAudio.has(surah)){
   const response=await fetch(config.data);
   if(!response.ok)throw new Error("آڈیو ٹائمنگ فائل لوڈ نہیں ہو سکی۔");
-  const data=await response.json(),timings={},wordTimings=[],canonical={};
+  const data=await response.json(),timings={},repeatTimings={},wordTimings=[],canonical={};
   data.segments.forEach(segment=>{
    if(segment.surah!==surah||!Number.isFinite(segment.start)||!Number.isFinite(segment.end))return;
    if(segment.ayah>=0){
-    const previous=timings[segment.ayah];
-    timings[segment.ayah]=previous
+    const targetTimings=segment.is_repeat?repeatTimings:timings;
+    const previous=targetTimings[segment.ayah];
+    targetTimings[segment.ayah]=previous
      ?[Math.min(previous[0],segment.start),Math.max(previous[1],segment.end)]
      :[segment.start,segment.end];
    }
@@ -778,6 +779,7 @@ async function loadSurahAudio(surah){
     });
    }
   });
+  Object.entries(repeatTimings).forEach(([ayah,timing])=>{if(!timings[ayah])timings[ayah]=timing});
   // آیات 3، 7 اور 10 کا آغاز 0.10 سیکنڈ، آیت 15 کا 0.25 سیکنڈ، اور آیات 18، 22، 27 کا 0.22 سیکنڈ پہلے رکھا گیا ہے۔
   if(surah===2){[15,18,22,27].forEach(number=>{if(timings[number])timings[number][0]=Math.max(0,timings[number][0]-(number===15?0.25:0.22))});[3,7,10].forEach(number=>{if(timings[number])timings[number][0]=Math.max(0,timings[number][0]-0.10)});}
   if(!Object.keys(timings).length)throw new Error("اس سورت کے آیت وار اوقات دستیاب نہیں۔");
