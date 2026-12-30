@@ -3311,3 +3311,8 @@ article.mushaf.blank-writing-page[data-page-number="44"]>.ayah-boxes>.ayah-box:n
 article.mushaf.blank-writing-page[data-page-number="44"]>.ayah-boxes>.ayah-box:nth-child(15)>.qline{
  transform:scaleX(.99)!important;transform-origin:right center!important;
 }
+
+
+/* Single-page viewport safeguard: keep inactive Mushaf pages out of view */
+#pagesTrack{display:block;position:relative;width:100%;transform:none}
+#pagesTrack>.mushaf-page{box-sizing:border-box;width:100%;min-width:0;flex:none}
