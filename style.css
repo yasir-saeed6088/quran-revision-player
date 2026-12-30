@@ -3316,3 +3316,21 @@ article.mushaf.blank-writing-page[data-page-number="44"]>.ayah-boxes>.ayah-box:n
 /* Single-page viewport safeguard: keep inactive Mushaf pages out of view */
 #pagesTrack{display:block;position:relative;width:100%;transform:none}
 #pagesTrack>.mushaf-page{box-sizing:border-box;width:100%;min-width:0;flex:none}
+
+
+/* Performance: keep only active Mushaf page in layout */
+#pagesTrack{
+ display:block!important;
+ position:relative;
+ width:100%;
+ transform:none!important;
+}
+#pagesTrack>.mushaf-page{
+ display:none!important;
+ width:100%!important;
+ min-width:0!important;
+ flex:none!important;
+}
+#pagesTrack>.mushaf-page.is-current-page{
+ display:flex!important;
+}
