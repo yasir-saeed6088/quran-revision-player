@@ -667,6 +667,7 @@ function sizeMushafTrack(){
  pagesTrack.style.transform="translate3d(-"+offset+"px,0,0)";
 }
 function renderMushafPage(){
+ const total=pageItems.length;
  sizeMushafTrack();
  updateMushafHeaderLanguage();
  document.getElementById("pagePrev").disabled=currentPageIndex===0;
