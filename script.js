@@ -829,6 +829,16 @@ async function loadSurahAudio(surah){
    if(surah===2&&timings[255])timings[255][0]=7265.300;
    if(surah===2&&timings[260])timings[260][1]=7568.000;
    if(surah===2&&timings[261])timings[261][0]=7568.500;
+  if(surah===2&&timings[265])timings[265][0]=7723.779;
+  if(surah===2&&timings[266])timings[266][0]=7765.750;
+  if(surah===2&&timings[267])timings[267][0]=7819.036;
+  if(surah===2&&timings[268])timings[268][0]=7865.339;
+  if(surah===2&&timings[269])timings[269][0]=7886.035;
+  if(surah===2&&timings[270])timings[270][0]=7908.294;
+  if(surah===2&&timings[271])timings[271][0]=7931.793;
+  if(surah===2&&timings[272])timings[272][0]=7964.018;
+  if(surah===2&&timings[273])timings[273][0]=8007.298;
+  if(surah===2&&timings[274])timings[274][0]=8053.798;
   // آیات 3، 7 اور 10 کا آغاز 0.10 سیکنڈ، آیت 15 کا 0.25 سیکنڈ، اور آیات 18، 22، 27 کا 0.22 سیکنڈ پہلے رکھا گیا ہے۔
   if(surah===2){[15,18,22,27].forEach(number=>{if(timings[number])timings[number][0]=Math.max(0,timings[number][0]-(number===15?0.25:0.22))});[3,7,10].forEach(number=>{if(timings[number])timings[number][0]=Math.max(0,timings[number][0]-0.10)});}
   if(!Object.keys(timings).length)throw new Error("اس سورت کے آیت وار اوقات دستیاب نہیں۔");
