@@ -1077,6 +1077,7 @@ document.body.classList.toggle("is-playing",show);
 updateRecitationPageButton()}
 function updateSpeed(){audio.playbackRate=playbackSpeed;
 document.getElementById("barSpeedValue").textContent=playbackSpeed.toFixed(2)+"×"}
+function setPlaybackSpeed(value){playbackSpeed=Math.max(.5,Math.min(3,Number(value)||1));playbackSpeed=Number(playbackSpeed.toFixed(2));updateSpeed()}
 function normalizeArabicWord(word){
  return word.normalize("NFKC").replace(/\u0670/g,"ا").replace(/[أإآٱ]/g,"ا").replace(/ء/g,"").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/ى/g,"ي").replace(/[\u064B-\u065F\u06D6-\u06ED\u0640]/g,"").replace(/[^\u0621-\u064A]/g,"");
 }
@@ -1311,6 +1312,7 @@ document.getElementById("prevAyah").addEventListener("click",
 ()=>moveAyah(-1));
 document.getElementById("nextAyah").addEventListener("click",
 ()=>moveAyah(1));
+document.querySelectorAll(".bar-speed-preset").forEach(button=>button.addEventListener("click",()=>setPlaybackSpeed(button.dataset.speed)));
 document.getElementById("barSpeedDown").addEventListener("click",
 ()=>{playbackSpeed=Math.max(.5,
 Number((playbackSpeed-.25).toFixed(2)));
