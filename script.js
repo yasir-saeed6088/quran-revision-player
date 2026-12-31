@@ -1498,8 +1498,8 @@ function fitQuranLineFonts(maxSize,scope=pageItems[currentPageIndex]){
  const pageNumber=Number(article.dataset.pageNumber||0);
  const skippedPages=[9,10,11,12,13,14,15,16,17,18,19,21];
  if(skippedPages.includes(pageNumber))return;
- const importantSize=pageNumber===7||(pageNumber>=20&&pageNumber<=45&&pageNumber!==21);
- const minSize=pageNumber>=24&&pageNumber<=45?6.5:([20,22,23].includes(pageNumber)?9:15);
+ const importantSize=pageNumber===7||(pageNumber>=20&&pageNumber<=46&&pageNumber!==21);
+ const minSize=pageNumber>=24&&pageNumber<=46?6.5:([20,22,23].includes(pageNumber)?9:15);
  article.querySelectorAll(".qline").forEach(line=>{
   const setLineSize=value=>{
    if(importantSize)line.style.setProperty("font-size",value+"px","important");
