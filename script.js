@@ -835,7 +835,7 @@ async function loadSurahAudio(surah){
   if(surah===2&&timings[268])timings[268][0]=7865.339;
   if(surah===2&&timings[269])timings[269][0]=7886.035;
   if(surah===2&&timings[270])timings[270][0]=7908.294;
-  if(surah===2&&timings[271])timings[271][0]=7931.793;
+  if(surah===2&&timings[271])timings[271][0]=7931.593;
   if(surah===2&&timings[272])timings[272][0]=7964.018;
   if(surah===2&&timings[273])timings[273][0]=8007.298;
   if(surah===2&&timings[274])timings[274][0]=8053.798;
