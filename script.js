@@ -1316,7 +1316,7 @@ document.getElementById("barSpeedDown").addEventListener("click",
 Number((playbackSpeed-.25).toFixed(2)));
 updateSpeed()});
 document.getElementById("barSpeedUp").addEventListener("click",
-()=>{playbackSpeed=Math.min(1.75,
+()=>{playbackSpeed=Math.min(3,
 Number((playbackSpeed+.25).toFixed(2)));
 updateSpeed()});
 document.getElementById("barVolume").addEventListener("input",
