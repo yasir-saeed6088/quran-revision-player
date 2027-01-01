@@ -824,6 +824,8 @@ async function loadSurahAudio(surah){
   });
   // آیت 222 کا اختتام صارف کے مقرر کردہ وقت پر برقرار رکھا جائے۔
   if(surah===2&&timings[222])timings[222][1]=6038.1;
+  if(surah===2&&timings[45])timings[45][1]=1081.300;
+  if(surah===2&&timings[46])timings[46][0]=1081.800;
   // آیت 254 کو آیت 255 کے آغاز سے معمولی پہلے روکیں تاکہ اگلی آیت کا پہلا لفظ شامل نہ ہو۔
   if(surah===2&&timings[254])timings[254][1]=7264.600;
    if(surah===2&&timings[255])timings[255][0]=7265.300;
